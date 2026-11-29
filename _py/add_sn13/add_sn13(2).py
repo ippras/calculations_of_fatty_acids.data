@@ -177,7 +177,7 @@ def add_sn13(input_path: str | Path) -> Path:
             new_row[VALUE_COLUMN] = _format_decimal(new_value)
 
         if "Method" in fieldnames:
-            new_row["Method"] = "Calculated"
+            new_row["Method"] = "Calculated(External)"
 
         calculated_rows.append(new_row)
 

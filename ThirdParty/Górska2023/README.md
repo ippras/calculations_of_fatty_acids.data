@@ -1,7 +1,13 @@
-# [Górska (2023)](https://doi.org/10.3390/app13085114)
+# [Górska2023](https://doi.org/10.3390/app13085114)
 
-_Cucurbita maxima L._ (var. Berrettina)
+- Neutral
 
-black currant _Ribes nigrum_
-strawberries _Fragaria_
-cranberries _Vaccinum macrocarpon_
+    1. **Cranberry seed oil**: _Vaccinium macrocarpon_
+    2. **Black currant seed oil**: _Ribes nigrum_
+    3. **Strawberry seed oil**: _Fragaria_ sp.
+
+- Triacylglycerol
+
+    1. **Cranberry seed oil**: _Vaccinium macrocarpon_
+    2. **Black currant seed oil**: _Ribes nigrum_
+    3. **Strawberry seed oil**: _Fragaria_ sp.

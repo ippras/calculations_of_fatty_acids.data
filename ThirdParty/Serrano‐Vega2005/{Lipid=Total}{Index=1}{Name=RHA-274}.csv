@@ -1,0 +1,10 @@
+DOI,Index,Date,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.059
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Palmitolinoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.051
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.366
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""cis-Vaccenic""]","[(chain_length:18,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.506
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",0.007
+10.1007/s11745-006-1396-y,1,2005-04-01,Helianthus,Helianthus annuus,RHA-274,Total,Experimental,"[""Behenic""]","[(chain_length:22,unsaturated_bonds:[])]",0.011

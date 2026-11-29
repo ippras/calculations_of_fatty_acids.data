@@ -1,0 +1,731 @@
+// Fatty acid names and abbreviations from Byrdwell (en).
+// Common names precede systematic names; the suffix "acid" is omitted from name values.
+// Source: Byrdwell, Fatty Acids, https://byrdwell.com/Triacylglycerols/FattyAcids.htm.
+{
+    "4:0": (
+        names: [
+            (text: "Butyric", sources: ["byrdwell.com"]),
+            (text: "Butanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Bu", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "5:0": (
+        names: [
+            (text: "Valeric", sources: ["byrdwell.com"]),
+            (text: "Pentanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "V", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "6:0": (
+        names: [
+            (text: "Caproic", sources: ["byrdwell.com"]),
+            (text: "Hexanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Co", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "7:0": (
+        names: [
+            (text: "Enanthic", sources: ["byrdwell.com"]),
+            (text: "Heptanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "En", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "8:0": (
+        names: [
+            (text: "Caprylic", sources: ["byrdwell.com"]),
+            (text: "Octanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Cy", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "9:0": (
+        names: [
+            (text: "Pelargonic", sources: ["byrdwell.com"]),
+            (text: "Nonanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "10:0": (
+        names: [
+            (text: "Capric", sources: ["byrdwell.com"]),
+            (text: "Decanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ca", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "11:0": (
+        names: [
+            (text: "Undecylic", sources: ["byrdwell.com"]),
+            (text: "Hendecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "12:0": (
+        names: [
+            (text: "Lauric", sources: ["byrdwell.com"]),
+            (text: "Dodecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "La", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "13:0": (
+        names: [
+            (text: "Tridecylic", sources: ["byrdwell.com"]),
+            (text: "Tridecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "14:0": (
+        names: [
+            (text: "Myristic", sources: ["byrdwell.com"]),
+            (text: "Tetradecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "M", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "15:0": (
+        names: [
+            (text: "Pentadecylic", sources: ["byrdwell.com"]),
+            (text: "Pentadecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "16:0": (
+        names: [
+            (text: "Palmitic", sources: ["byrdwell.com"]),
+            (text: "Hexadecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "P", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "16:1α+9c": (
+        names: [
+            (text: "Palmitoleic (n-7)", sources: ["byrdwell.com"]),
+            (text: "c-9-Hexadecenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Po", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "16:1α+9t": (
+        names: [
+            (text: "Palmitelaidic (n-7)", sources: ["byrdwell.com"]),
+            (text: "t-9-Hexadecenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Pe", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "17:0": (
+        names: [
+            (text: "Margaric", sources: ["byrdwell.com"]),
+            (text: "Heptadecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:0": (
+        names: [
+            (text: "Stearic", sources: ["byrdwell.com"]),
+            (text: "Octadecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "S", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:1α+9c": (
+        names: [
+            (text: "Oleic (n-9)", sources: ["byrdwell.com"]),
+            (text: "c-9-Octadecenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "O", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:1α+9t": (
+        names: [
+            (text: "Elaidic (n-9)", sources: ["byrdwell.com"]),
+            (text: "t-9-Octadecenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "El", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:2α+9c+12c": (
+        names: [
+            (text: "Linoleic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-9,12-Octadecadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "L", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:3α+9c+12c+15c": (
+        names: [
+            (text: "α-Linolenic (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-9,12,15-Octadecatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ln", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:3α+6c+9c+12c": (
+        names: [
+            (text: "γ-Linolenic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-6,9,12-Octadecatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "γ-Ln", sources: ["byrdwell.com"]),
+            (text: "GLA", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:3α+9c+11t+13t": (
+        names: [
+            (text: "α-Eleostearic", sources: ["byrdwell.com"]),
+            (text: "9c,11t,13t-Octadecatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Eo", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:3α+9t+11t+13t": (
+        names: [
+            (text: "β-Eleostearic", sources: ["byrdwell.com"]),
+            (text: "9t,11t,13t-Octadecatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:3α+8c+10t+12c": (
+        names: [
+            (text: "Jacaric", sources: ["byrdwell.com"]),
+            (text: "8c,10t,12c-Octadecatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ja", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:3α+9t+11t+13c": (
+        names: [
+            (text: "Catalpic", sources: ["byrdwell.com"]),
+            (text: "9t,11t,13c-Octadecatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ct", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:4α+6c+9c+12c+15c": (
+        names: [
+            (text: "Stearidonic (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-6,9,12,15-Octadecatetraenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "St", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "19:0": (
+        names: [
+            (text: "Nonadecylic", sources: ["byrdwell.com"]),
+            (text: "Nonadecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:0": (
+        names: [
+            (text: "Arachidic", sources: ["byrdwell.com"]),
+            (text: "Eicosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "A", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:1α+9c": (
+        names: [
+            (text: "Gadoleic (n-11)", sources: ["byrdwell.com"]),
+            (text: "c-9-Eicosenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "G", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:1α+11c": (
+        names: [
+            (text: "Gondoic (n-9)", sources: ["byrdwell.com"]),
+            (text: "c-11-Eicosenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Go", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:2α+11c+14c": (
+        names: [
+            (text: "DihomoLinoleic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-11,14-Eicosadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C20:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:3α+11c+14c+17c": (
+        names: [
+            (text: "Bis-homo-α-Linolenic (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-11,14,17-Eicosatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C20:3", sources: ["byrdwell.com"]),
+            (text: "ETA", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:3α+8c+11c+14c": (
+        names: [
+            (text: "Bis-homo-γ-Linolenic (w-6)", sources: ["byrdwell.com"]),
+            (text: "c-8,11,14-Eicosatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C20:3", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:3α+5c+8c+11c": (
+        names: [
+            (text: "Mead", sources: ["byrdwell.com"]),
+            (text: "c-5,8,11-Eicosatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C20:3", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:4α+5c+8c+11c+14c": (
+        names: [
+            (text: "Arachidonic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-5,8,11,14-Eicosatetraenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ao", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:4α+8c+11c+14c+17c": (
+        names: [
+            (text: "Eicosatetraenoic (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-8,11,14,17-Eicosatetraenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C20:4", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "20:5α+5c+8c+11c+14c+17c": (
+        names: [
+            (text: "EPA (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-5,8,11,14,17-EicosaPentaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ep", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "21:0": (
+        names: [
+            (text: "Heneicosylic", sources: ["byrdwell.com"]),
+            (text: "Heneicosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "22:0": (
+        names: [
+            (text: "Behenic", sources: ["byrdwell.com"]),
+            (text: "Docosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "B", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:1α+13c": (
+        names: [
+            (text: "Erucic (n-9)", sources: ["byrdwell.com"]),
+            (text: "c-13-Docosenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "E", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:2α+13c+16c": (
+        names: [
+            (text: "Docosadienoic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-13,16-Docosadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C22:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:3α+5c+13c+16c": (
+        names: [
+            (text: "Eranthic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-5,13,16-Docosatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C22:3", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:4α+7c+10c+13c+16c": (
+        names: [
+            (text: "Adrenic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-7,10,13,16-Docosatetraenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C22:4", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:5α+7c+10c+13c+16c+19c": (
+        names: [
+            (text: "DPA (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-7,10,13,16,19-DocosaPentaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Dp", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:6α+4c+7c+10c+13c+16c+19c": (
+        names: [
+            (text: "DHA (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-4,7,10,13,16,19-DocosaHexaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Dh", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "23:0": (
+        names: [
+            (text: "Tricosylic", sources: ["byrdwell.com"]),
+            (text: "Tricosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C23:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:0": (
+        names: [
+            (text: "Lignoceric", sources: ["byrdwell.com"]),
+            (text: "Tetracosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Lg", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:1α+15c": (
+        names: [
+            (text: "Nervonic (n-9)", sources: ["byrdwell.com"]),
+            (text: "c-15-Tetracosenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "N", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:2α+15c+18c": (
+        names: [
+            (text: "Tetracosadienoic (ω-6)", sources: ["byrdwell.com"]),
+            (text: "c-15,18-Tetracosadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C24:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:3α+12c+15c+18c": (
+        names: [
+            (text: "Tetracosatrienylic", sources: ["byrdwell.com"]),
+            (text: "c-12,15,18-Tetracosatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C24:3", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:4α+9c+12c+15c+18c": (
+        names: [
+            (text: "Tetracosatetraenylic", sources: ["byrdwell.com"]),
+            (text: "c-9,12,15,18-Tetracosatetraenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C24:4", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:5α+6c+9c+12c+15c+18c": (
+        names: [
+            (text: "Tetracosapentaenylic", sources: ["byrdwell.com"]),
+            (text: "c-6,9,12,15,18-Tetracosapentaenoic (or 21)", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C24:5", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:6α+6c+9c+12c+15c+18c+21c": (
+        names: [
+            (text: "Tetracosahexaenylic (ω-3)", sources: ["byrdwell.com"]),
+            (text: "c-6,9,12,15,18,21-Tetracosahexaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C24:6", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "25:0": (
+        names: [
+            (text: "Hyenic", sources: ["byrdwell.com"]),
+            (text: "Pentacosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C25:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:0": (
+        names: [
+            (text: "Cerotic", sources: ["byrdwell.com"]),
+            (text: "Hexacosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Ce", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:1α+17c": (
+        names: [
+            (text: "Ximenic", sources: ["byrdwell.com"]),
+            (text: "c-17-Hexacosenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Xi", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:2": (
+        names: [
+            (text: "Hexacosadienylic", sources: ["byrdwell.com"]),
+            (text: "Hexacosadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C26:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:3": (
+        names: [
+            (text: "Hexacosatrienylic", sources: ["byrdwell.com"]),
+            (text: "Hexacosatrienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C26:3", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:4": (
+        names: [
+            (text: "Hexacosatetraenylic", sources: ["byrdwell.com"]),
+            (text: "Hexacosatetraenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C26:4", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:5": (
+        names: [
+            (text: "Hexacosapentaenylic", sources: ["byrdwell.com"]),
+            (text: "Hexacosapentaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C26:5", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "26:6": (
+        names: [
+            (text: "Hexacosahexaenylic", sources: ["byrdwell.com"]),
+            (text: "Hexacosahexaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C26:6", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "27:0": (
+        names: [
+            (text: "Carboceric", sources: ["byrdwell.com"]),
+            (text: "Heptacosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C27:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "28:0": (
+        names: [
+            (text: "Montanic", sources: ["byrdwell.com"]),
+            (text: "Octacosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "Mo", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "28:1": (
+        names: [
+            (text: "Octacosenylic", sources: ["byrdwell.com"]),
+            (text: "Octacosenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C28:1", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "28:2": (
+        names: [
+            (text: "Octacosadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C28:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "29:0": (
+        names: [
+            (text: "Nonacosylic", sources: ["byrdwell.com"]),
+            (text: "Nonacosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C29:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "30:0": (
+        names: [
+            (text: "Melissic", sources: ["byrdwell.com"]),
+            (text: "Triacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C30:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "30:1α+21c": (
+        names: [
+            (text: "Lumequeic", sources: ["byrdwell.com"]),
+            (text: "c-21-Triacontenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C30:1", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "30:2": (
+        names: [
+        ],
+        abbreviations: [
+            (text: "C30:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "31:0": (
+        names: [
+            (text: "Henatriacontylic", sources: ["byrdwell.com"]),
+            (text: "Henatriacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C31:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "32:0": (
+        names: [
+            (text: "Lacceroic", sources: ["byrdwell.com"]),
+            (text: "Dotriacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C32:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "32:1": (
+        names: [
+            (text: "Dotriacontenylic", sources: ["byrdwell.com"]),
+            (text: "Dotriacontenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C32:1", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "32:2": (
+        names: [
+            (text: "Dotriacontadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C32:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "33:0": (
+        names: [
+            (text: "Psyllic", sources: ["byrdwell.com"]),
+            (text: "Triatriacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C33:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "34:0": (
+        names: [
+            (text: "Gheddic", sources: ["byrdwell.com"]),
+            (text: "Tetratriacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C34:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "34:1": (
+        names: [
+            (text: "Tetratriacontenylic", sources: ["byrdwell.com"]),
+            (text: "Tetratriacontenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C34:1", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "34:2": (
+        names: [
+            (text: "Tetratriacontadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C34:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "35:0": (
+        names: [
+            (text: "Ceroplastic", sources: ["byrdwell.com"]),
+            (text: "Pentatriacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C35:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "36:0": (
+        names: [
+            (text: "Hexatriacontylic", sources: ["byrdwell.com"]),
+            (text: "Hexatriacontanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C36:0", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "36:1": (
+        names: [
+            (text: "Hexatriacontenylic", sources: ["byrdwell.com"]),
+            (text: "Hexatriacontenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C36:1", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "36:2": (
+        names: [
+            (text: "Hexatriacontadienoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "C36:2", sources: ["byrdwell.com"]),
+        ],
+    ),
+}

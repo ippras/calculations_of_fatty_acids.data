@@ -1,0 +1,22 @@
+DOI,Index,Date,Genus,Species,Name,Lipid,StereospecificNumbers,Method,Label,FattyAcid,Value
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""Myristic""]","[(chain_length:14,unsaturated_bonds:[])]",0.081
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.102
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.169
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.279
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.357
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.009
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,2,3",Experimental,"[""Erucic""]","[(chain_length:22,unsaturated_bonds:[(position:13,kind:Double(Cis))])]",0.003
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""Myristic""]","[(chain_length:14,unsaturated_bonds:[])]",0.042
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.073
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.111
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.337
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.409
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.022
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,2,Experimental,"[""Erucic""]","[(chain_length:22,unsaturated_bonds:[(position:13,kind:Double(Cis))])]",0.006
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""Myristic""]","[(chain_length:14,unsaturated_bonds:[])]",0.101
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.116
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.198
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.25
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.331
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.0025
+10.1016/j.indcrop.2009.04.004,1,2009-09-01,Mimusops,Mimusops elengi,M. elengi,Triacylglycerol,"1,3",Calculated(Internal),"[""Erucic""]","[(chain_length:22,unsaturated_bonds:[(position:13,kind:Double(Cis))])]",0.0015

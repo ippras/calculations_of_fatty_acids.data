@@ -1,0 +1,14 @@
+DOI,Index,Date,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.0901
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.0013
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Margaric""]","[(chain_length:17,unsaturated_bonds:[])]",0.0011
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.0288
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.2224
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.4491
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Pinolenic""]","[(chain_length:18,unsaturated_bonds:[(position:5,kind:Double(Cis)),(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.0041
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Gondoic""]","[(chain_length:20,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",0.0012
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.0065
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Eicosenoic""]","[(chain_length:20,unsaturated_bonds:[(position:8,kind:Double(Cis)),(position:11,kind:Double(Cis))])]",0.0079
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Dihomolinoleic""]","[(chain_length:20,unsaturated_bonds:[(position:11,kind:Double(Cis)),(position:14,kind:Double(Cis))])]",0.0272
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Sciadonic""]","[(chain_length:20,unsaturated_bonds:[(position:5,kind:Double(Cis)),(position:11,kind:Double(Cis)),(position:14,kind:Double(Cis))])]",0.145
+10.1016/j.indcrop.2019.111917,1,2020-01-01,Torreya,Torreya grandis,Mufei,Total,Experimental,"[""Juniperonic""]","[(chain_length:20,unsaturated_bonds:[(position:5,kind:Double(Cis)),(position:11,kind:Double(Cis)),(position:14,kind:Double(Cis)),(position:17,kind:Double(Cis))])]",0.0044

@@ -1,0 +1,396 @@
+// Trivial names of unbranched acyclic fatty acids (en).
+// Key: fatty_acid alpha notation. The first name in `names` is the most common one.
+// Source: Byrdwell, Fatty Acids, https://byrdwell.com/Triacylglycerols/FattyAcids.htm.
+{
+    "4:0": (
+        names: [
+            (text: "Butyric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "5:0": (
+        names: [
+            (text: "Valeric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "6:0": (
+        names: [
+            (text: "Caproic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "7:0": (
+        names: [
+            (text: "Enanthic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "8:0": (
+        names: [
+            (text: "Caprylic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "9:0": (
+        names: [
+            (text: "Pelargonic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "10:0": (
+        names: [
+            (text: "Capric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "11:0": (
+        names: [
+            (text: "Undecylic", sources: ["byrdwell.com"]),
+            (text: "Hendecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "12:0": (
+        names: [
+            (text: "Lauric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "13:0": (
+        names: [
+            (text: "Tridecylic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "14:0": (
+        names: [
+            (text: "Myristic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "16:0": (
+        names: [
+            (text: "Palmitic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "16:1α+9c": (
+        names: [
+            (text: "Palmitoleic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "16:1α+9t": (
+        names: [
+            (text: "Palmitelaidic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "17:0": (
+        names: [
+            (text: "Margaric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:0": (
+        names: [
+            (text: "Stearic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:1α+9c": (
+        names: [
+            (text: "Oleic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:1α+9t": (
+        names: [
+            (text: "Elaidic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:2α+9c,+12c": (
+        names: [
+            (text: "Linoleic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:3α+6c,+9c,+12c": (
+        names: [
+            (text: "γ-Linolenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "GLA", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "18:3α+8c,+10t,+12c": (
+        names: [
+            (text: "Jacaric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:3α+9c,+11t,+13t": (
+        names: [
+            (text: "α-Eleostearic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:3α+9c,+12c,+15c": (
+        names: [
+            (text: "α-Linolenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:3α+9t,+11t,+13c": (
+        names: [
+            (text: "Catalpic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:3α+9t,+11t,+13t": (
+        names: [
+            (text: "β-Eleostearic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "18:4α+6c,+9c,+12c,+15c": (
+        names: [
+            (text: "Stearidonic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:0": (
+        names: [
+            (text: "Arachidic", sources: ["byrdwell.com"]),
+            (text: "Eicosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:1α+9c": (
+        names: [
+            (text: "Gadoleic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:1α+11c": (
+        names: [
+            (text: "Gondoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:2α+11c,+14c": (
+        names: [
+            (text: "Dihomolinoleic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:3α+5c,+8c,+11c": (
+        names: [
+            (text: "Mead", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:3α+8c,+11c,+14c": (
+        names: [
+            (text: "Bishomo-γ-linolenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:3α+11c,+14c,+17c": (
+        names: [
+            (text: "Bishomo-α-linolenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:4α+5c,+8c,+11c,+14c": (
+        names: [
+            (text: "Arachidonic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "20:5α+5c,+8c,+11c,+14c,+17c": (
+        names: [
+            (text: "Eicosapentaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "EPA", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:0": (
+        names: [
+            (text: "Behenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "22:1α+13c": (
+        names: [
+            (text: "Erucic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "22:3α+5c,+13c,+16c": (
+        names: [
+            (text: "Eranthic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "22:4α+7c,+10c,+13c,+16c": (
+        names: [
+            (text: "Adrenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "22:5α+7c,+10c,+13c,+16c,+19c": (
+        names: [
+            (text: "Docosapentaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "DPA", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "22:6α+4c,+7c,+10c,+13c,+16c,+19c": (
+        names: [
+            (text: "Docosahexaenoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+            (text: "DHA", sources: ["byrdwell.com"]),
+        ],
+    ),
+    "24:0": (
+        names: [
+            (text: "Lignoceric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "24:1α+15c": (
+        names: [
+            (text: "Nervonic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "24:6α+6c,+9c,+12c,+15c,+18c,+21c": (
+        names: [
+            (text: "Tetracosahexaenylic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "25:0": (
+        names: [
+            (text: "Hyenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "26:0": (
+        names: [
+            (text: "Cerotic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "26:1α+17c": (
+        names: [
+            (text: "Ximenic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "27:0": (
+        names: [
+            (text: "Carboceric", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "28:0": (
+        names: [
+            (text: "Montanic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "30:0": (
+        names: [
+            (text: "Melissic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "30:1α+21c": (
+        names: [
+            (text: "Lumequeic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "32:0": (
+        names: [
+            (text: "Lacceroic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "33:0": (
+        names: [
+            (text: "Psyllic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "34:0": (
+        names: [
+            (text: "Gheddic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+    "35:0": (
+        names: [
+            (text: "Ceroplastic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [
+        ],
+    ),
+}

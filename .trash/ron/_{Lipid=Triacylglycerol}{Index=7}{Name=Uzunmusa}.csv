@@ -1,0 +1,19 @@
+﻿DOI,Index,Date,Genus,Species,Name,Lipid,StereospecificNumbers,Method,Label,FattyAcid,Value
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Myristic,"{""Carbon"":14,""Indices"":[]}",0.0003
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Palmitic,"{""Carbon"":16,""Indices"":[]}",0.0575
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Palmitoleic,"{""Carbon"":16,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false}]}",0.0029
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Heptadecanoic,"{""Carbon"":17,""Indices"":[]}",0.0004
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Heptadecenoic,"{""Carbon"":17,""Indices"":[{""Index"":10,""Triple"":false,""Parity"":false}]}",0.0007
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Stearic,"{""Carbon"":18,""Indices"":[]}",0.0209
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Oleic,"{""Carbon"":18,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false}]}",0.8103
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Linoleic,"{""Carbon"":18,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false},{""Index"":12,""Triple"":false,""Parity"":false}]}",0.1035
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Linolenic,"{""Carbon"":18,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false},{""Index"":12,""Triple"":false,""Parity"":false},{""Index"":15,""Triple"":false,""Parity"":false}]}",0.0009
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Arachidic,"{""Carbon"":20,""Indices"":[]}",0.0011
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,"1,2,3",Experimental,Gadoleic,"{""Carbon"":20,""Indices"":[{""Index"":11,""Triple"":false,""Parity"":false}]}",0.0015
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Palmitic,"{""Carbon"":16,""Indices"":[]}",0.0039
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Palmitoleic,"{""Carbon"":16,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false}]}",0.0019
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Heptadecenoic,"{""Carbon"":17,""Indices"":[{""Index"":10,""Triple"":false,""Parity"":false}]}",0.0019
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Stearic,"{""Carbon"":18,""Indices"":[]}",0.0022
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Oleic,"{""Carbon"":18,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false}]}",0.9093
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Linoleic,"{""Carbon"":18,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false},{""Index"":12,""Triple"":false,""Parity"":false}]}",0.0794
+10.1007/s00217-014-2371-0,7,2014-11-06,Corylus,Corylus avellana,Uzunmusa,Triacylglycerol,2,Experimental,Linolenic,"{""Carbon"":18,""Indices"":[{""Index"":9,""Triple"":false,""Parity"":false},{""Index"":12,""Triple"":false,""Parity"":false},{""Index"":15,""Triple"":false,""Parity"":false}]}",0.0015

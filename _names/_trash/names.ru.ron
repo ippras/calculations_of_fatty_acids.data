@@ -1,0 +1,451 @@
+// Trivial names of unbranched acyclic fatty acids (ru). Source: AOCS Lipid Library part 2, Table 3 (Russian column).
+(
+    acids: {
+        "2:0": (
+            names: [(text: "Уксусная", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "3:0": (
+            names: [(text: "Пропионовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "3:1α+2a": (
+            names: [(text: "Пропиоловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "3:1α+2e": (
+            names: [(text: "Акриловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "4:0": (
+            names: [(text: "Масляная", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "4:1α+2c": (
+            names: [(text: "Изокротоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "4:1α+2t": (
+            names: [(text: "Кротоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "5:0": (
+            names: [(text: "Валериановая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "6:0": (
+            names: [(text: "Капроновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "6:1α+3t": (
+            names: [(text: "Гидросорбиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "6:2α+2t,+4t": (
+            names: [(text: "Сорбиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "7:0": (
+            names: [(text: "Энантовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "8:0": (
+            names: [(text: "Каприловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "9:0": (
+            names: [(text: "Пеларгоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "10:0": (
+            names: [(text: "Каприновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "10:1α+9e": (
+            names: [(text: "Капролеиновая", sources: ["wikipedia.org"])],
+            names: [(text: "Каротиноидная", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "11:0": (
+            names: [(text: "Ундециловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "11:1α+10e": (
+            names: [(text: "Ундеценовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "11:4α+3c,+5a,+7a,+10a": (
+            names: [(text: "Дрозофилин C", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "11:5α+3c,+5a,+7a,+9e,+10e": (
+            names: [(text: "Дрозофилин D", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "12:0": (
+            names: [(text: "Лауриновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "12:1α+4t": (
+            names: [(text: "Линдеровая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "12:1α+5c": (
+            names: [(text: "Додеценовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "12:1α+9c": (
+            names: [(text: "Лауроолеиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "13:0": (
+            names: [
+                (text: "Тридекановая", sources: ["aocs.org(M)"]),
+                (text: "Тридециловая", sources: ["aocs.org(M)"]),
+            ],
+            abbreviations: [],
+        ),
+        "13:1α+11c": (
+            names: [(text: "Изодеценовая", sources: ["aocs.org"])], // подозрительно: у Isotridecenoic цепь C13
+            abbreviations: [],
+        ),
+        "13:5α+3c,+5c,+7a,+9a,+11a": (
+            names: [(text: "Изомикомицин", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "13:6α+3t,+5c,+7e,+8e,+10a,+12a": (
+            names: [(text: "Микомицин", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "14:0": (
+            names: [(text: "Миристиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "14:1α+4c": (
+            names: [(text: "Цузуевая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "14:1α+9c": (
+            names: [(text: "Миристоолеиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "14:2α+3t,+5c": (
+            names: [(text: "Мегатомовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "16:0": (
+            names: [(text: "Пальмитиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "16:1α+6c": (
+            names: [(text: "Сапиеновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "16:1α+9c": (
+            names: [(text: "Пальмитолеиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "16:1α+11c": (
+            names: [
+                (text: "Пальмитовакценовая", sources: ["aocs.org"]),
+                (text: "цис-Пальмитовакценовая", sources: ["aocs.org(M)"]),
+            ],
+            abbreviations: [],
+        ),
+        "16:3α+6c,+10c,+14c": (
+            names: [(text: "Хирагоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "17:0": (
+            names: [(text: "Маргариновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "17:2α+8a,+10t": (
+            names: [(text: "Пируловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:0": (
+            names: [(text: "Стеариновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+5t": (
+            names: [(text: "Таликтрова", sources: ["aocs.org(M)"])],
+            abbreviations: [],
+        ),
+        "18:1α+6a": (
+            names: [(text: "Тарировая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+6c": (
+            names: [(text: "Петроселиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+6t": (
+            names: [(text: "Петрозелаидиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+9a": (
+            names: [(text: "Стеароловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+9c": (
+            names: [(text: "Олеиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+9t": (
+            names: [(text: "Элаидиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+10c": (
+            names: [(text: "Изоолеиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:1α+11c": (
+            names: [
+                (text: "цис-Вакценовая", sources: ["wikipedia.org"]),
+                (text: "Асклеповая", sources: ["aocs.org"]),
+            ],
+            abbreviations: [],
+        ),
+        "18:1α+11t": (
+            names: [
+                (
+                    text: "транс-Вакценовая",
+                    sources: ["aocs.org", "wikipedia.org"],
+                ),
+            ],
+            abbreviations: [],
+        ),
+        "18:2α+5c,+9c": (
+            names: [(text: "Таксолевая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:2α+5e,+6e": (
+            names: [(text: "Лабалленовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:2α+9a,+11t": (
+            names: [
+                (text: "Крепениновая", sources: ["aocs.org"]),
+                (text: "Санталбовая", sources: ["aocs.org"]),
+                (text: "Ксименовая", sources: ["aocs.org"]),
+                (text: "Ксимениновая", sources: ["aocs.org"]),
+            ], // на странице у Agonandoic, но это дубль Crepenynic
+            abbreviations: [],
+        ),
+        "18:2α+9c,+11t": (
+            names: [(text: "Руменовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:2α+9c,+12a": (
+            names: [(text: "Крепениновая", sources: ["aocs.org"])], // на странице у Agonandoic, но это дубль Crepenynic
+            abbreviations: [],
+        ),
+        "18:2α+9c,+12c": (
+            names: [(text: "Линолевая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:2α+10t,+12t": (
+            names: [(text: "10,12-Линолевая кислота", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+5c,+9c,+12c": (
+            names: [(text: "Пиноленовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+5t,+9c,+12c": (
+            names: [(text: "Колумбиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+6c,+9c,+12c": (
+            names: [(text: "γ-Линоленовая", sources: ["aocs.org"])],
+            abbreviations: [(text: "ГЛК", sources: ["aocs.org"])],
+        ),
+        "18:3α+8c,+10c,+12c": (
+            names: [(text: "β-Календовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+8c,+10c,+12t": (
+            names: [(text: "α-Календовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+9a,+11a,+17e": (
+            names: [
+                (text: "Эритрогеновая", sources: ["aocs.org"]),
+                (text: "изановая", sources: ["aocs.org"]),
+            ],
+            abbreviations: [],
+        ),
+        "18:3α+9c,+11t,+13c": (
+            names: [(text: "Пуниковая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+9c,+11t,+13t": (
+            names: [(text: "α-Элеостеариновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+9c,+12a,+14c": (
+            names: [(text: "Дегидрокрепениновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+9c,+12c,+15c": (
+            names: [(text: "α-Линоленовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+9t,+11t,+13c": (
+            names: [(text: "Каталпиковая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+9t,+11t,+13t": (
+            names: [(text: "β-Элеостеариновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:3α+10t,+12t,+14t": (
+            names: [(text: "Псевдоэлеостеариновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:4α+5c,+9c,+12c,+15c": (
+            names: [(text: "Конифероновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:4α+9c,+11t,+13t,+15c": (
+            names: [(text: "α-Паринаровая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "18:4α+9t,+11t,+13t,+15t": (
+            names: [(text: "β-Паринаровая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:0": (
+            names: [(text: "Арахиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:1α+9c": (
+            names: [(text: "Гадолеиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:1α+11c": (
+            names: [(text: "Гондоиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:2α+11c,+14c": (
+            names: [(text: "Дигомо-линолевая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:3α+5c,+8c,+11c": (
+            names: [(text: "Мидовая кислота", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:3α+5c,+11c,+14c": (
+            names: [(text: "Сциадоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:3α+7c,+11c,+14c": (
+            names: [(text: "Дигомо-пиноленовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:3α+11c,+14c,+17c": (
+            names: [(text: "Дигомо-линоленовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:4α+5c,+8c,+11c,+14c": (
+            names: [(text: "Арахидоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "20:5α+5c,+8c,+11c,+14c,+17c": (
+            names: [(text: "Тимнодоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:0": (
+            names: [(text: "Бегеновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:1α+11c": (
+            names: [(text: "цис-Цетолеиновая", sources: ["aocs.org(M)"])],
+            abbreviations: [],
+        ),
+        "22:1α+11t": (
+            names: [(text: "транс-Цетолеиновая", sources: ["aocs.org(M)"])],
+            abbreviations: [],
+        ),
+        "22:1α+13a": (
+            names: [(text: "Бегенолевая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:1α+13c": (
+            names: [(text: "Эруковая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:1α+13t": (
+            names: [(text: "Брассидиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:4α+7c,+10c,+13c,+16c": (
+            names: [(text: "Адреновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:5α+4c,+8c,+12c,+15c,+19c": (
+            names: [(text: "Клупадоновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:5α+7c,+10c,+13c,+16c,+19c": (
+            names: [(text: "Докозапентаеновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "22:6α+4c,+7c,+10c,+13c,+16c,+19c": (
+            names: [(text: "Докозагексаеновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "24:0": (
+            names: [(text: "Лигноцериновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "24:1α+15c": (
+            names: [
+                (text: "Нервоновая", sources: ["aocs.org"]),
+                (text: "ацетэруковая", sources: ["aocs.org"]),
+            ],
+            abbreviations: [],
+        ),
+        "24:6α+6c,+9c,+12c,+15c,+18c,+21c": (
+            names: [(text: "Низиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "25:0": (
+            names: [(text: "Гиениновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "26:0": (
+            names: [(text: "Церотиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "26:1α+17c": (
+            names: [(text: "Ксименовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "27:0": (
+            names: [(text: "Карбоцериновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "28:0": (
+            names: [(text: "Монтановая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "30:0": (
+            names: [(text: "Мелиссиновая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "33:0": (
+            names: [(text: "Псилластеариловая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "34:0": (
+            names: [(text: "Геддовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+        "35:0": (
+            names: [(text: "Церопластовая", sources: ["aocs.org"])],
+            abbreviations: [],
+        ),
+    },
+)

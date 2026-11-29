@@ -1,0 +1,17 @@
+DOI,Index,Date,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Lauric""]","[(chain_length:12,unsaturated_bonds:[])]",0.0006
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Myristic""]","[(chain_length:14,unsaturated_bonds:[])]",0.0019
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Pentadecylic""]","[(chain_length:15,unsaturated_bonds:[])]",0.0005
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.0795
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.001
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Margaric""]","[(chain_length:17,unsaturated_bonds:[])]",0.0009
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Heptadecenoic""]","[(chain_length:17,unsaturated_bonds:[(position:10,kind:Double(Cis))])]",0.0005
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.0193
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.1609
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.4807
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""γ-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:6,kind:Double(Cis)),(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.0892
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.1502
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",0.0
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Gondoic""]","[(chain_length:20,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",0.0119
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,"[""Erucic""]","[(chain_length:22,unsaturated_bonds:[(position:13,kind:Double(Cis))])]",0.0
+10.3390/app13085114,2,2023-04-02,Ribes,Ribes nigrum,Black currant seed oil,Neutral,Experimental,,,0.0029

@@ -1,0 +1,11 @@
+// Extension: structures added by the user (names not assigned yet).
+(
+    acids: {
+        // SKIPPED c16c0c0: bond position 0 is invalid
+        "16:2α+7c,+10c": (names: [], abbreviations: []),
+        "16:2α+9c,+12c": (names: [], abbreviations: []),
+        "16:4α+4c,+7c,+10c,+13c": (names: [], abbreviations: []),
+        "22:1α+15c": (names: [], abbreviations: []),
+        "22:2α+13c,+16c": (names: [], abbreviations: []),
+    },
+)

@@ -1,3 +1,9 @@
-# [Montesano (2018)](https://doi.org/10.3390/foods7030030)
+# [Montesano2018](https://doi.org/10.3390/foods7030030)
 
-_Cucurbita maxima L._ (var. Berrettina)
+- Total
+
+    1. **Berrettina**: _Cucurbita maxima_
+
+- Triacylglycerol
+
+    1. **Berrettina**: _Cucurbita maxima_

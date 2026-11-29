@@ -1,0 +1,848 @@
+// Trivial names of unbranched acyclic fatty acids (en).
+// Key: fatty_acid alpha notation. The first name in `names` is the most common one.
+// sources: "aocs.org" = AOCS Lipid Library (part 1 + part 2), "byrdwell.com" = byrdwell.com FattyAcids page.
+{
+    "2:0": (
+        names: [(text: "Acetic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "3:0": (
+        names: [(text: "Propionic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "3:1α+2a": (
+        names: [(text: "Propiolic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "3:1α+2e": (
+        names: [(text: "Acrylic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "4:0": (
+        names: [(text: "Butyric", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "4:1α+2c": (
+        names: [(text: "Isocrotonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "4:1α+2t": (
+        names: [(text: "Crotonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "5:0": (
+        names: [
+            (text: "Valeric", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Valerianic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "6:0": (
+        names: [
+            (text: "Caproic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Capronic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "6:1α+3t": (
+        names: [(text: "Hydrosorbic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "6:2α+2t,+4t": (
+        names: [(text: "Sorbic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "7:0": (
+        names: [
+            (text: "Oenanthic", sources: ["aocs.org"]),
+            (text: "Enanthic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Enanthoic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "8:0": (
+        names: [(text: "Caprylic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "9:0": (
+        names: [
+            (text: "Pelargonic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Nonylic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "10:0": (
+        names: [
+            (text: "Capric", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Caprinic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "10:1α+4c": (
+        names: [(text: "Obtusilic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:1α+9e": (
+        names: [(text: "Caproleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:2α+2c,+4c": (
+        names: [(text: "cis,cis-Stillingic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:2α+2t,+4c": (
+        names: [(text: "trans,cis-Stillingic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:3α+2c,+4a,+6a": (
+        names: [(text: "cis-Lachnophyllic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:4α+2c,+4a,+6a,+8t": (
+        names: [(text: "Z,E-Matricaric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:4α+2e,+4a,+6a,+8a": (
+        names: [(text: "Dehydromatricaric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "10:4α+2t,+4a,+6a,+8t": (
+        names: [(text: "Matricaric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "11:0": (
+        names: [
+            (text: "Undecylic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Hendecanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [],
+    ),
+    "11:1α+10e": (
+        names: [
+            (text: "Undecylenic", sources: ["aocs.org"]),
+            (text: "Hendecenoic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "11:4α+3c,+5a,+7a,+10a": (
+        names: [(text: "Drosophilin C", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "11:5α+3c,+5a,+7a,+9e,+10e": (
+        names: [(text: "Drosophilin D", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "12:0": (
+        names: [
+            (text: "Lauric", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Laurostearic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "12:1α+4t": (
+        names: [(text: "Linderic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "12:1α+5c": (
+        names: [
+            (text: "Lauroleinic", sources: ["aocs.org"]),
+            (text: "Denticetic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "12:1α+9c": (
+        names: [(text: "Lauroleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "12:5α+3c,+5c,+7c,+9c,+11e": (
+        names: [(text: "Ajenoic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "13:0": (
+        names: [(text: "Tridecylic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "13:1α+11c": (
+        names: [(text: "Isotridecenoic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "13:5α+3c,+5c,+7a,+9a,+11a": (
+        names: [(text: "Isomycomycin", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "13:6α+3t,+5c,+7e,+8e,+10a,+12a": (
+        names: [(text: "Mycomycin", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "14:0": (
+        names: [(text: "Myristic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "14:1α+4c": (
+        names: [
+            (text: "Tsuzuic", sources: ["aocs.org"]),
+            (text: "Tsuduic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "14:1α+5c": (
+        names: [(text: "Physeteric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "14:1α+9c": (
+        names: [(text: "Myristoleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "14:1α+9t": (
+        names: [(text: "Myristelaidic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "14:2α+3t,+5c": (
+        names: [
+            (text: "Megatomic", sources: ["aocs.org"]),
+            (text: "Megatomoic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "14:2α+5c,+8c": (
+        names: [(text: "Goshuyic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "14:4α+2t,+4t,+8a,+10a": (
+        names: [(text: "Anacyclic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "16:0": (
+        names: [
+            (text: "Palmitic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Aethalic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "16:1α+2t": (
+        names: [(text: "Gaidic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "16:1α+6c": (
+        names: [(text: "Sapienic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "16:1α+7a": (
+        names: [(text: "Palmitolic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "16:1α+7c": (
+        names: [(text: "Hypogeic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "16:1α+9c": (
+        names: [
+            (text: "Palmitoleic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Physetoleic", sources: ["aocs.org"]),
+            (text: "Zoomaric", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "16:1α+9t": (
+        names: [(text: "Palmitelaidic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "16:1α+11c": (
+        names: [
+            (text: "Palmitvaccenic", sources: ["aocs.org"]),
+            (text: "Tanacetumoleic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "16:1α+11t": (
+        names: [
+            (text: "Lycopodic", sources: ["aocs.org"]),
+            (text: "Lycopodiumoleic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "16:3α+6c,+10c,+14c": (
+        names: [(text: "Hiragonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "16:3α+7c,+10c,+13c": (
+        names: [(text: "Roughanic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "17:0": (
+        names: [
+            (text: "Margaric", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Daturic", sources: ["aocs.org"]),
+            (text: "Daturinic", sources: ["aocs.org"]),
+            (text: "Heptadecylic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "17:1α+8c": (
+        names: [(text: "Civetic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "17:2α+8a,+10t": (
+        names: [
+            (text: "Pyrulic", sources: ["aocs.org"]),
+            (text: "Leptomeric", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "17:2α+8c,+11c": (
+        names: [(text: "Norlinoleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "17:3α+8c,+11c,+14c": (
+        names: [(text: "Norlinolenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:0": (
+        names: [
+            (text: "Stearic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Bassinic", sources: ["aocs.org"]),
+            (text: "Lactaric", sources: ["aocs.org"]),
+            (text: "Stearophanic", sources: ["aocs.org"]),
+            (text: "Talgic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:1α+5t": (
+        names: [(text: "Thalictric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:1α+6a": (
+        names: [(text: "Tariric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:1α+6c": (
+        names: [
+            (text: "Petroselinic", sources: ["aocs.org"]),
+            (text: "Petroselic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:1α+6t": (
+        names: [(text: "Petroselaidic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:1α+9a": (
+        names: [(text: "Stearolic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:1α+9c": (
+        names: [
+            (text: "Oleic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Rapinic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:1α+9t": (
+        names: [(text: "Elaidic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "18:1α+10c": (
+        names: [(text: "Isooleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:1α+11c": (
+        names: [
+            (text: "cis-Vaccenic", sources: ["aocs.org"]),
+            (text: "Asclepic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:1α+11t": (
+        names: [(text: "Vaccenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+5c,+8c": (
+        names: [(text: "Sebaleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+5c,+9c": (
+        names: [(text: "Taxoleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+5c,+11c": (
+        names: [
+            (text: "Ephedrenic", sources: ["aocs.org"]),
+            (text: "Ephedric", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:2α+5e,+6e": (
+        names: [(text: "Laballenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+6a,+17e": (
+        names: [(text: "Alvaradoic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+6c,+11c": (
+        names: [(text: "Cilienic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+8a,+10c": (
+        names: [(text: "Xionenynic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+8a,+17e": (
+        names: [(text: "Alvaradonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+9a,+11t": (
+        names: [
+            (text: "Agonandoic", sources: ["aocs.org"]),
+            (text: "Santalbic", sources: ["aocs.org"]),
+            (text: "Ximenynic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:2α+9c,+11c": (
+        names: [(text: "Ricinenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+9c,+11t": (
+        names: [(text: "Rumenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+9c,+12a": (
+        names: [
+            (text: "Crepenynic", sources: ["aocs.org"]),
+            (text: "Crepeninic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:2α+9c,+12c": (
+        names: [
+            (text: "Linoleic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Leinolic", sources: ["aocs.org"]),
+            (text: "Linolic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:2α+9t,+11t": (
+        names: [(text: "Mangold's", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+9t,+12t": (
+        names: [
+            (text: "Linelaidic", sources: ["aocs.org"]),
+            (text: "Linolelaidic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:2α+10t,+12t": (
+        names: [(text: "Mikusch's", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:2α+11t,+15c": (
+        names: [(text: "Vaccelenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+3t,+9c,+12c": (
+        names: [(text: "Caleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+5c,+9c,+12c": (
+        names: [(text: "Pinolenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+5e,+6e,+16c": (
+        names: [
+            (text: "R-Lamenallenic", sources: ["aocs.org"]), // FTL key c18r5e6c16
+            (text: "S-Lamenallenic", sources: ["aocs.org"]), // FTL key c18s5e6c16
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+5t,+9c,+12c": (
+        names: [
+            (text: "Columbinic", sources: ["aocs.org"]),
+            (text: "Aquilegic", sources: ["aocs.org"]),
+            (text: "Isolinolenic", sources: ["aocs.org"]),
+            (text: "Ranunculeic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+6c,+9c,+12c": (
+        names: [
+            (text: "γ-Linolenic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Gamolenic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [(text: "GLA", sources: ["aocs.org", "byrdwell.com"])],
+    ),
+    "18:3α+8c,+10c,+12c": (
+        names: [(text: "β-Calendic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+8c,+10c,+12t": (
+        names: [
+            (text: "α-Calendic", sources: ["aocs.org"]),
+            (text: "Calendulic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+8c,+10t,+12c": (
+        names: [
+            (text: "Jacaranda", sources: ["aocs.org"]),
+            (text: "Jacaric", sources: ["aocs.org", "byrdwell.com"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+9a,+11a,+13c": (
+        names: [(text: "Bolekic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+9a,+11a,+13t": (
+        names: [(text: "Exocarpic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+9a,+11a,+17e": (
+        names: [
+            (text: "Isanic", sources: ["aocs.org"]),
+            (text: "Erythrogenic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+9c,+11t,+13c": (
+        names: [
+            (text: "Punicic", sources: ["aocs.org"]),
+            (text: "Punicinic", sources: ["aocs.org"]),
+            (text: "Trichosanoic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+9c,+11t,+13t": (
+        names: [
+            (text: "α-Eleostearic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Eleostearinic", sources: ["aocs.org"]),
+            (text: "Margarolic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+9c,+11t,+15c": (
+        names: [(text: "Rumelenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+9c,+12a,+14c": (
+        names: [(text: "Dehydrocrepenynic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+9c,+12c,+15c": (
+        names: [(text: "α-Linolenic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [(text: "ALA", sources: [])],
+    ),
+    "18:3α+9c,+13t,+15c": (
+        names: [(text: "Isorumelenic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:3α+9t,+11t,+13c": (
+        names: [(text: "Catalpic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "18:3α+9t,+11t,+13t": (
+        names: [(text: "β-Eleostearic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "18:3α+9t,+12t,+15t": (
+        names: [
+            (text: "Linolenelaidic", sources: ["aocs.org"]),
+            (text: "Elaidolinolenic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "18:3α+10t,+12t,+14t": (
+        names: [(text: "Pseudoeleostearic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:4α+5c,+9c,+12c,+15c": (
+        names: [(text: "Coniferonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:4α+6a,+9c,+12c,+15c": (
+        names: [(text: "Dicramin", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:4α+6c,+9c,+12c,+15c": (
+        names: [(text: "Stearidonic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "18:4α+8c,+10c,+12c,+14t": (
+        names: [(text: "Ixoric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:4α+9c,+11t,+13t,+15c": (
+        names: [(text: "α-Parinaric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "18:4α+9t,+11t,+13t,+15t": (
+        names: [(text: "β-Parinaric", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:0": (
+        names: [
+            (text: "Arachidic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Eicosanoic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [],
+    ),
+    "20:1α+9c": (
+        names: [
+            (text: "Gadoleic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Gondoleic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "20:1α+9t": (
+        names: [(text: "Gadelaidic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:1α+11c": (
+        names: [(text: "Gondoic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "20:1α+13c": (
+        names: [(text: "Paullinic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:2α+5c,+11c": (
+        names: [(text: "Keteleeronic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:2α+7c,+11c": (
+        names: [(text: "Dihomotaxoleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:2α+7e,+8e": (
+        names: [(text: "Phlomic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:2α+11c,+14c": (
+        names: [
+            (text: "Dihomolinoleic", sources: ["aocs.org", "byrdwell.com"]),
+        ],
+        abbreviations: [],
+    ),
+    "20:3α+5c,+8c,+11c": (
+        names: [(text: "Mead", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "20:3α+5c,+11c,+14c": (
+        names: [
+            (text: "Sciadonic", sources: ["aocs.org"]),
+            (text: "Calthic", sources: ["aocs.org"]),
+            (text: "Podocarpic", sources: ["aocs.org"]),
+            (text: "Sciadopinolenic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "20:3α+7c,+11c,+14c": (
+        names: [
+            (text: "Dihomopinolenic", sources: ["aocs.org"]),
+            (text: "Bishomopinolenic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "20:3α+7c,+11c,+14t": (
+        names: [(text: "Bishomocolumbinic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:3α+8c,+11c,+14c": (
+        names: [
+            (text: "Dihomo-γ-linolenic", sources: ["aocs.org"]),
+            (
+                text: "Bishomo-γ-linolenic",
+                sources: ["aocs.org", "byrdwell.com"],
+            ),
+        ],
+        abbreviations: [(text: "DGLA", sources: [])],
+    ),
+    "20:3α+11c,+14c,+17c": (
+        names: [
+            (text: "Dihomo-α-linolenic", sources: []), // not found on the pages
+            (text: "Dihomolinolenic", sources: ["aocs.org"]),
+            (
+                text: "Bishomo-α-linolenic",
+                sources: ["aocs.org", "byrdwell.com"],
+            ),
+        ],
+        abbreviations: [(text: "DALA", sources: [])],
+    ),
+    "20:4α+4c,+8c,+12c,+15c": (
+        names: [
+            (text: "Moroctic", sources: ["aocs.org"]),
+            (text: "Morotic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "20:4α+5c,+8c,+11c,+14c": (
+        names: [(text: "Arachidonic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "20:4α+5c,+11c,+14c,+17c": (
+        names: [(text: "Juniperonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:5α+5c,+8c,+10t,+12t,+14c": (
+        names: [(text: "Bosseopentaenoic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "20:5α+5c,+8c,+11c,+14c,+17c": (
+        names: [
+            (text: "Eicosapentaenoic", sources: ["byrdwell.com"]),
+            (text: "Timnodonic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [(text: "EPA", sources: ["aocs.org", "byrdwell.com"])],
+    ),
+    "22:0": (
+        names: [(text: "Behenic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "22:1α+11c": (
+        names: [(text: "Cetoleic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "22:1α+11t": (
+        names: [
+            (text: "Cetelaidic", sources: ["aocs.org"]),
+            (text: "Catelaidic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "22:1α+13a": (
+        names: [(text: "Behenolic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "22:1α+13c": (
+        names: [(text: "Erucic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "22:1α+13t": (
+        names: [(text: "Brassidic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "22:3α+5c,+13c,+16c": (
+        names: [(text: "Eranthic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "22:3α+7c,+10c,+13c": (
+        names: [(text: "Dihomo Mead's", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "22:4α+7c,+10c,+13c,+16c": (
+        names: [(text: "Adrenic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "22:5α+4c,+8c,+12c,+15c,+19c": (
+        names: [(text: "Clupadonic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "22:5α+7c,+10c,+13c,+16c,+19c": (
+        names: [
+            (text: "Docosapentaenoic", sources: ["byrdwell.com"]),
+            (text: "Osbond's", sources: ["aocs.org"]),
+        ],
+        abbreviations: [(text: "DPA", sources: ["aocs.org", "byrdwell.com"])],
+    ),
+    "22:6α+4c,+7c,+10c,+13c,+16c,+19c": (
+        names: [
+            (text: "Docosahexaenoic", sources: ["byrdwell.com"]),
+            (text: "Cervonic", sources: ["aocs.org"]),
+            (text: "Clupanodonic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [(text: "DHA", sources: ["aocs.org", "byrdwell.com"])],
+    ),
+    "24:0": (
+        names: [
+            (text: "Lignoceric", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Carnaubic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "24:1α+15c": (
+        names: [(text: "Nervonic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "24:1α+15t": (
+        names: [(text: "trans-Selacholeic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "24:6α+6c,+9c,+12c,+15c,+18c,+21c": (
+        names: [
+            (text: "Nisinic", sources: ["aocs.org"]),
+            (text: "Tetracosahexaenylic", sources: ["byrdwell.com"]),
+        ],
+        abbreviations: [],
+    ),
+    "25:0": (
+        names: [(text: "Hyenic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "26:0": (
+        names: [
+            (text: "Cerotic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Ceratinic", sources: ["aocs.org"]),
+            (text: "Ceric", sources: ["aocs.org"]),
+            (text: "Cerinic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "26:1α+17c": (
+        names: [(text: "Ximenic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "26:5α+11c,+14c,+17c,+20c,+23c": (
+        names: [(text: "Shibic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "26:6α+8e,+11e,+14e,+17e,+20e,+23e": (
+        names: [(text: "Thynnic", sources: ["aocs.org"])],
+        abbreviations: [],
+    ),
+    "27:0": (
+        names: [(text: "Carboceric", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "28:0": (
+        names: [(text: "Montanic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "30:0": (
+        names: [(text: "Melissic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+    "30:1α+21c": (
+        names: [
+            (text: "Lumequeic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Lumequic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "32:0": (
+        names: [
+            (text: "Lacceric", sources: ["aocs.org"]),
+            (text: "Lacceroic", sources: ["aocs.org", "byrdwell.com"]),
+        ],
+        abbreviations: [],
+    ),
+    "33:0": (
+        names: [
+            (text: "Psyllic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Ceromelissic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "34:0": (
+        names: [
+            (text: "Gheddic", sources: ["aocs.org", "byrdwell.com"]),
+            (text: "Geddic", sources: ["aocs.org"]),
+            (text: "Ghedoic", sources: ["aocs.org"]),
+        ],
+        abbreviations: [],
+    ),
+    "35:0": (
+        names: [(text: "Ceroplastic", sources: ["aocs.org", "byrdwell.com"])],
+        abbreviations: [],
+    ),
+}

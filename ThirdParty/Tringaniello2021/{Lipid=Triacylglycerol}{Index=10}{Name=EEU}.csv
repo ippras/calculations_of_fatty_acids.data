@@ -1,0 +1,12 @@
+DOI,Index,Date,Genus,Species,Name,Lipid,StereospecificNumbers,Method,Label,FattyAcid,Value
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.069
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.001
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.029
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Oleic"",""cis-Vaccenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))]),(chain_length:18,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",0.143
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.569
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""γ-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:6,kind:Double(Cis)),(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.006
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",0.005
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.17
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Gondoic""]","[(chain_length:20,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",0.003
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Stearidonic""]","[(chain_length:18,unsaturated_bonds:[(position:6,kind:Double(Cis)),(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.003
+10.3390/foods10050916,10,2021-04-22,Cannabis,Cannabis sativa,EEU,Triacylglycerol,"1,2,3",Experimental,"[""Behenic""]","[(chain_length:22,unsaturated_bonds:[])]",0.002
