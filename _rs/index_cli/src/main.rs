@@ -5,8 +5,8 @@
 //! index_cli --fix                         # автоматические исправления, затем полная проверка
 //! index_cli --readme                     # создать или обновить корневой README.md
 //! index_cli --index                       # собрать единый index.ron
-//! index_cli --readme --intermediate       # дополнительно README.md в папках с CSV
-//! index_cli --index --intermediate        # дополнительно index.ron в папках с CSV
+//! index_cli --readme --intermediate       # README.md в папках с CSV и их родителях
+//! index_cli --index --intermediate        # index.ron в папках с CSV и их родителях
 //! index_cli --sort-columns                # переставить колонки в стандартный порядок
 //! index_cli --calculate-sn123             # рассчитать Calculated(External) для [1,2,3]
 //! index_cli --calculate-sn13              # рассчитать Calculated(External) для [1,3]
@@ -67,7 +67,7 @@ struct Arguments {
     /// Собрать единый index.ron по всем CSV-файлам
     #[arg(long)]
     index: bool,
-    /// Вместе с --readme/--index дополнительно создавать README.md/index.ron в папках с CSV
+    /// Вместе с --readme/--index создавать локальные файлы во всех папках с CSV-потомками
     #[arg(long)]
     intermediate: bool,
     /// Базовый абсолютный допуск суммы Value на одну позицию; для Triacylglycerol

@@ -1,5 +1,5 @@
 //! Единый корневой index.ron для CSV-файлов во всём дереве каталога и, по запросу,
-//! локальные промежуточные индексы в каталогах, содержащих CSV.
+//! локальные промежуточные индексы во всех каталогах на пути к CSV.
 //!
 //! Индекс содержит относительный путь, хеш исходных байтов CSV и метаданные из
 //! колонок CSV. Скрытые файлы и каталоги (начинающиеся с `.`) пропускаются.
@@ -41,7 +41,8 @@ pub struct IndexReport {
 }
 
 /// Рекурсивно индексирует CSV-файлы в одном `<root>/index.ron`. При `write_intermediate`
-/// дополнительно создаёт локальный `index.ron` в каждой папке, содержащей CSV напрямую.
+/// дополнительно создаёт локальный `index.ron` в каждой папке с CSV-потомками.
+/// Каждый такой индекс содержит все CSV из своего поддерева, с локальными относительными путями.
 pub fn apply(root: &Path, write_intermediate: bool) -> IndexReport {
     let mut report = IndexReport::default();
     let files = find_csv_files(root, &mut report.problems);
@@ -93,7 +94,13 @@ pub fn apply(root: &Path, write_intermediate: bool) -> IndexReport {
         });
 
         if write_intermediate {
-            if let Some(parent) = file.path.parent().filter(|parent| *parent != root) {
+            // Записываем эту CSV-запись в индекс каждой папки между её родителем
+            // и root включительно, кроме самого root: там будет общий index.ron.
+            let mut directory = file.path.parent();
+            while let Some(parent) = directory {
+                if parent == root || !parent.starts_with(root) {
+                    break;
+                }
                 let local_path = relative_path(parent, &file.path)
                     .unwrap_or_else(|| file.file_name.clone());
                 intermediate_entries
@@ -102,8 +109,9 @@ pub fn apply(root: &Path, write_intermediate: bool) -> IndexReport {
                     .push(IndexEntry {
                         path: local_path,
                         hash,
-                        meta,
+                        meta: meta.clone(),
                     });
+                directory = parent.parent();
             }
         }
     }
@@ -118,8 +126,8 @@ pub fn apply(root: &Path, write_intermediate: bool) -> IndexReport {
         return report;
     }
 
-    // Промежуточные индексы содержат CSV, лежащие непосредственно в своей папке.
-    // Их пути относительны папке, в которой находится соответствующий index.ron.
+    // Каждый промежуточный индекс содержит все CSV из поддерева своей папки.
+    // Пути относительны папке, в которой находится соответствующий index.ron.
     for (directory, entries) in intermediate_entries {
         let label = relative_path(root, &directory.join(OUTPUT_FILE))
             .unwrap_or_else(|| OUTPUT_FILE.to_owned());
@@ -604,24 +612,38 @@ mod tests {
     }
 
     #[test]
-    fn intermediate_indexes_are_written_in_csv_directories_with_local_paths() {
+    fn intermediate_indexes_are_written_in_every_ancestor_with_local_paths() {
         let root = temp_dir();
         let data_dir = root.join("category").join("deep").join("records");
+        let sibling_dir = root.join("category").join("other");
         fs::create_dir_all(&data_dir).unwrap();
+        fs::create_dir_all(&sibling_dir).unwrap();
         fs::write(
             data_dir.join("sample.csv"),
             "Index,Year,Genus,Species,Name,Lipid\n1,2025,Acer,Acer ginnala,A. ginnala,Neutral\n",
+        )
+        .unwrap();
+        fs::write(
+            sibling_dir.join("second.csv"),
+            "Index,Year,Genus,Species,Name,Lipid\n2,2025,Acer,Acer rubrum,A. rubrum,Neutral\n",
         )
         .unwrap();
 
         let report = apply(&root, true);
         assert!(report.problems.is_empty(), "{:?}", report.problems);
         let root_index = fs::read_to_string(root.join(OUTPUT_FILE)).unwrap();
+        let category_index = fs::read_to_string(root.join("category").join(OUTPUT_FILE)).unwrap();
+        let deep_index = fs::read_to_string(root.join("category").join("deep").join(OUTPUT_FILE)).unwrap();
         let local_index = fs::read_to_string(data_dir.join(OUTPUT_FILE)).unwrap();
         assert!(root_index.contains("category/deep/records/sample.csv"));
+        assert!(root_index.contains("category/other/second.csv"));
+        assert!(category_index.contains("deep/records/sample.csv"));
+        assert!(category_index.contains("other/second.csv"));
+        assert!(deep_index.contains("records/sample.csv"));
+        assert!(!deep_index.contains("other/second.csv"));
         assert!(local_index.contains("sample.csv"));
-        assert!(!local_index.contains("category/deep/records/sample.csv"));
-        assert!(!root.join("category").join(OUTPUT_FILE).exists());
+        assert!(!category_index.contains("category/deep/records/sample.csv"));
+        assert!(!deep_index.contains("category/deep/records/sample.csv"));
 
         let second = apply(&root, true);
         assert!(second.changed.is_empty());

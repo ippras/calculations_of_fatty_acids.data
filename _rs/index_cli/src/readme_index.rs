@@ -24,7 +24,6 @@ use std::{
 /// Данные, необходимые для README. Отдельно от результата полной проверки.
 struct DatasetDirectory {
     path: PathBuf,
-    relative: String,
     name: String,
     doi: Option<String>,
     summaries: Vec<Summary>,
@@ -43,24 +42,33 @@ pub fn render(directory_name: &str, doi: Option<&str>, summaries: &[Summary]) ->
     format!("# {heading}\n\n{sections}\n")
 }
 
-/// Объединённый README корня: все корректные каталоги с CSV и их записи.
+/// Объединённый README текущей папки: все наборы данных в её поддереве.
 /// При отключённых промежуточных файлах разделы встраиваются в корневой документ;
 /// при включённых — заголовки ведут на локальные README.md.
 fn render_combined(
     directories: &[&DatasetDirectory],
+    base_directory: &Path,
     file_name: &str,
     link_to_intermediate: bool,
 ) -> String {
     let mut sections = Vec::new();
     for directory in directories {
-        let index_path = format!("{}/{file_name}", escape_link_path(&directory.relative));
+        let relative = relative_directory_path(base_directory, &directory.path)
+            .unwrap_or_default();
+        let index_path = if relative.is_empty() {
+            file_name.to_owned()
+        } else {
+            format!("{}/{file_name}", escape_link_path(&relative))
+        };
         let lipid_sections = render_lipid_sections(&directory.summaries, "###");
         let id_line = directory
             .doi
             .as_ref()
             .map(|doi| format!("\n\nDOI: [{doi}](https://doi.org/{doi})"))
             .unwrap_or_default();
-        let heading = if link_to_intermediate {
+        // Если CSV лежат непосредственно в текущей папке, ссылка вела бы на
+        // этот же README.md. Для неё оставляем обычный заголовок.
+        let heading = if link_to_intermediate && !relative.is_empty() {
             format!("## [{}]({index_path})", escape(&directory.name))
         } else {
             format!("## {}", escape(&directory.name))
@@ -68,6 +76,15 @@ fn render_combined(
         sections.push(format!("{heading}{id_line}\n\n{lipid_sections}"));
     }
     format!("# Catalog\n\n{}\n", sections.join("\n\n"))
+}
+
+fn relative_directory_path(base: &Path, path: &Path) -> Option<String> {
+    path.strip_prefix(base)
+        .ok()?
+        .components()
+        .map(|component| component.as_os_str().to_str())
+        .collect::<Option<Vec<_>>>()
+        .map(|parts| parts.join("/"))
 }
 
 fn render_lipid_sections(summaries: &[Summary], heading: &str) -> String {
@@ -200,42 +217,33 @@ pub fn apply_named(root: &Path, file_name: &str, write_intermediate: bool) -> Sy
         let doi = directory::common_doi(&summaries).map(str::to_owned);
         datasets.push(DatasetDirectory {
             path: directory.path,
-            relative: directory.relative,
             name: directory.name,
             doi,
             summaries,
         });
     }
 
-    // Корневой README нужен всегда. README.md в дочерних каталогах создаются
-    // только по явному запросу `--intermediate`.
-    for directory in &datasets {
-        let is_root = directory.path.as_path() == root;
-        if !is_root && !write_intermediate {
-            continue;
-        }
+    if datasets.is_empty() {
+        return report;
+    }
+
+    // Корневой README агрегирует всё дерево. Если CSV лежат прямо в root,
+    // они включаются в общий список без ссылки на сам README.
+    let root_dataset = datasets
+        .iter()
+        .find(|directory| directory.path.as_path() == root);
+    if datasets.len() == 1 && root_dataset.is_some() {
+        let directory = root_dataset.expect("checked above");
         let expected = render(&directory.name, directory.doi.as_deref(), &directory.summaries);
-        let label = if directory.relative.is_empty() {
-            file_name.to_owned()
-        } else {
-            text::join(&directory.relative, file_name)
-        };
         write_one(
-            &directory.path.join(file_name),
-            label,
+            &root.join(file_name),
+            file_name.to_owned(),
             &expected,
             &mut report,
         );
-    }
-
-    // Если CSV лежат непосредственно в root, Markdown-файл этой папки уже является
-    // корневым. Иначе создаём сводный Markdown-файл по дочерним каталогам.
-    let root_is_dataset = datasets
-        .iter()
-        .any(|directory| directory.path.as_path() == root);
-    if !root_is_dataset && !datasets.is_empty() {
+    } else {
         let references: Vec<&DatasetDirectory> = datasets.iter().collect();
-        let expected = render_combined(&references, file_name, write_intermediate);
+        let expected = render_combined(&references, root, file_name, write_intermediate);
         write_one(
             &root.join(file_name),
             file_name.to_owned(),
@@ -243,6 +251,54 @@ pub fn apply_named(root: &Path, file_name: &str, write_intermediate: bool) -> Sy
             &mut report,
         );
     }
+
+    if write_intermediate {
+        // Для каждой папки с CSV-потомками создаём README.md. Поэтому для
+        // `A/B/C/file.csv` файлы появятся в C, B и A, а не только в C.
+        let mut folders = BTreeSet::new();
+        for dataset in &datasets {
+            let mut folder = dataset.path.as_path();
+            while folder != root {
+                if !folder.starts_with(root) {
+                    break;
+                }
+                folders.insert(folder.to_path_buf());
+                let Some(parent) = folder.parent() else {
+                    break;
+                };
+                folder = parent;
+            }
+        }
+
+        for folder in folders {
+            let descendants: Vec<&DatasetDirectory> = datasets
+                .iter()
+                .filter(|dataset| dataset.path.starts_with(&folder))
+                .collect();
+            if descendants.is_empty() {
+                continue;
+            }
+
+            let expected = if descendants.len() == 1 && descendants[0].path == folder {
+                let dataset = descendants[0];
+                render(&dataset.name, dataset.doi.as_deref(), &dataset.summaries)
+            } else {
+                // README промежуточной папки содержит сводку всего её поддерева;
+                // ссылки на локальные README вычисляются относительно этой папки.
+                render_combined(&descendants, &folder, file_name, true)
+            };
+            let label = relative_directory_path(root, &folder)
+                .map(|relative| text::join(&relative, file_name))
+                .unwrap_or_else(|| file_name.to_owned());
+            write_one(
+                &folder.join(file_name),
+                label,
+                &expected,
+                &mut report,
+            );
+        }
+    }
+
     report
 }
 
@@ -417,14 +473,14 @@ mod tests {
         let summaries = [summary("Total", "1", "Oil", "Helianthus annuus")];
         let directory = DatasetDirectory {
             path: std::path::PathBuf::from("data/Author1997"),
-            relative: "Author1997".to_owned(),
             name: "Author1997".to_owned(),
             doi: None,
             summaries: summaries.to_vec(),
         };
-        let linked = render_combined(&[&directory], "README.md", true);
+        let base = std::path::Path::new("data");
+        let linked = render_combined(&[&directory], base, "README.md", true);
         assert!(linked.contains("## [Author1997](Author1997/README.md)"));
-        let standalone = render_combined(&[&directory], "README.md", false);
+        let standalone = render_combined(&[&directory], base, "README.md", false);
         assert!(standalone.contains("## Author1997"));
         assert!(!standalone.contains("Author1997/README.md"));
     }
@@ -438,7 +494,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let root = std::env::temp_dir().join(format!("index-cli-readme-{nonce}"));
-        let dataset = root.join("Author2025");
+        let dataset = root.join("Group").join("SubGroup").join("Author2025");
         std::fs::create_dir_all(&dataset).unwrap();
         std::fs::write(
             dataset.join("sample.csv"),
@@ -453,6 +509,8 @@ mod tests {
         assert!(report.problems.is_empty(), "{:?}", report.problems);
         assert!(root.join("README.md").is_file());
         assert!(!dataset.join("README.md").exists());
+        assert!(!root.join("Group").join("README.md").exists());
+        assert!(!root.join("Group").join("SubGroup").join("README.md").exists());
         let root_readme = std::fs::read_to_string(root.join("README.md")).unwrap();
         assert!(root_readme.contains("## Author2025"));
         assert!(!root_readme.contains("Author2025/README.md"));
@@ -460,8 +518,16 @@ mod tests {
         let report = apply_named(&root, "README.md", true);
         assert!(report.problems.is_empty(), "{:?}", report.problems);
         assert!(dataset.join("README.md").is_file());
+        let group_readme = root.join("Group").join("README.md");
+        let subgroup_readme = root.join("Group").join("SubGroup").join("README.md");
+        assert!(group_readme.is_file());
+        assert!(subgroup_readme.is_file());
+        let group_text = std::fs::read_to_string(group_readme).unwrap();
+        let subgroup_text = std::fs::read_to_string(subgroup_readme).unwrap();
+        assert!(group_text.contains("Author2025"));
+        assert!(subgroup_text.contains("Author2025"));
         let root_readme = std::fs::read_to_string(root.join("README.md")).unwrap();
-        assert!(root_readme.contains("## [Author2025](Author2025/README.md)"));
+        assert!(root_readme.contains("## [Author2025](Group/SubGroup/Author2025/README.md)"));
 
         std::fs::remove_dir_all(root).unwrap();
     }
