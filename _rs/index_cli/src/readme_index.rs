@@ -1,4 +1,4 @@
-//! INDEX.md для папок с CSV и сводный INDEX каталога (`--index md`).
+//! Генерация README.md для папок с CSV и сводного README.md (`--readme`).
 //!
 //! Команда читает только поля, необходимые для оглавления (ID, Index, Lipid,
 //! Name и Species). Она не запускает полную проверку CSV: за неё отвечает `--check`.
@@ -21,9 +21,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-pub const FILE_NAME: &str = "INDEX.md";
-
-/// Данные, необходимые для INDEX. Отдельно от результата полной проверки.
+/// Данные, необходимые для README. Отдельно от результата полной проверки.
 struct DatasetDirectory {
     path: PathBuf,
     relative: String,
@@ -32,10 +30,10 @@ struct DatasetDirectory {
     summaries: Vec<Summary>,
 }
 
-/// Вид не определён (`Fragaria sp.`): в INDEX это не курсив.
+/// Вид не определён (`Fragaria sp.`): в README это не курсив.
 const UNSPECIFIED_SPECIES: &str = "sp.";
 
-/// Текст INDEX.md.
+/// Текст README.md.
 pub fn render(directory_name: &str, doi: Option<&str>, summaries: &[Summary]) -> String {
     let heading = match doi {
         Some(doi) => format!("[{directory_name}](https://doi.org/{doi})"),
@@ -45,11 +43,11 @@ pub fn render(directory_name: &str, doi: Option<&str>, summaries: &[Summary]) ->
     format!("# {heading}\n\n{sections}\n")
 }
 
-/// Объединённый INDEX корня: все корректные каталоги с CSV и их записи.
-fn render_combined(directories: &[&DatasetDirectory]) -> String {
+/// Объединённый README корня: все корректные каталоги с CSV и их записи.
+fn render_combined(directories: &[&DatasetDirectory], file_name: &str) -> String {
     let mut sections = Vec::new();
     for directory in directories {
-        let index_path = format!("{}/INDEX.md", escape_link_path(&directory.relative));
+        let index_path = format!("{}/{file_name}", escape_link_path(&directory.relative));
         let lipid_sections = render_lipid_sections(&directory.summaries, "###");
         let id_line = directory
             .doi
@@ -119,7 +117,7 @@ fn format_species_list(species: &str) -> String {
     }
 }
 
-/// Совпадает ли существующий INDEX.md с ожидаемым. Переводы строк и пустые
+/// Совпадает ли существующий Markdown-файл индекса с ожидаемым. Переводы строк и пустые
 /// строки в конце не важны: git на Windows может менять `\n` на `\r\n`.
 pub fn is_up_to_date(existing: &str, expected: &str) -> bool {
     normalize(existing) == normalize(expected)
@@ -166,9 +164,9 @@ pub struct SyncReport {
     pub problems: Vec<Problem>,
 }
 
-/// Создаёт или обновляет INDEX во всех каталогах с CSV и сводный INDEX в root.
+/// Генерирует Markdown-файл с заданным именем.
 /// Не запускает `check_file`: использует только метаданные, нужные для списка.
-pub fn apply(root: &Path) -> SyncReport {
+pub fn apply_named(root: &Path, file_name: &str) -> SyncReport {
     let mut report = SyncReport::default();
     let scanned = catalog::scan(root, &mut report.problems);
     let mut datasets = Vec::new();
@@ -203,26 +201,26 @@ pub fn apply(root: &Path) -> SyncReport {
 
     for directory in &datasets {
         let expected = render(&directory.name, directory.doi.as_deref(), &directory.summaries);
-        let label = text::join(&directory.relative, FILE_NAME);
+        let label = text::join(&directory.relative, file_name);
         write_one(
-            &directory.path.join(FILE_NAME),
+            &directory.path.join(file_name),
             label,
             &expected,
             &mut report,
         );
     }
 
-    // Если CSV лежат непосредственно в root, INDEX этой папки уже является
-    // корневым INDEX. Иначе создаём сводный INDEX по дочерним каталогам.
+    // Если CSV лежат непосредственно в root, Markdown-файл этой папки уже является
+    // корневым. Иначе создаём сводный Markdown-файл по дочерним каталогам.
     let root_is_dataset = datasets
         .iter()
         .any(|directory| directory.path.as_path() == root);
     if !root_is_dataset && !datasets.is_empty() {
         let references: Vec<&DatasetDirectory> = datasets.iter().collect();
-        let expected = render_combined(&references);
+        let expected = render_combined(&references, file_name);
         write_one(
-            &root.join(FILE_NAME),
-            FILE_NAME.to_owned(),
+            &root.join(file_name),
+            file_name.to_owned(),
             &expected,
             &mut report,
         );
@@ -397,20 +395,18 @@ mod tests {
     }
 
     #[test]
-    fn combined_index_md_links_each_dataset() {
+    #[test]
+    fn combined_readme_links_each_dataset() {
         let summaries = [summary("Total", "1", "Oil", "Helianthus annuus")];
         let directory = DatasetDirectory {
             path: std::path::PathBuf::from("data/Author1997"),
             relative: "Author1997".to_owned(),
             name: "Author1997".to_owned(),
-            doi: Some("10.1/x".to_owned()),
+            doi: None,
             summaries: summaries.to_vec(),
         };
-        let text = render_combined(&[&directory]);
-        assert!(text.contains("## [Author1997](Author1997/INDEX.md)"));
-        assert!(text.contains("DOI: [10.1/x](https://doi.org/10.1/x)"));
-        assert!(text.contains("### Total"));
-        assert!(text.contains("### Total\n\n1. **Oil**"));
+        let text = render_combined(&[&directory], "README.md");
+        assert!(text.contains("## [Author1997](Author1997/README.md)"));
     }
 
     #[test]

@@ -40,7 +40,7 @@ use std::collections::{btree_map::Entry, BTreeMap, BTreeSet};
 /// Запас на ошибки округления чисел с плавающей точкой при сравнении с допуском.
 const EPSILON: f64 = 1e-9;
 
-/// Сведения о файле для проверок каталога и генерации INDEX.md.
+/// Сведения о файле для проверок каталога и генерации README.md.
 #[derive(Debug, Clone)]
 pub struct Summary {
     pub relative: String,

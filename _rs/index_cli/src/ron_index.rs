@@ -9,7 +9,7 @@ use std::{
     collections::{hash_map::DefaultHasher, BTreeSet},
     fs,
     hash::{Hash, Hasher},
-    path::{Path, PathBuf},
+    path::Path,
 };
 use walkdir::{DirEntry, WalkDir};
 
@@ -350,6 +350,8 @@ fn metadata_values(value: &ron::Value, join_sequence: bool) -> Vec<String> {
         match value {
             ron::Value::String(value) => values.push(value.clone()),
             ron::Value::Number(value) => {
+                // ron 0.12.x implements Serialize for Number, including all
+                // integer widths; serialize it directly to avoid precision loss.
                 if let Ok(rendered) = ron::to_string(value) {
                     values.push(rendered);
                 }
@@ -494,7 +496,7 @@ mod tests {
     #[test]
     fn embedded_ron_metadata_reads_struct_fields_and_pairs() {
         let value: ron::Value = ron::from_str(
-            r#"(Author: ["A. Author", "B. Author"], Date: "2025-07-08", meta: [("Species", "Acer ginnala")])"#,
+            r#"(Author: ["A. Author", "B. Author"], Date: "2025-07-08", Index: 2736, Replication: 2, meta: [("Species", "Acer ginnala")])"#,
         )
         .unwrap();
         let mut metadata = BTreeSet::new();
@@ -502,7 +504,19 @@ mod tests {
         assert!(metadata.contains(&("Author".to_owned(), "A. Author".to_owned())));
         assert!(metadata.contains(&("Author".to_owned(), "B. Author".to_owned())));
         assert!(metadata.contains(&("Date".to_owned(), "2025-07-08".to_owned())));
+        assert!(metadata.contains(&("Index".to_owned(), "2736".to_owned())));
+        assert!(metadata.contains(&("Replication".to_owned(), "2".to_owned())));
         assert!(metadata.contains(&("Species".to_owned(), "Acer ginnala".to_owned())));
+    }
+
+    #[test]
+    fn ron_number_metadata_preserves_wide_integers_and_floats() {
+        let large_integer = "340282366920938463463374607431768211455";
+        let integer: ron::Value = ron::from_str(large_integer).unwrap();
+        let float: ron::Value = ron::from_str("1.25").unwrap();
+
+        assert_eq!(metadata_values(&integer, false), vec![large_integer]);
+        assert_eq!(metadata_values(&float, false), vec!["1.25"]);
     }
 
     #[test]

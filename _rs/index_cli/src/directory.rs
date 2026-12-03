@@ -6,7 +6,7 @@
 //! * последовательность `Index` проверяется отдельно для каждой серии идентификатора
 //!   внутри каждого типа `Lipid`;
 //! * имя папки заканчивается годом из `Year`;
-//! * лишние файлы рядом с csv (`TEMP.md`, `INDEX.m`) — предупреждение.
+//! * лишние файлы рядом с csv (`TEMP.md`, `README.m`) — предупреждение.
 
 use crate::{catalog::FileEntry, check::Summary, id, problem::Problem, text::quote_list};
 use std::collections::{BTreeMap, BTreeSet};
@@ -41,7 +41,7 @@ fn series_key(identifier: &id::Parsed) -> Option<SeriesKey<'_>> {
         })
 }
 
-/// DOI каталога для ссылки в INDEX.md: возвращается, если у всех строк во всех
+/// DOI каталога для ссылки в README.md: возвращается, если у всех строк во всех
 /// файлах указан один и тот же DOI. Наличие дополнительных внутренних ID не мешает.
 pub fn common_doi(summaries: &[Summary]) -> Option<&str> {
     let mut common: Option<&str> = None;
@@ -193,7 +193,7 @@ pub fn check_directory(
 
     for file in other_files {
         let hint = if file.file_name.to_lowercase().starts_with("index") {
-            " (a misspelled INDEX.md?)"
+            " (a misspelled README.md?)"
         } else {
             ""
         };
@@ -403,12 +403,12 @@ mod tests {
     #[test]
     fn unexpected_files_are_warned_about() {
         let files = [FileEntry {
-            path: PathBuf::from("D/INDEX.m"),
-            relative: "D/INDEX.m".to_owned(),
-            file_name: "INDEX.m".to_owned(),
+            path: PathBuf::from("D/README.m"),
+            relative: "D/README.m".to_owned(),
+            file_name: "README.m".to_owned(),
         }];
         let problems = check_directory("D", "Name", &[], &files);
         assert_eq!(problems.len(), 1);
-        assert!(problems[0].message.contains("misspelled INDEX.md"));
+        assert!(problems[0].message.contains("misspelled README.md"));
     }
 }

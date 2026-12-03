@@ -17,10 +17,10 @@
 `cargo run -- --root=../../ThirdParty/ --calculate-sn123`
 `cargo run -- --root=../../ThirdParty/ --migrate-triacylglycerol-values`
 
-cargo run -- --root=../../Self/Microalgae --migrate-doi
-cargo run -- --root=../../Self/Microalgae --migrate-legacy-format
 cargo run -- --root=../../Self/Microalgae --sort-columns
 cargo run -- --root=../../Self/Microalgae --labels=common --overwrite
 cargo run -- --root=../../Self/Microalgae --check
 cargo run -- --root=../../Self/Microalgae --fix
-cargo run -- --root=../../Self/Microalgae --readme
+
+cargo run -- --root=../../ThirdParty --readme
+cargo run -- --root=../../ThirdParty --index

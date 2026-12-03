@@ -16,7 +16,7 @@ pub const NEUTRAL: &str = "Neutral";
 pub const PHOSPHO: &str = "Phospho";
 pub const TRIACYLGLYCEROL: &str = "Triacylglycerol";
 
-/// Порядок разделов в INDEX.md. Остальные липиды идут после них по алфавиту.
+/// Порядок разделов в Markdown-индексах. Остальные липиды идут после них по алфавиту.
 pub const MD_INDEX_ORDER: [&str; 4] = [TOTAL, NEUTRAL, PHOSPHO, TRIACYLGLYCEROL];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -115,7 +115,7 @@ pub fn is_valid_stereospecific_numbers(numbers: &[u8]) -> bool {
         && numbers.windows(2).all(|pair| pair[0] <= pair[1])
 }
 
-/// Место раздела в INDEX.md: известные липиды по порядку, остальные в конце.
+/// Место раздела в Markdown-индексах: известные липиды по порядку, остальные в конце.
 pub fn md_index_position(lipid: &str) -> usize {
     MD_INDEX_ORDER
         .iter()

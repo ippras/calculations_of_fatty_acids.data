@@ -3,8 +3,8 @@
 //! ```text
 //! index_cli --check                       # полная проверка всех правил
 //! index_cli --fix                         # автоматические исправления, затем полная проверка
-//! index_cli --index md                    # создать или обновить INDEX.md
-//! index_cli --index ron                   # собрать единый index.ron
+//! index_cli --readme                     # создать или обновить README.md
+//! index_cli --index                       # собрать единый index.ron
 //! index_cli --sort-columns                # переставить колонки в стандартный порядок
 //! index_cli --calculate-sn123             # рассчитать Calculated(External) для [1,2,3]
 //! index_cli --calculate-sn13              # рассчитать Calculated(External) для [1,3]
@@ -34,23 +34,18 @@ mod fatty_acid;
 mod fix;
 mod id;
 mod index;
-mod index_md;
+mod readme_index;
 mod label;
 mod lipid;
 mod method;
 mod problem;
+mod readme;
 mod ron_identifier;
 mod ron_index;
 mod sort;
 mod table;
 mod text;
 mod verify;
-
-#[derive(Clone, Copy, Debug, ValueEnum)]
-enum IndexFormat {
-    Md,
-    Ron,
-}
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -64,9 +59,12 @@ struct Arguments {
     /// Применить все однозначные автоматические исправления, затем выполнить полную проверку
     #[arg(long)]
     fix: bool,
-    /// Создать индекс: `md` — INDEX.md, `ron` — единый index.ron
-    #[arg(long, value_enum, value_name = "FORMAT")]
-    index: Option<IndexFormat>,
+    /// Создать или обновить README.md в каталогах с CSV и сводный README.md в корне
+    #[arg(long)]
+    readme: bool,
+    /// Собрать единый index.ron по всем файлам .ron
+    #[arg(long)]
+    index: bool,
     /// Базовый абсолютный допуск суммы Value на одну позицию; для Triacylglycerol
     /// фактический допуск умножается на число стереоспецифических позиций
     #[arg(long, default_value_t = 0.1)]
@@ -169,24 +167,30 @@ fn execute(arguments: Arguments) -> ExitCode {
         problems.extend(report.problems);
     }
 
-    // Генерация индекса — самостоятельная операция и не запускает полную проверку.
-    if let Some(format) = arguments.index {
-        let report = match format {
-            IndexFormat::Md => index_md::apply(&arguments.root),
-            IndexFormat::Ron => ron_index::apply(&arguments.root),
-        };
-        let label = match format {
-            IndexFormat::Md => "index md",
-            IndexFormat::Ron => "index ron",
-        };
-        changed.extend(report.changed.into_iter().map(|line| format!("{label}: {line}")));
+    // Генерация README.md — самостоятельная операция.
+    if arguments.readme {
+        let report = readme::apply(&arguments.root);
+        changed.extend(
+            report
+                .changed
+                .into_iter()
+                .map(|line| format!("readme: {line}")),
+        );
+        problems.extend(report.problems);
+    }
+
+    // Генерация единого RON-индекса — самостоятельная операция.
+    if arguments.index {
+        let report = ron_index::apply(&arguments.root);
+        changed.extend(report.changed.into_iter().map(|line| format!("index: {line}")));
         problems.extend(report.problems);
     }
 
     // Без явной команды сохраняем привычное поведение: полный check.
     // Любой самостоятельный режим записи не запускает проверку не относящихся к нему правил.
     let has_action = arguments.fix
-        || arguments.index.is_some()
+        || arguments.readme
+        || arguments.index
         || arguments.labels.is_some()
         || arguments.sort_columns
         || arguments.calculate_sn123
@@ -223,5 +227,32 @@ fn execute(arguments: Arguments) -> ExitCode {
         ExitCode::FAILURE
     } else {
         ExitCode::SUCCESS
+    }
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::Arguments;
+    use clap::Parser;
+
+    #[test]
+    fn readme_flag_is_accepted() {
+        let arguments = Arguments::try_parse_from(["index_cli", "--readme"])
+            .expect("--readme should be accepted");
+        assert!(arguments.readme);
+    }
+
+    #[test]
+    fn index_flag_is_accepted_without_a_format() {
+        let arguments = Arguments::try_parse_from(["index_cli", "--index"])
+            .expect("--index should be accepted without a format");
+        assert!(arguments.index);
+    }
+
+    #[test]
+    fn removed_index_format_arguments_are_rejected() {
+        assert!(Arguments::try_parse_from(["index_cli", "--index=ron"]).is_err());
+        assert!(Arguments::try_parse_from(["index_cli", "--index=md"]).is_err());
     }
 }

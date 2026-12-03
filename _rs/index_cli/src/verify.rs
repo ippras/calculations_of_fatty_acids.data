@@ -17,7 +17,7 @@ pub struct CheckedDirectory {
     pub path: PathBuf,
     pub relative: String,
     pub name: String,
-    /// Общий DOI папки, если все строки содержат один и тот же DOI (ссылка в INDEX.md)
+    /// Общий DOI папки, если все строки содержат один и тот же DOI (ссылка в README.md)
     pub doi: Option<String>,
     pub summaries: Vec<Summary>,
     pub has_errors: bool,

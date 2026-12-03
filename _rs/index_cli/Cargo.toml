@@ -3,7 +3,7 @@ name = "index_cli"
 version = "0.1.0"
 edition = "2021"
 build = "build.rs"
-description = "Проверка и исправление csv-каталога: колонки, суммы, имена файлов, INDEX.md и index.ron"
+description = "Проверка CSV-каталога, генерация README.md и index.ron"
 
 # Если крейт лежит в workspace рядом с index_cli, замените version и edition на
 # `version.workspace = true` и `edition.workspace = true`.
@@ -12,7 +12,7 @@ description = "Проверка и исправление csv-каталога: 
 clap = { version = "4", features = ["derive"] }
 csv = "1"
 serde = { version = "1", features = ["derive"] }
-ron = "0.8"
+ron = "0.12.3"
 walkdir = "2"
 
 [[bin]]
