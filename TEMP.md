@@ -26,3 +26,7 @@ cargo run -- --root=../../Self/Microalgae --fix
 
 cargo run -- --root=../../ThirdParty --readme
 cargo run -- --root=../../ThirdParty --index
+
+
+`^(.+)` => `"[""IPPRAS"",""Microalgae""]",$1`
+`"[""IPPRAS"",""Microalgae""]",ID` => `Tags,ID`
