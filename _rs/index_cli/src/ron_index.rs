@@ -1,4 +1,4 @@
-//! Единственный сводный index.ron для файлов в каталогах `ron/`.
+//! Единственный сводный index.ron для всех RON-файлов в дереве каталога.
 //!
 //! Записи содержат путь относительно корня, хеш исходных байтов и метаданные,
 //! найденные в сегментах имени файла и в RON-содержимом.
@@ -11,10 +11,10 @@ use std::{
     hash::{Hash, Hasher},
     path::Path,
 };
-use walkdir::{DirEntry, WalkDir};
+use walkdir::WalkDir;
 
 const OUTPUT_FILE: &str = "index.ron";
-const RON_DIRECTORY: &str = "ron";
+const RON_DIRECTORY: &str = "ron"; // используется только для запасного извлечения Genus из пути
 
 #[derive(Serialize)]
 struct CatalogIndex {
@@ -35,16 +35,13 @@ pub struct IndexReport {
     pub problems: Vec<Problem>,
 }
 
-/// Собирает все `.ron`-файлы из каталогов `ron/` в один `<root>/index.ron`.
-/// Промежуточные индексы не создаются; готовый `index.ron` не индексируется.
+/// Рекурсивно собирает все `.ron`-файлы из вложенных каталогов в `<root>/index.ron`.
+/// Промежуточные индексы не создаются; готовый корневой `index.ron` не индексируется.
 pub fn apply(root: &Path) -> IndexReport {
     let mut report = IndexReport::default();
     let mut entries = Vec::new();
 
-    let walker = WalkDir::new(root)
-        .sort_by_file_name()
-        .into_iter()
-        .filter_entry(|entry| entry.depth() == 0 || !is_hidden(entry));
+    let walker = WalkDir::new(root).sort_by_file_name();
 
     for result in walker {
         let entry = match result {
@@ -75,10 +72,6 @@ pub fn apply(root: &Path) -> IndexReport {
             ));
             continue;
         };
-        if !is_in_ron_directory(&relative) {
-            continue;
-        }
-
         let bytes = match fs::read(path) {
             Ok(bytes) => bytes,
             Err(error) => {
@@ -123,13 +116,6 @@ pub fn apply(root: &Path) -> IndexReport {
     report
 }
 
-fn is_hidden(entry: &DirEntry) -> bool {
-    entry
-        .file_name()
-        .to_str()
-        .is_some_and(|name| name.starts_with('.'))
-}
-
 fn relative_path(root: &Path, path: &Path) -> Option<String> {
     path.strip_prefix(root)
         .ok()?
@@ -137,14 +123,6 @@ fn relative_path(root: &Path, path: &Path) -> Option<String> {
         .map(|component| component.as_os_str().to_str())
         .collect::<Option<Vec<_>>>()
         .map(|parts| parts.join("/"))
-}
-
-fn is_in_ron_directory(relative: &str) -> bool {
-    let parts: Vec<&str> = relative.split('/').collect();
-    parts
-        .iter()
-        .take(parts.len().saturating_sub(1))
-        .any(|component| *component == RON_DIRECTORY)
 }
 
 fn genus_from_path(relative: &str) -> Option<&str> {
@@ -529,5 +507,48 @@ mod tests {
         assert_ne!(hash_bytes(b"RON data"), 0);
         assert_eq!(hash_bytes(b"same"), hash_bytes(b"same"));
         assert_ne!(hash_bytes(b"same"), hash_bytes(b"different"));
+    }
+
+    #[test]
+    fn recursively_indexes_ron_files_outside_ron_named_folders_to_root_only() {
+        use std::{
+            sync::atomic::{AtomicU64, Ordering},
+            time::{SystemTime, UNIX_EPOCH},
+        };
+
+        static NEXT_ID: AtomicU64 = AtomicU64::new(0);
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock should be after UNIX_EPOCH")
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "index-cli-ron-index-{}-{nonce}-{}",
+            std::process::id(),
+            NEXT_ID.fetch_add(1, Ordering::Relaxed)
+        ));
+        let nested = root.join("category").join("deep").join("records");
+        let hidden_nested = root.join(".hidden").join("inner");
+        fs::create_dir_all(&nested).unwrap();
+        fs::create_dir_all(&hidden_nested).unwrap();
+        fs::write(
+            nested.join("sample.ron"),
+            r#"(meta: [("Author", "Test Author"), ("Index", "42")], data: [])"#,
+        )
+        .unwrap();
+        fs::write(hidden_nested.join("hidden-sample.ron"), "() ").unwrap();
+
+        let report = apply(&root);
+
+        assert!(report.problems.is_empty(), "index generation reported problems");
+        assert!(root.join(OUTPUT_FILE).is_file());
+        assert!(!nested.join(OUTPUT_FILE).exists());
+        assert!(!hidden_nested.join(OUTPUT_FILE).exists());
+        let generated = fs::read_to_string(root.join(OUTPUT_FILE)).unwrap();
+        assert!(generated.contains("category/deep/records/sample.ron"));
+        assert!(generated.contains(".hidden/inner/hidden-sample.ron"));
+        assert!(generated.contains("Test Author"));
+        assert_eq!(generated.matches("index.ron").count(), 0);
+
+        fs::remove_dir_all(&root).unwrap();
     }
 }

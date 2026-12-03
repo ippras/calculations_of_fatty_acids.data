@@ -50,7 +50,7 @@ mod verify;
 #[derive(Parser)]
 #[command(version, about)]
 struct Arguments {
-    /// Корень каталога: CSV и RON ищутся рекурсивно (скрытые папки пропускаются)
+    /// Корень каталога, в котором команды выполняют поиск или создают файлы
     #[arg(long, default_value = ".")]
     root: PathBuf,
     /// Полная проверка всех правил
