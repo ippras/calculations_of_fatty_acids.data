@@ -1,0 +1,4 @@
+ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+"(doi:Some(""10.1007/s11745-997-0106-0""))",1,1997,,,"[""Helianthus""]","[""Helianthus annuus""]",RHA-274,Total,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.562
+"(doi:Some(""10.1007/s11745-997-0106-0""))",1,1997,,,"[""Helianthus""]","[""Helianthus annuus""]",RHA-274,Total,Experimental,"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",0.429
+"(doi:Some(""10.1007/s11745-997-0106-0""))",1,1997,,,"[""Helianthus""]","[""Helianthus annuus""]",RHA-274,Total,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.005

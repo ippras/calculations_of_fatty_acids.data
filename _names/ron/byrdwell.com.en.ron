@@ -1,6 +1,5 @@
 // Source:
 // - https://byrdwell.com/Triacylglycerols/FattyAcids.htm
-
 #![enable(implicit_some)]
 
 {

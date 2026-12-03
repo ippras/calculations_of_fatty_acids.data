@@ -1,0 +1,7 @@
+DOI,Date,Genus,Index,Lipids,Name,Species,StereospecificNumbers,Label,FattyAcid,Area
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,5,Neutral,E. semiexsertus,Euonymus semiexsertus,"1,2,3",Palmitic,"{""Carbon"": 16, ""Indices"": []}",28.8
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,5,Neutral,E. semiexsertus,Euonymus semiexsertus,"1,2,3",Stearic,"{""Carbon"": 18, ""Indices"": []}",1.6
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,5,Neutral,E. semiexsertus,Euonymus semiexsertus,"1,2,3",Hypogeic,"{""Carbon"": 16, ""Indices"": [{""Index"": 7, ""Triple"": false, ""Parity"": false}]}",0.6
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,5,Neutral,E. semiexsertus,Euonymus semiexsertus,"1,2,3",Oleic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}]}",16.6
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,5,Neutral,E. semiexsertus,Euonymus semiexsertus,"1,2,3",Linoleic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}, {""Index"": 12, ""Triple"": false, ""Parity"": false}]}",51.3
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,5,Neutral,E. semiexsertus,Euonymus semiexsertus,"1,2,3",α-Linolenic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}, {""Index"": 12, ""Triple"": false, ""Parity"": false}, {""Index"": 15, ""Triple"": false, ""Parity"": false}]}",1.2

@@ -73,40 +73,30 @@
 
 Используй RON следующего формата:
 
-Примеры
-```
-DOI,Index,Date,Genus,Species,Name,Lipid,StereospecificNumbers,Method,Label,FattyAcid,Value
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Palmitic,"[(chain_length:16,unsaturated_bonds:[])]",0.068
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Palmitoleic,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Stearic,"[(chain_length:18,unsaturated_bonds:[])]",0.05
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Oleic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.314
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Linoleic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.554
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,alpha-Linolenic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Arachidic,"[(chain_length:20,unsaturated_bonds:[])]",0.004
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,2,3",Experimental,Behenic,"[(chain_length:22,unsaturated_bonds:[])]",0.009
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,2,Experimental,Palmitic,"[(chain_length:16,unsaturated_bonds:[])]",0.005
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,2,Experimental,Palmitoleic,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,2,Experimental,Stearic,"[(chain_length:18,unsaturated_bonds:[])]",0.004
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,2,Experimental,Oleic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.347
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,2,Experimental,Linoleic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.642
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,3",Calculated(Internal),Palmitic,"[(chain_length:16,unsaturated_bonds:[])]",0.092
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,3",Calculated(Internal),Palmitoleic,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,3",Calculated(Internal),Stearic,"[(chain_length:18,unsaturated_bonds:[])]",0.061
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,3",Calculated(Internal),Oleic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.34
-10.1007/s11745-997-0106-0,1,1997-08-01,Helianthus,Helianthus annuus,RHA-274,Triacylglycerol,"1,3",Calculated(Internal),Linoleic,"[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.507
-```
-
 Примеры структур:
 
-- Myristic (C14:0): `{"Carbon":14,"Indices":[]}`
-- Palmitic (C16:0): `{"Carbon":16,"Indices":[]}`
-- Palmitoleic (C16:1): `{"Carbon":16,"Indices":[{"Index":9,"Triple":false,"Parity":false}]}`
-- Stearic (C18:0): `{"Carbon":18,"Indices":[]}`
-- Oleic (C18:1): `{"Carbon":18,"Indices":[{"Index":9,"Triple":false,"Parity":false}]}`
-- Linoleic (C18:2): `{"Carbon":18,"Indices":[{"Index":9,"Triple":false,"Parity":false},{"Index":12,"Triple":false,"Parity":false}]}`
-- Linolenic (C18:3): `{"Carbon":18,"Indices":[{"Index":9,"Triple":false,"Parity":false},{"Index":12,"Triple":false,"Parity":false},{"Index":15,"Triple":false,"Parity":false}]}`
-- C17:1: `{"Carbon":17,"Indices":[{"Index":10,"Triple":false,"Parity":false}]}`
-- C20:1: `{"Carbon":20,"Indices":[{"Index":11,"Triple":false,"Parity":false}]}`
+```
+Label,FattyAcid,Value
+"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.306
+"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.045
+"[""Palmitolinoleic"",""Palmitolinoleic""]","[(chain_length:16,unsaturated_bonds:[(position:6,kind:Double(Cis)),(position:9,kind:Double(Cis))]),(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.015
+"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.042
+"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.078
+"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.497
+"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.004
+"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",
+"[""Behenic""]","[(chain_length:22,unsaturated_bonds:[])]",0.011
+"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.013
+"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.019
+"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",
+"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.14
+"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.825
+"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.483
+"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.066
+"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.044
+"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.118
+"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.287
+```
 
 Для остальных жирных кислот определяй структуру по данным статьи и общепринятой номенклатуре, только если она однозначна. Не выдумывай положения двойных связей.
 

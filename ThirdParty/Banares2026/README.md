@@ -1,5 +1,5 @@
 # [Banares2026](https://doi.org/10.1016/j.jfca.2026.109023)
 
-- Triacylglycerol
+### Triacylglycerol
 
-    1. **Andean lupin**: _Lupinus mutabilis_
+1. **Andean lupin**: _Lupinus mutabilis_

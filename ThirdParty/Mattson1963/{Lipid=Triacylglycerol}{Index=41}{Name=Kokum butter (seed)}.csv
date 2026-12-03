@@ -1,0 +1,7 @@
+ID,Index,Year,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+"(doi:""10.1016/S0022-2275(20)40280-9"")",41,1963,"[""Garcinia""]","[""Garcinia indica""]",Kokum butter (seed),"Triacylglycerol([1,2,3])",Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.06
+"(doi:""10.1016/S0022-2275(20)40280-9"")",41,1963,"[""Garcinia""]","[""Garcinia indica""]",Kokum butter (seed),"Triacylglycerol([1,2,3])",Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",1.83
+"(doi:""10.1016/S0022-2275(20)40280-9"")",41,1963,"[""Garcinia""]","[""Garcinia indica""]",Kokum butter (seed),"Triacylglycerol([1,2,3])",Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",1.11
+"(doi:""10.1016/S0022-2275(20)40280-9"")",41,1963,"[""Garcinia""]","[""Garcinia indica""]",Kokum butter (seed),Triacylglycerol([2]),Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.02
+"(doi:""10.1016/S0022-2275(20)40280-9"")",41,1963,"[""Garcinia""]","[""Garcinia indica""]",Kokum butter (seed),Triacylglycerol([2]),Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.02
+"(doi:""10.1016/S0022-2275(20)40280-9"")",41,1963,"[""Garcinia""]","[""Garcinia indica""]",Kokum butter (seed),Triacylglycerol([2]),Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.96

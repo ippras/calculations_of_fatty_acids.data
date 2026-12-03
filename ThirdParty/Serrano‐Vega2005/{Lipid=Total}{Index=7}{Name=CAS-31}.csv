@@ -1,10 +1,10 @@
-DOI,Index,Date,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.088
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Palmitolinoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.319
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.162
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""cis-Vaccenic""]","[(chain_length:18,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.392
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",0.019
-10.1007/s11745-006-1396-y,7,2005-04-01,Helianthus,Helianthus annuus,CAS-31,Total,Experimental,"[""Behenic""]","[(chain_length:22,unsaturated_bonds:[])]",0.018
+ID,Index,Year,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.088
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Palmitoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Palmitolinoleic""]","[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.319
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.162
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""cis-Vaccenic""]","[(chain_length:18,unsaturated_bonds:[(position:11,kind:Double(Cis))])]",
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.392
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Arachidic""]","[(chain_length:20,unsaturated_bonds:[])]",0.019
+"(doi:""10.1007/s11745-006-1396-y"")",7,2005,"[""Helianthus""]","[""Helianthus annuus""]",CAS-31,Total,Experimental,"[""Behenic""]","[(chain_length:22,unsaturated_bonds:[])]",0.018

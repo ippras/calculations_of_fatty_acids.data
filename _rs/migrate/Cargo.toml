@@ -1,0 +1,20 @@
+[package]
+name = "index_cli"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+description = "Проверка и исправление csv-каталога: колонки, суммы, имена файлов, README.md"
+
+# Если крейт лежит в workspace рядом с index_cli, замените version и edition на
+# `version.workspace = true` и `edition.workspace = true`.
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+ron = "0.8"
+walkdir = "2"
+
+[[bin]]
+name = "index_cli"
+path = "src/main.rs"

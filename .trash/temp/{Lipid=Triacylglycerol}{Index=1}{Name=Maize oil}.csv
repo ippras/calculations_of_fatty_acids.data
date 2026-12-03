@@ -1,0 +1,15 @@
+DOI,Index,Date,Genus,Species,Name,Lipid,StereospecificNumbers,Method,Label,FattyAcid,Value
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,1,Calculated(Internal),"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.153
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,1,Calculated(Internal),"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.006
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,1,Calculated(Internal),"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.349
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,1,Calculated(Internal),"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.482
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,1,Calculated(Internal),"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.01
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,2,Calculated(Internal),"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.005
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,2,Calculated(Internal),"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.337
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,2,Calculated(Internal),"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.629
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,2,Calculated(Internal),"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.028
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,3,Calculated(Internal),"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.102
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,3,Calculated(Internal),"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.003
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,3,Calculated(Internal),"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.351
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,3,Calculated(Internal),"[""Linoleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]",0.515
+10.1007/BF02544346,1,1990-06-01,"[""Zea""]","[""Zea mays""]",Maize oil,Triacylglycerol,3,Calculated(Internal),"[""α-Linolenic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis)),(position:15,kind:Double(Cis))])]",0.028

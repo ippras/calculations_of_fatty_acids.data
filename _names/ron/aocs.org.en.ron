@@ -1,7 +1,6 @@
-// Source:
-// - https://www.aocs.org/resource/trivial-names-of-fatty-acids-part-1
-// - https://www.aocs.org/resource/trivial-names-of-fatty-acids-part-2
-
+//! Source:
+//! - https://www.aocs.org/resource/trivial-names-of-fatty-acids-part-1
+//! - https://www.aocs.org/resource/trivial-names-of-fatty-acids-part-2
 #![enable(implicit_some)]
 
 {

@@ -1,0 +1,7 @@
+DOI,Date,Genus,Index,Lipids,Name,Species,StereospecificNumbers,Label,FattyAcid,Area
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,6,Neutral,E. sieboldianus,Euonymus sieboldianus,2,Palmitic,"{""Carbon"": 16, ""Indices"": []}",0.1
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,6,Neutral,E. sieboldianus,Euonymus sieboldianus,2,Stearic,"{""Carbon"": 18, ""Indices"": []}",0.0
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,6,Neutral,E. sieboldianus,Euonymus sieboldianus,2,Hypogeic,"{""Carbon"": 16, ""Indices"": [{""Index"": 7, ""Triple"": false, ""Parity"": false}]}",7.0
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,6,Neutral,E. sieboldianus,Euonymus sieboldianus,2,Oleic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}]}",15.6
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,6,Neutral,E. sieboldianus,Euonymus sieboldianus,2,Linoleic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}, {""Index"": 12, ""Triple"": false, ""Parity"": false}]}",75.4
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,6,Neutral,E. sieboldianus,Euonymus sieboldianus,2,α-Linolenic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}, {""Index"": 12, ""Triple"": false, ""Parity"": false}, {""Index"": 15, ""Triple"": false, ""Parity"": false}]}",2.0

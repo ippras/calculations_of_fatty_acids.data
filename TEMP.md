@@ -1,0 +1,26 @@
+
+
+1. [Gunstone2002]
+2. [Gunstone2007]
+   - Shukla, V.J.S., Inform, 8, 152–162, 1997
+   - [Caro2004](https://doi.org/10.1002/ejlt.200400955)
+   - [Dourtoglou2003](https://doi.org/10.1007/s11746-003-0677-1)
+   - [Laakso1990](https://doi.org/10.1007/BF02544346)
+
+`cargo run -- --root=../../ThirdParty/ --labels=common --overwrite`
+`cargo run -- --root=../../ThirdParty/ --sort-columns`
+`cargo run -- --root=../../ThirdParty/ --readme`
+`cargo run -- --root=../../ThirdParty/ --check`
+`cargo run -- --root=../../ThirdParty/ --fix`
+
+`cargo run -- --root=../../Self/Sidorov2014 --migrate-legacy-format`
+`cargo run -- --root=../../ThirdParty/ --calculate-sn123`
+`cargo run -- --root=../../ThirdParty/ --migrate-triacylglycerol-values`
+
+cargo run -- --root=../../Self/Microalgae --migrate-doi
+cargo run -- --root=../../Self/Microalgae --migrate-legacy-format
+cargo run -- --root=../../Self/Microalgae --sort-columns
+cargo run -- --root=../../Self/Microalgae --labels=common --overwrite
+cargo run -- --root=../../Self/Microalgae --check
+cargo run -- --root=../../Self/Microalgae --fix
+cargo run -- --root=../../Self/Microalgae --readme

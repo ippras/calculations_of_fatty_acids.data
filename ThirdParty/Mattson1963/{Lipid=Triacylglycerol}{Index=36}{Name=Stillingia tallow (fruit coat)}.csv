@@ -1,0 +1,7 @@
+ID,Index,Year,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value
+"(doi:""10.1016/S0022-2275(20)40280-9"")",36,1963,"[""Sapium""]","[""Sapium sebiferum""]",Stillingia tallow (fruit coat),"Triacylglycerol([1,2,3])",Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",2.13
+"(doi:""10.1016/S0022-2275(20)40280-9"")",36,1963,"[""Sapium""]","[""Sapium sebiferum""]",Stillingia tallow (fruit coat),"Triacylglycerol([1,2,3])",Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.03
+"(doi:""10.1016/S0022-2275(20)40280-9"")",36,1963,"[""Sapium""]","[""Sapium sebiferum""]",Stillingia tallow (fruit coat),"Triacylglycerol([1,2,3])",Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.84
+"(doi:""10.1016/S0022-2275(20)40280-9"")",36,1963,"[""Sapium""]","[""Sapium sebiferum""]",Stillingia tallow (fruit coat),Triacylglycerol([2]),Experimental,"[""Palmitic""]","[(chain_length:16,unsaturated_bonds:[])]",0.14
+"(doi:""10.1016/S0022-2275(20)40280-9"")",36,1963,"[""Sapium""]","[""Sapium sebiferum""]",Stillingia tallow (fruit coat),Triacylglycerol([2]),Experimental,"[""Stearic""]","[(chain_length:18,unsaturated_bonds:[])]",0.01
+"(doi:""10.1016/S0022-2275(20)40280-9"")",36,1963,"[""Sapium""]","[""Sapium sebiferum""]",Stillingia tallow (fruit coat),Triacylglycerol([2]),Experimental,"[""Oleic""]","[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis))])]",0.86

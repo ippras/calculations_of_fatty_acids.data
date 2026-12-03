@@ -1,0 +1,7 @@
+DOI,Date,Genus,Index,Lipids,Name,Species,StereospecificNumbers,Label,FattyAcid,Area
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,8,Neutral,E. sacrosanctus,Euonymus sacrosanctus,"1,2,3",Palmitic,"{""Carbon"": 16, ""Indices"": []}",22.3
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,8,Neutral,E. sacrosanctus,Euonymus sacrosanctus,"1,2,3",Stearic,"{""Carbon"": 18, ""Indices"": []}",2.0
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,8,Neutral,E. sacrosanctus,Euonymus sacrosanctus,"1,2,3",Hypogeic,"{""Carbon"": 16, ""Indices"": [{""Index"": 7, ""Triple"": false, ""Parity"": false}]}",0.1
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,8,Neutral,E. sacrosanctus,Euonymus sacrosanctus,"1,2,3",Oleic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}]}",28.1
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,8,Neutral,E. sacrosanctus,Euonymus sacrosanctus,"1,2,3",Linoleic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}, {""Index"": 12, ""Triple"": false, ""Parity"": false}]}",44.6
+10.1007/s11746-014-2553-8,2014-10-21,Euonymus,8,Neutral,E. sacrosanctus,Euonymus sacrosanctus,"1,2,3",α-Linolenic,"{""Carbon"": 18, ""Indices"": [{""Index"": 9, ""Triple"": false, ""Parity"": false}, {""Index"": 12, ""Triple"": false, ""Parity"": false}, {""Index"": 15, ""Triple"": false, ""Parity"": false}]}",2.9
