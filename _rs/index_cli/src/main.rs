@@ -62,7 +62,7 @@ struct Arguments {
     /// Создать или обновить README.md в каталогах с CSV и сводный README.md в корне
     #[arg(long)]
     readme: bool,
-    /// Собрать единый index.ron по всем файлам .ron
+    /// Собрать единый index.ron по всем CSV-файлам
     #[arg(long)]
     index: bool,
     /// Базовый абсолютный допуск суммы Value на одну позицию; для Triacylglycerol

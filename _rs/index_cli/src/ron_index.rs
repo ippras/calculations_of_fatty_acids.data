@@ -1,9 +1,14 @@
-//! Единственный сводный index.ron для всех RON-файлов в дереве каталога.
+//! Единственный сводный index.ron для CSV-файлов во всём дереве каталога.
 //!
-//! Записи содержат путь относительно корня, хеш исходных байтов и метаданные,
-//! найденные в сегментах имени файла и в RON-содержимом.
+//! Индекс содержит путь относительно root, хеш исходных байтов CSV и метаданные
+//! из колонок CSV. Скрытые файлы и каталоги (начинающиеся с `.`) пропускаются.
 
-use crate::problem::Problem;
+use crate::{
+    catalog::FileEntry,
+    lipid,
+    problem::Problem,
+    table::Table,
+};
 use serde::Serialize;
 use std::{
     collections::{hash_map::DefaultHasher, BTreeSet},
@@ -11,10 +16,9 @@ use std::{
     hash::{Hash, Hasher},
     path::Path,
 };
-use walkdir::WalkDir;
+use walkdir::{DirEntry, WalkDir};
 
 const OUTPUT_FILE: &str = "index.ron";
-const RON_DIRECTORY: &str = "ron"; // используется только для запасного извлечения Genus из пути
 
 #[derive(Serialize)]
 struct CatalogIndex {
@@ -35,66 +39,63 @@ pub struct IndexReport {
     pub problems: Vec<Problem>,
 }
 
-/// Рекурсивно собирает все `.ron`-файлы из вложенных каталогов в `<root>/index.ron`.
-/// Промежуточные индексы не создаются; готовый корневой `index.ron` не индексируется.
+/// Рекурсивно индексирует CSV-файлы в одном `<root>/index.ron`.
+/// Скрытые файлы и папки пропускаются; промежуточные индексы не создаются.
 pub fn apply(root: &Path) -> IndexReport {
     let mut report = IndexReport::default();
-    let mut entries = Vec::new();
+    let files = find_csv_files(root, &mut report.problems);
 
-    let walker = WalkDir::new(root).sort_by_file_name();
+    if files.is_empty() {
+        report.problems.push(Problem::error(
+            OUTPUT_FILE,
+            "no CSV files found; index.ron was not written",
+        ));
+        return report;
+    }
 
-    for result in walker {
-        let entry = match result {
-            Ok(entry) => entry,
-            Err(error) => {
-                report.problems.push(Problem::error(
-                    root.display().to_string(),
-                    error.to_string(),
-                ));
-                continue;
-            }
-        };
-        if !entry.file_type().is_file() {
-            continue;
-        }
-
-        let path = entry.path();
-        if path.file_name().and_then(|name| name.to_str()) == Some(OUTPUT_FILE)
-            || path.extension().and_then(|extension| extension.to_str()) != Some("ron")
-        {
-            continue;
-        }
-
-        let Some(relative) = relative_path(root, path) else {
-            report.problems.push(Problem::error(
-                path.display().to_string(),
-                "path is not valid UTF-8",
-            ));
-            continue;
-        };
-        let bytes = match fs::read(path) {
+    let mut entries = Vec::with_capacity(files.len());
+    for file in files {
+        let bytes = match fs::read(&file.path) {
             Ok(bytes) => bytes,
             Err(error) => {
                 report.problems.push(Problem::error(
-                    &relative,
+                    &file.relative,
                     format!("cannot read file: {error}"),
                 ));
                 continue;
             }
         };
 
-        let file_name = path
-            .file_name()
-            .and_then(|name| name.to_str())
-            .unwrap_or_default();
-        let contents = std::str::from_utf8(&bytes).ok();
-        let metadata = collect_metadata(file_name, &relative, contents);
+        let mut metadata = match collect_csv_metadata(&bytes) {
+            Ok(metadata) => metadata,
+            Err(message) => {
+                report.problems.push(Problem::warning(&file.relative, message));
+                BTreeSet::new()
+            }
+        };
+        let existing_keys: BTreeSet<String> =
+            metadata.iter().map(|(key, _)| key.clone()).collect();
+        metadata.extend(
+            filename_metadata(&file.file_name)
+                .into_iter()
+                .filter(|(key, _)| !existing_keys.contains(key)),
+        );
 
         entries.push(IndexEntry {
-            path: relative,
+            path: file.relative,
             hash: hash_bytes(&bytes),
             meta: metadata.into_iter().collect(),
         });
+    }
+
+    // Не затираем существующий индекс пустым результатом (например, если все
+    // найденные CSV недоступны для чтения).
+    if entries.is_empty() {
+        report.problems.push(Problem::error(
+            OUTPUT_FILE,
+            "no readable CSV files; existing index.ron was left unchanged",
+        ));
+        return report;
     }
 
     entries.sort_by(|left, right| left.path.cmp(&right.path));
@@ -116,6 +117,61 @@ pub fn apply(root: &Path) -> IndexReport {
     report
 }
 
+/// Сканирует все CSV, не заходя в скрытые файлы и каталоги.
+/// В отличие от каталожного сканера здесь учитываются и CSV с `_` в начале имени.
+fn find_csv_files(root: &Path, problems: &mut Vec<Problem>) -> Vec<FileEntry> {
+    let mut files = Vec::new();
+    let walker = WalkDir::new(root)
+        .sort_by_file_name()
+        .into_iter()
+        .filter_entry(|entry| entry.depth() == 0 || !is_hidden(entry));
+
+    for result in walker {
+        let entry = match result {
+            Ok(entry) => entry,
+            Err(error) => {
+                problems.push(Problem::error(root.display().to_string(), error.to_string()));
+                continue;
+            }
+        };
+        if !entry.file_type().is_file()
+            || entry.path().extension().and_then(|extension| extension.to_str()) != Some("csv")
+        {
+            continue;
+        }
+
+        let Some(file_name) = entry.path().file_name().and_then(|name| name.to_str()) else {
+            problems.push(Problem::error(
+                entry.path().display().to_string(),
+                "file name is not valid UTF-8",
+            ));
+            continue;
+        };
+        let Some(relative) = relative_path(root, entry.path()) else {
+            problems.push(Problem::error(
+                entry.path().display().to_string(),
+                "path is not valid UTF-8",
+            ));
+            continue;
+        };
+
+        files.push(FileEntry {
+            path: entry.path().to_path_buf(),
+            relative,
+            file_name: file_name.to_owned(),
+        });
+    }
+
+    files
+}
+
+fn is_hidden(entry: &DirEntry) -> bool {
+    entry
+        .file_name()
+        .to_str()
+        .is_some_and(|name| name.starts_with('.'))
+}
+
 fn relative_path(root: &Path, path: &Path) -> Option<String> {
     path.strip_prefix(root)
         .ok()?
@@ -125,49 +181,203 @@ fn relative_path(root: &Path, path: &Path) -> Option<String> {
         .map(|parts| parts.join("/"))
 }
 
-fn genus_from_path(relative: &str) -> Option<&str> {
-    let parts: Vec<&str> = relative.split('/').collect();
-    let file_parent_count = parts.len().saturating_sub(1);
-    let ron_position = parts[..file_parent_count]
-        .iter()
-        .rposition(|component| *component == RON_DIRECTORY)?;
-    ron_position.checked_sub(1).map(|index| parts[index])
-}
+/// Собирает доступные метаданные из текущей и прежней схем CSV.
+/// Необязательные Author и Replication сохраняются, если такие колонки есть.
+fn collect_csv_metadata(bytes: &[u8]) -> Result<BTreeSet<(String, String)>, String> {
+    let text = std::str::from_utf8(bytes)
+        .map_err(|error| format!("cannot decode CSV as UTF-8: {error}"))?;
+    let table = Table::parse(text).map_err(|error| format!("cannot parse CSV: {error}"))?;
+    let mut metadata = BTreeSet::new();
 
-/// Содержимое `meta` имеет приоритет; имя файла и путь служат запасным источником.
-/// Это важно, когда нормализованное значение в RON отличается регистром от имени файла.
-fn collect_metadata(
-    file_name: &str,
-    relative: &str,
-    contents: Option<&str>,
-) -> Vec<(String, String)> {
-    let mut fallback = BTreeSet::new();
-    collect_filename_metadata(file_name, &mut fallback);
-    if let Some(genus) = genus_from_path(relative) {
-        fallback.insert(("Genus".to_owned(), genus.to_owned()));
+    add_array_column_aliases(&table, &["Author", "Authors"], "Author", &mut metadata)?;
+    add_column_strings(&table, "Index", "Index", &mut metadata)?;
+    add_column_strings(&table, "Name", "Name", &mut metadata)?;
+    add_column_strings(&table, "Replication", "Replication", &mut metadata)?;
+
+    add_array_column(&table, "Genus", "Genus", &mut metadata)?;
+    add_array_column(&table, "Species", "Species", &mut metadata)?;
+
+    // Старый формат хранит дату в Date; новый — в Year/Month/Day.
+    if column_position(&table, "Date")?.is_some() {
+        add_column_strings(&table, "Date", "Date", &mut metadata)?;
+    } else {
+        add_composed_dates(&table, &mut metadata)?;
     }
 
-    let mut embedded = BTreeSet::new();
-    if let Some(contents) = contents {
-        collect_pair_metadata(contents, &mut embedded);
-        if let Ok(value) = ron::from_str::<ron::Value>(contents) {
-            collect_ron_metadata(&value, &mut embedded);
+    // Поддерживаются оба названия колонки: Lipids в прежней схеме и Lipid в текущей.
+    let lipid_column = column_position(&table, "Lipids")?
+        .or(column_position(&table, "Lipid")?);
+    if let Some(position) = lipid_column {
+        let mut stereospecific_numbers = BTreeSet::new();
+        for row in &table.rows {
+            let Some(value) = row.get(position).map(|value| value.trim()) else {
+                continue;
+            };
+            if value.is_empty() {
+                continue;
+            }
+            match lipid::parse(value) {
+                Ok(parsed) => {
+                    metadata.insert(("Lipids".to_owned(), parsed.name));
+                    if let Some(numbers) = parsed.stereospecific_numbers {
+                        stereospecific_numbers.insert(
+                            numbers.iter().map(u8::to_string).collect::<Vec<_>>().join(","),
+                        );
+                    }
+                }
+                Err(_) => {
+                    metadata.insert(("Lipids".to_owned(), value.to_owned()));
+                }
+            }
+        }
+        for numbers in stereospecific_numbers {
+            metadata.insert(("StereospecificNumbers".to_owned(), numbers));
         }
     }
 
-    let embedded_keys: BTreeSet<String> =
-        embedded.iter().map(|(key, _)| key.clone()).collect();
-    embedded.extend(
-        fallback
-            .into_iter()
-            .filter(|(key, _)| !embedded_keys.contains(key)),
-    );
-    embedded.into_iter().collect()
+    // В старой CSV-схеме этот столбец присутствовал отдельно.
+    if column_position(&table, "StereospecificNumbers")?.is_some() {
+        add_number_list_column(&table, "StereospecificNumbers", &mut metadata)?;
+    }
+
+    Ok(metadata)
 }
 
-/// Читает повторяющиеся сегменты вида `{Key=Value}` из имени `.ron`-файла.
-fn collect_filename_metadata(file_name: &str, metadata: &mut BTreeSet<(String, String)>) {
-    let stem = file_name.strip_suffix(".ron").unwrap_or(file_name);
+fn column_position(table: &Table, name: &str) -> Result<Option<usize>, String> {
+    let positions: Vec<usize> = table
+        .header
+        .iter()
+        .enumerate()
+        .filter_map(|(index, column)| (column == name).then_some(index))
+        .collect();
+    match positions.as_slice() {
+        [] => Ok(None),
+        [position] => Ok(Some(*position)),
+        _ => Err(format!("CSV column `{name}` occurs more than once")),
+    }
+}
+
+fn add_column_strings(
+    table: &Table,
+    column: &str,
+    key: &str,
+    metadata: &mut BTreeSet<(String, String)>,
+) -> Result<(), String> {
+    if let Some(position) = column_position(table, column)? {
+        for row in &table.rows {
+            if let Some(value) = row.get(position).map(|value| value.trim()) {
+                if !value.is_empty() {
+                    metadata.insert((key.to_owned(), value.to_owned()));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn add_array_column_aliases(
+    table: &Table,
+    columns: &[&str],
+    key: &str,
+    metadata: &mut BTreeSet<(String, String)>,
+) -> Result<(), String> {
+    for column in columns {
+        add_array_column(table, column, key, metadata)?;
+    }
+    Ok(())
+}
+
+fn add_array_column(
+    table: &Table,
+    column: &str,
+    key: &str,
+    metadata: &mut BTreeSet<(String, String)>,
+) -> Result<(), String> {
+    if let Some(position) = column_position(table, column)? {
+        for row in &table.rows {
+            let Some(value) = row.get(position).map(|value| value.trim()) else {
+                continue;
+            };
+            if value.is_empty() {
+                continue;
+            }
+            match ron::from_str::<Vec<String>>(value) {
+                Ok(values) => {
+                    for value in values.into_iter().filter(|value| !value.trim().is_empty()) {
+                        metadata.insert((key.to_owned(), value));
+                    }
+                }
+                Err(_) => {
+                    metadata.insert((key.to_owned(), value.to_owned()));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn add_composed_dates(
+    table: &Table,
+    metadata: &mut BTreeSet<(String, String)>,
+) -> Result<(), String> {
+    let Some(year_position) = column_position(table, "Year")? else {
+        return Ok(());
+    };
+    let month_position = column_position(table, "Month")?;
+    let day_position = column_position(table, "Day")?;
+
+    for row in &table.rows {
+        let year = row.get(year_position).map(|value| value.trim()).unwrap_or_default();
+        if year.is_empty() {
+            continue;
+        }
+        let month = month_position
+            .and_then(|position| row.get(position))
+            .map(|value| value.trim())
+            .filter(|value| !value.is_empty());
+        let day = day_position
+            .and_then(|position| row.get(position))
+            .map(|value| value.trim())
+            .filter(|value| !value.is_empty());
+
+        let date = match (month, day) {
+            (Some(month), Some(day)) => format!("{year}-{month}-{day}"),
+            (Some(month), None) => format!("{year}-{month}"),
+            (None, _) => year.to_owned(),
+        };
+        metadata.insert(("Date".to_owned(), date));
+    }
+    Ok(())
+}
+
+fn add_number_list_column(
+    table: &Table,
+    column: &str,
+    metadata: &mut BTreeSet<(String, String)>,
+) -> Result<(), String> {
+    if let Some(position) = column_position(table, column)? {
+        for row in &table.rows {
+            let Some(value) = row.get(position).map(|value| value.trim()) else {
+                continue;
+            };
+            if value.is_empty() {
+                continue;
+            }
+            let compact = if let Ok(numbers) = ron::from_str::<Vec<u8>>(value) {
+                numbers.iter().map(u8::to_string).collect::<Vec<_>>().join(",")
+            } else {
+                value.split(',').map(str::trim).collect::<Vec<_>>().join(",")
+            };
+            metadata.insert(("StereospecificNumbers".to_owned(), compact));
+        }
+    }
+    Ok(())
+}
+
+/// Сегменты `{Key=Value}` из имени CSV — запасной источник только для отсутствующих полей.
+fn filename_metadata(file_name: &str) -> BTreeSet<(String, String)> {
+    let mut metadata = BTreeSet::new();
+    let stem = file_name.strip_suffix(".csv").unwrap_or(file_name);
     let mut remaining = stem;
     while let Some(open) = remaining.find('{') {
         remaining = &remaining[open + 1..];
@@ -176,223 +386,45 @@ fn collect_filename_metadata(file_name: &str, metadata: &mut BTreeSet<(String, S
         };
         let field = &remaining[..close];
         if let Some((key, value)) = field.split_once('=') {
-            let key = canonical_metadata_key(key.trim());
-            let value = value.trim();
-            if !key.is_empty() && !value.is_empty() {
-                if key == "StereospecificNumbers" {
-                    metadata.insert((key, value.replace(' ', "")));
+            let key = match key.trim() {
+                "Author" | "Authors" => "Author",
+                "Lipid" | "Lipids" => "Lipids",
+                "Index" => "Index",
+                "Name" => "Name",
+                "Date" => "Date",
+                "Genus" => "Genus",
+                "Replication" => "Replication",
+                "Species" => "Species",
+                "StereospecificNumbers" => "StereospecificNumbers",
+                other => other,
+            };
+            if matches!(
+                key,
+                "Author"
+                    | "Date"
+                    | "Genus"
+                    | "Index"
+                    | "Lipids"
+                    | "Name"
+                    | "Replication"
+                    | "Species"
+                    | "StereospecificNumbers"
+            ) && !value.trim().is_empty()
+            {
+                let value = if key == "StereospecificNumbers" {
+                    value.split(',').map(str::trim).collect::<Vec<_>>().join(",")
                 } else {
-                    metadata.insert((key, value.to_owned()));
-                }
+                    value.trim().to_owned()
+                };
+                metadata.insert((key.to_owned(), value));
             }
         }
         remaining = &remaining[close + 1..];
     }
+    metadata
 }
 
-/// Читает `meta: [("Author", "..."), ...]` отдельно от остального RON-файла.
-/// Это позволяет сохранить метаданные даже тогда, когда полезная нагрузка содержит enum,
-/// который `ron::Value` не может представить.
-fn collect_pair_metadata(contents: &str, metadata: &mut BTreeSet<(String, String)>) {
-    let mut cursor = 0;
-    while cursor < contents.len() {
-        let Some(offset) = contents[cursor..].find("meta") else {
-            break;
-        };
-        let token_start = cursor + offset;
-        let token_end = token_start + "meta".len();
-        let before_is_boundary = token_start == 0
-            || !contents.as_bytes()[token_start - 1].is_ascii_alphanumeric()
-                && contents.as_bytes()[token_start - 1] != b'_';
-        let after_is_boundary = token_end == contents.len()
-            || !contents.as_bytes()[token_end].is_ascii_alphanumeric()
-                && contents.as_bytes()[token_end] != b'_';
-        if !before_is_boundary || !after_is_boundary {
-            cursor = token_end;
-            continue;
-        }
-
-        let mut value_start = token_end;
-        while value_start < contents.len()
-            && contents.as_bytes()[value_start].is_ascii_whitespace()
-        {
-            value_start += 1;
-        }
-        if value_start >= contents.len() || contents.as_bytes()[value_start] != b':' {
-            cursor = token_end;
-            continue;
-        }
-        value_start += 1;
-        while value_start < contents.len()
-            && contents.as_bytes()[value_start].is_ascii_whitespace()
-        {
-            value_start += 1;
-        }
-        if value_start >= contents.len() || contents.as_bytes()[value_start] != b'[' {
-            cursor = value_start;
-            continue;
-        }
-
-        let Some(value_end) = matching_square_bracket(contents, value_start) else {
-            break;
-        };
-        if let Ok(pairs) =
-            ron::from_str::<Vec<(String, String)>>(&contents[value_start..value_end])
-        {
-            for (key, value) in pairs {
-                let key = canonical_metadata_key(&key);
-                let value = if key == "StereospecificNumbers" {
-                    value.replace(' ', "")
-                } else {
-                    value
-                };
-                if !key.is_empty() && !value.is_empty() {
-                    metadata.insert((key, value));
-                }
-            }
-        }
-        cursor = value_end;
-    }
-}
-
-fn matching_square_bracket(contents: &str, start: usize) -> Option<usize> {
-    let bytes = contents.as_bytes();
-    let mut depth = 0usize;
-    let mut in_string = false;
-    let mut escaped = false;
-
-    for (index, byte) in bytes.iter().copied().enumerate().skip(start) {
-        if in_string {
-            if escaped {
-                escaped = false;
-            } else if byte == b'\\' {
-                escaped = true;
-            } else if byte == b'"' {
-                in_string = false;
-            }
-            continue;
-        }
-        match byte {
-            b'"' => in_string = true,
-            b'[' => depth += 1,
-            b']' => {
-                depth = depth.checked_sub(1)?;
-                if depth == 0 {
-                    return Some(index + 1);
-                }
-            }
-            _ => {}
-        }
-    }
-    None
-}
-
-/// Извлекает одноимённые поля из произвольной RON-структуры, если они присутствуют.
-/// Неподходящий для generic RON-представления файл всё равно индексируется по имени.
-fn collect_ron_metadata(value: &ron::Value, metadata: &mut BTreeSet<(String, String)>) {
-    match value {
-        ron::Value::Map(map) => {
-            for (key, child) in map.iter() {
-                if let ron::Value::String(key) = key {
-                    let canonical = canonical_metadata_key(key);
-                    if is_metadata_key(&canonical) {
-                        let values = metadata_values(child, canonical == "StereospecificNumbers");
-                        for value in values {
-                            metadata.insert((canonical.clone(), value));
-                        }
-                    }
-                }
-                collect_ron_metadata(child, metadata);
-            }
-        }
-        ron::Value::Seq(values) => {
-            if let [ron::Value::String(key), child] = values.as_slice() {
-                let canonical = canonical_metadata_key(key);
-                if is_metadata_key(&canonical) {
-                    for value in metadata_values(child, canonical == "StereospecificNumbers") {
-                        metadata.insert((canonical.clone(), value));
-                    }
-                }
-            }
-            for value in values {
-                collect_ron_metadata(value, metadata);
-            }
-        }
-        ron::Value::Option(Some(value)) => collect_ron_metadata(value, metadata),
-        _ => {}
-    }
-}
-
-fn metadata_values(value: &ron::Value, join_sequence: bool) -> Vec<String> {
-    fn flatten(value: &ron::Value, values: &mut Vec<String>) {
-        match value {
-            ron::Value::String(value) => values.push(value.clone()),
-            ron::Value::Number(value) => {
-                // ron 0.12.x implements Serialize for Number, including all
-                // integer widths; serialize it directly to avoid precision loss.
-                if let Ok(rendered) = ron::to_string(value) {
-                    values.push(rendered);
-                }
-            }
-            ron::Value::Bool(value) => values.push(value.to_string()),
-            ron::Value::Char(value) => values.push(value.to_string()),
-            ron::Value::Seq(items) => {
-                for item in items {
-                    flatten(item, values);
-                }
-            }
-            ron::Value::Option(Some(value)) => flatten(value, values),
-            _ => {}
-        }
-    }
-
-    let mut values = Vec::new();
-    flatten(value, &mut values);
-    if join_sequence && !values.is_empty() {
-        vec![values.join(",")]
-    } else {
-        values
-    }
-}
-
-fn canonical_metadata_key(key: &str) -> String {
-    let compact: String = key
-        .chars()
-        .filter(|character| character.is_alphanumeric())
-        .flat_map(char::to_lowercase)
-        .collect();
-    match compact.as_str() {
-        "author" | "authors" => "Author".to_owned(),
-        "date" => "Date".to_owned(),
-        "genus" => "Genus".to_owned(),
-        "index" => "Index".to_owned(),
-        "lipid" | "lipids" => "Lipids".to_owned(),
-        "name" => "Name".to_owned(),
-        "replication" => "Replication".to_owned(),
-        "species" => "Species".to_owned(),
-        "stereospecificnumber" | "stereospecificnumbers" => {
-            "StereospecificNumbers".to_owned()
-        }
-        _ => key.trim().to_owned(),
-    }
-}
-
-fn is_metadata_key(key: &str) -> bool {
-    matches!(
-        key,
-        "Author"
-            | "Date"
-            | "Genus"
-            | "Index"
-            | "Lipids"
-            | "Name"
-            | "Replication"
-            | "Species"
-            | "StereospecificNumbers"
-    )
-}
-
-/// 64-bit хеш байтов файла. `DefaultHasher` используется одинаково для всех записей.
+/// 64-битный хеш исходных байтов CSV.
 fn hash_bytes(bytes: &[u8]) -> u64 {
     let mut hasher = DefaultHasher::new();
     bytes.hash(&mut hasher);
@@ -429,126 +461,117 @@ fn normalize(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::{
+        fs,
+        path::PathBuf,
+        sync::atomic::{AtomicU64, Ordering},
+        time::{SystemTime, UNIX_EPOCH},
+    };
+
+    static NEXT_ID: AtomicU64 = AtomicU64::new(0);
+
+    fn temp_dir() -> PathBuf {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
+        std::env::temp_dir().join(format!("index-cli-index-{nonce}-{id}"))
+    }
 
     #[test]
-    fn filename_metadata_keeps_multiple_values_and_canonicalizes_keys() {
-        let mut metadata = BTreeSet::new();
-        collect_filename_metadata(
-            "{Lipids=Neutral}{StereospecificNumbers=1, 2, 3}{Index=2736}{Name=A. Ginnala}{Date=2025-07-08}{Replication=1}.ron",
-            &mut metadata,
+    fn current_csv_columns_become_index_metadata() {
+        let csv = concat!(
+            "ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,Label,FattyAcid,Value\n",
+            "id,2736,2025,07,08,\"[\"\"Acer\"\"]\",\"[\"\"Acer ginnala\"\"]\",A. ginnala,Neutral,Experimental,[],[],1\n"
         );
+        let metadata = collect_csv_metadata(csv.as_bytes()).unwrap();
+        assert!(metadata.contains(&("Date".to_owned(), "2025-07-08".to_owned())));
+        assert!(metadata.contains(&("Genus".to_owned(), "Acer".to_owned())));
+        assert!(metadata.contains(&("Species".to_owned(), "Acer ginnala".to_owned())));
+        assert!(metadata.contains(&("Index".to_owned(), "2736".to_owned())));
         assert!(metadata.contains(&("Lipids".to_owned(), "Neutral".to_owned())));
+        assert!(metadata.contains(&("Name".to_owned(), "A. ginnala".to_owned())));
+    }
+
+    #[test]
+    fn old_csv_columns_and_optional_metadata_are_supported() {
+        let csv = concat!(
+            "Author,Date,Genus,Index,Lipids,Name,Replication,Species,StereospecificNumbers\n",
+            "A. Author,2025-07-08,Acer,2736,Neutral,A. ginnala,2,Acer ginnala,\"1,2,3\"\n"
+        );
+        let metadata = collect_csv_metadata(csv.as_bytes()).unwrap();
+        assert!(metadata.contains(&("Author".to_owned(), "A. Author".to_owned())));
+        assert!(metadata.contains(&("Date".to_owned(), "2025-07-08".to_owned())));
+        assert!(metadata.contains(&("Replication".to_owned(), "2".to_owned())));
+        assert!(metadata.contains(&("StereospecificNumbers".to_owned(), "1,2,3".to_owned())));
+    }
+
+    #[test]
+    fn triacylglycerol_positions_are_extracted_from_lipid_column() {
+        let csv = concat!(
+            "Index,Year,Genus,Species,Name,Lipid\n",
+            "1,2025,\"[\"\"Acer\"\"]\",\"[\"\"Acer ginnala\"\"]\",A. ginnala,\"Triacylglycerol([1, 2, 3])\"\n"
+        );
+        let metadata = collect_csv_metadata(csv.as_bytes()).unwrap();
+        assert!(metadata.contains(&("Lipids".to_owned(), "Triacylglycerol".to_owned())));
         assert!(metadata.contains(&(
             "StereospecificNumbers".to_owned(),
             "1,2,3".to_owned()
         )));
+    }
+
+    #[test]
+    fn filename_metadata_is_a_fallback() {
+        let metadata = filename_metadata("{Lipid=Neutral}{Index=2736}{Name=A. Ginnala}.csv");
+        assert!(metadata.contains(&("Lipids".to_owned(), "Neutral".to_owned())));
         assert!(metadata.contains(&("Index".to_owned(), "2736".to_owned())));
     }
 
     #[test]
-    fn embedded_metadata_overrides_filename_and_keeps_repeated_authors() {
-        let contents = r#"(meta: [("Author", "Giorgi Kazakov"), ("Author", "Roman Sidorov"), ("Name", "A. ginnala"), ("Species", "Acer ginnala")], data: [Double(Cis)])"#;
-        let metadata = collect_metadata(
-            "{Name=A. Ginnala}{Index=2736}.ron",
-            "IPPRAS/Acer/ron/{Name=A. Ginnala}{Index=2736}.ron",
-            Some(contents),
-        );
-
-        assert!(metadata.contains(&("Name".to_owned(), "A. ginnala".to_owned())));
-        assert!(!metadata.contains(&("Name".to_owned(), "A. Ginnala".to_owned())));
-        assert!(metadata.contains(&("Index".to_owned(), "2736".to_owned())));
-        assert!(metadata.contains(&("Genus".to_owned(), "Acer".to_owned())));
-        assert!(metadata.contains(&("Author".to_owned(), "Giorgi Kazakov".to_owned())));
-        assert!(metadata.contains(&("Author".to_owned(), "Roman Sidorov".to_owned())));
-    }
-
-    #[test]
-    fn pair_metadata_is_read_even_when_the_payload_has_enums() {
-        let contents = r#"(meta: [("Author", "A. Author"), ("Species", "Acer ginnala")], data: [Double(Cis)])"#;
-        let mut metadata = BTreeSet::new();
-        collect_pair_metadata(contents, &mut metadata);
-        assert!(metadata.contains(&("Author".to_owned(), "A. Author".to_owned())));
-        assert!(metadata.contains(&("Species".to_owned(), "Acer ginnala".to_owned())));
-    }
-
-    #[test]
-    fn embedded_ron_metadata_reads_struct_fields_and_pairs() {
-        let value: ron::Value = ron::from_str(
-            r#"(Author: ["A. Author", "B. Author"], Date: "2025-07-08", Index: 2736, Replication: 2, meta: [("Species", "Acer ginnala")])"#,
-        )
-        .unwrap();
-        let mut metadata = BTreeSet::new();
-        collect_ron_metadata(&value, &mut metadata);
-        assert!(metadata.contains(&("Author".to_owned(), "A. Author".to_owned())));
-        assert!(metadata.contains(&("Author".to_owned(), "B. Author".to_owned())));
-        assert!(metadata.contains(&("Date".to_owned(), "2025-07-08".to_owned())));
-        assert!(metadata.contains(&("Index".to_owned(), "2736".to_owned())));
-        assert!(metadata.contains(&("Replication".to_owned(), "2".to_owned())));
-        assert!(metadata.contains(&("Species".to_owned(), "Acer ginnala".to_owned())));
-    }
-
-    #[test]
-    fn ron_number_metadata_preserves_wide_integers_and_floats() {
-        let large_integer = "340282366920938463463374607431768211455";
-        let integer: ron::Value = ron::from_str(large_integer).unwrap();
-        let float: ron::Value = ron::from_str("1.25").unwrap();
-
-        assert_eq!(metadata_values(&integer, false), vec![large_integer]);
-        assert_eq!(metadata_values(&float, false), vec!["1.25"]);
-    }
-
-    #[test]
-    fn path_genus_is_the_folder_above_ron() {
-        assert_eq!(genus_from_path("IPPRAS/Acer/ron/file.ron"), Some("Acer"));
-    }
-
-    #[test]
-    fn stable_within_process_hash_is_not_empty() {
-        assert_ne!(hash_bytes(b"RON data"), 0);
-        assert_eq!(hash_bytes(b"same"), hash_bytes(b"same"));
-        assert_ne!(hash_bytes(b"same"), hash_bytes(b"different"));
-    }
-
-    #[test]
-    fn recursively_indexes_ron_files_outside_ron_named_folders_to_root_only() {
-        use std::{
-            sync::atomic::{AtomicU64, Ordering},
-            time::{SystemTime, UNIX_EPOCH},
-        };
-
-        static NEXT_ID: AtomicU64 = AtomicU64::new(0);
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock should be after UNIX_EPOCH")
-            .as_nanos();
-        let root = std::env::temp_dir().join(format!(
-            "index-cli-ron-index-{}-{nonce}-{}",
-            std::process::id(),
-            NEXT_ID.fetch_add(1, Ordering::Relaxed)
-        ));
+    fn recursively_indexes_only_non_hidden_csv_files_to_root() {
+        let root = temp_dir();
         let nested = root.join("category").join("deep").join("records");
-        let hidden_nested = root.join(".hidden").join("inner");
+        let hidden = root.join(".hidden").join("records");
         fs::create_dir_all(&nested).unwrap();
-        fs::create_dir_all(&hidden_nested).unwrap();
+        fs::create_dir_all(&hidden).unwrap();
         fs::write(
-            nested.join("sample.ron"),
-            r#"(meta: [("Author", "Test Author"), ("Index", "42")], data: [])"#,
+            nested.join("sample.csv"),
+            "Index,Year,Genus,Species,Name,Lipid\n1,2025,Acer,Acer ginnala,A. ginnala,Neutral\n",
         )
         .unwrap();
-        fs::write(hidden_nested.join("hidden-sample.ron"), "() ").unwrap();
+        fs::write(hidden.join("hidden.csv"), "Index\n2\n").unwrap();
+        fs::write(root.join(".hidden.csv"), "Index\n3\n").unwrap();
 
         let report = apply(&root);
-
-        assert!(report.problems.is_empty(), "index generation reported problems");
-        assert!(root.join(OUTPUT_FILE).is_file());
-        assert!(!nested.join(OUTPUT_FILE).exists());
-        assert!(!hidden_nested.join(OUTPUT_FILE).exists());
+        assert!(report.problems.is_empty(), "{:?}", report.problems);
         let generated = fs::read_to_string(root.join(OUTPUT_FILE)).unwrap();
-        assert!(generated.contains("category/deep/records/sample.ron"));
-        assert!(generated.contains(".hidden/inner/hidden-sample.ron"));
-        assert!(generated.contains("Test Author"));
+        assert!(generated.contains("category/deep/records/sample.csv"));
+        assert!(!generated.contains(".hidden"));
+        assert!(!nested.join(OUTPUT_FILE).exists());
+        assert!(!hidden.join(OUTPUT_FILE).exists());
         assert_eq!(generated.matches("index.ron").count(), 0);
 
-        fs::remove_dir_all(&root).unwrap();
+        let second = apply(&root);
+        assert!(second.changed.is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn no_csv_files_does_not_create_empty_index() {
+        let root = temp_dir();
+        fs::create_dir_all(&root).unwrap();
+        let report = apply(&root);
+        assert!(!root.join(OUTPUT_FILE).exists());
+        assert!(report.problems.iter().any(|problem| {
+            problem.message.contains("no CSV files found")
+        }));
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn hash_changes_when_file_bytes_change() {
+        assert_ne!(hash_bytes(b"same"), hash_bytes(b"different"));
+        assert_eq!(hash_bytes(b"same"), hash_bytes(b"same"));
     }
 }
