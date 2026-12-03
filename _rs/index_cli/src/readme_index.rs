@@ -1,4 +1,4 @@
-//! Генерация README.md для папок с CSV и сводного README.md (`--readme`).
+//! Генерация корневого README.md и, опционально, промежуточных README.md (`--readme`).
 //!
 //! Команда читает только поля, необходимые для оглавления (ID, Index, Lipid,
 //! Name и Species). Она не запускает полную проверку CSV: за неё отвечает `--check`.
@@ -44,7 +44,13 @@ pub fn render(directory_name: &str, doi: Option<&str>, summaries: &[Summary]) ->
 }
 
 /// Объединённый README корня: все корректные каталоги с CSV и их записи.
-fn render_combined(directories: &[&DatasetDirectory], file_name: &str) -> String {
+/// При отключённых промежуточных файлах разделы встраиваются в корневой документ;
+/// при включённых — заголовки ведут на локальные README.md.
+fn render_combined(
+    directories: &[&DatasetDirectory],
+    file_name: &str,
+    link_to_intermediate: bool,
+) -> String {
     let mut sections = Vec::new();
     for directory in directories {
         let index_path = format!("{}/{file_name}", escape_link_path(&directory.relative));
@@ -54,10 +60,12 @@ fn render_combined(directories: &[&DatasetDirectory], file_name: &str) -> String
             .as_ref()
             .map(|doi| format!("\n\nDOI: [{doi}](https://doi.org/{doi})"))
             .unwrap_or_default();
-        sections.push(format!(
-            "## [{}]({index_path}){id_line}\n\n{lipid_sections}",
-            escape(&directory.name)
-        ));
+        let heading = if link_to_intermediate {
+            format!("## [{}]({index_path})", escape(&directory.name))
+        } else {
+            format!("## {}", escape(&directory.name))
+        };
+        sections.push(format!("{heading}{id_line}\n\n{lipid_sections}"));
     }
     format!("# Catalog\n\n{}\n", sections.join("\n\n"))
 }
@@ -166,7 +174,7 @@ pub struct SyncReport {
 
 /// Генерирует Markdown-файл с заданным именем.
 /// Не запускает `check_file`: использует только метаданные, нужные для списка.
-pub fn apply_named(root: &Path, file_name: &str) -> SyncReport {
+pub fn apply_named(root: &Path, file_name: &str, write_intermediate: bool) -> SyncReport {
     let mut report = SyncReport::default();
     let scanned = catalog::scan(root, &mut report.problems);
     let mut datasets = Vec::new();
@@ -199,9 +207,19 @@ pub fn apply_named(root: &Path, file_name: &str) -> SyncReport {
         });
     }
 
+    // Корневой README нужен всегда. README.md в дочерних каталогах создаются
+    // только по явному запросу `--intermediate`.
     for directory in &datasets {
+        let is_root = directory.path.as_path() == root;
+        if !is_root && !write_intermediate {
+            continue;
+        }
         let expected = render(&directory.name, directory.doi.as_deref(), &directory.summaries);
-        let label = text::join(&directory.relative, file_name);
+        let label = if directory.relative.is_empty() {
+            file_name.to_owned()
+        } else {
+            text::join(&directory.relative, file_name)
+        };
         write_one(
             &directory.path.join(file_name),
             label,
@@ -217,7 +235,7 @@ pub fn apply_named(root: &Path, file_name: &str) -> SyncReport {
         .any(|directory| directory.path.as_path() == root);
     if !root_is_dataset && !datasets.is_empty() {
         let references: Vec<&DatasetDirectory> = datasets.iter().collect();
-        let expected = render_combined(&references, file_name);
+        let expected = render_combined(&references, file_name, write_intermediate);
         write_one(
             &root.join(file_name),
             file_name.to_owned(),
@@ -395,8 +413,7 @@ mod tests {
     }
 
     #[test]
-    #[test]
-    fn combined_readme_links_each_dataset() {
+    fn combined_readme_links_each_dataset_when_intermediate_files_are_enabled() {
         let summaries = [summary("Total", "1", "Oil", "Helianthus annuus")];
         let directory = DatasetDirectory {
             path: std::path::PathBuf::from("data/Author1997"),
@@ -405,8 +422,48 @@ mod tests {
             doi: None,
             summaries: summaries.to_vec(),
         };
-        let text = render_combined(&[&directory], "README.md");
-        assert!(text.contains("## [Author1997](Author1997/README.md)"));
+        let linked = render_combined(&[&directory], "README.md", true);
+        assert!(linked.contains("## [Author1997](Author1997/README.md)"));
+        let standalone = render_combined(&[&directory], "README.md", false);
+        assert!(standalone.contains("## Author1997"));
+        assert!(!standalone.contains("Author1997/README.md"));
+    }
+
+    #[test]
+    fn intermediate_readmes_are_opt_in() {
+        use std::time::{SystemTime, UNIX_EPOCH};
+
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!("index-cli-readme-{nonce}"));
+        let dataset = root.join("Author2025");
+        std::fs::create_dir_all(&dataset).unwrap();
+        std::fs::write(
+            dataset.join("sample.csv"),
+            concat!(
+                "ID,Index,Year,Genus,Species,Name,Lipid\n",
+                "\"(doi:\"\"10.1234/example\"\")\",1,2025,\"[\"\"Acer\"\"]\",\"[\"\"Acer ginnala\"\"]\",A. ginnala,Neutral\n"
+            ),
+        )
+        .unwrap();
+
+        let report = apply_named(&root, "README.md", false);
+        assert!(report.problems.is_empty(), "{:?}", report.problems);
+        assert!(root.join("README.md").is_file());
+        assert!(!dataset.join("README.md").exists());
+        let root_readme = std::fs::read_to_string(root.join("README.md")).unwrap();
+        assert!(root_readme.contains("## Author2025"));
+        assert!(!root_readme.contains("Author2025/README.md"));
+
+        let report = apply_named(&root, "README.md", true);
+        assert!(report.problems.is_empty(), "{:?}", report.problems);
+        assert!(dataset.join("README.md").is_file());
+        let root_readme = std::fs::read_to_string(root.join("README.md")).unwrap();
+        assert!(root_readme.contains("## [Author2025](Author2025/README.md)"));
+
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

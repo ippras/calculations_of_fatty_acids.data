@@ -3,8 +3,10 @@
 //! ```text
 //! index_cli --check                       # полная проверка всех правил
 //! index_cli --fix                         # автоматические исправления, затем полная проверка
-//! index_cli --readme                     # создать или обновить README.md
+//! index_cli --readme                     # создать или обновить корневой README.md
 //! index_cli --index                       # собрать единый index.ron
+//! index_cli --readme --intermediate       # дополнительно README.md в папках с CSV
+//! index_cli --index --intermediate        # дополнительно index.ron в папках с CSV
 //! index_cli --sort-columns                # переставить колонки в стандартный порядок
 //! index_cli --calculate-sn123             # рассчитать Calculated(External) для [1,2,3]
 //! index_cli --calculate-sn13              # рассчитать Calculated(External) для [1,3]
@@ -59,12 +61,15 @@ struct Arguments {
     /// Применить все однозначные автоматические исправления, затем выполнить полную проверку
     #[arg(long)]
     fix: bool,
-    /// Создать или обновить README.md в каталогах с CSV и сводный README.md в корне
+    /// Создать или обновить корневой README.md
     #[arg(long)]
     readme: bool,
     /// Собрать единый index.ron по всем CSV-файлам
     #[arg(long)]
     index: bool,
+    /// Вместе с --readme/--index дополнительно создавать README.md/index.ron в папках с CSV
+    #[arg(long)]
+    intermediate: bool,
     /// Базовый абсолютный допуск суммы Value на одну позицию; для Triacylglycerol
     /// фактический допуск умножается на число стереоспецифических позиций
     #[arg(long, default_value_t = 0.1)]
@@ -94,6 +99,10 @@ fn main() -> ExitCode {
 fn execute(arguments: Arguments) -> ExitCode {
     if !arguments.root.is_dir() {
         eprintln!("error: {} is not a directory", arguments.root.display());
+        return ExitCode::FAILURE;
+    }
+    if arguments.intermediate && !(arguments.readme || arguments.index) {
+        eprintln!("error: --intermediate requires --readme or --index");
         return ExitCode::FAILURE;
     }
     if !arguments.tolerance.is_finite() || arguments.tolerance < 0.0 {
@@ -169,7 +178,7 @@ fn execute(arguments: Arguments) -> ExitCode {
 
     // Генерация README.md — самостоятельная операция.
     if arguments.readme {
-        let report = readme::apply(&arguments.root);
+        let report = readme::apply(&arguments.root, arguments.intermediate);
         changed.extend(
             report
                 .changed
@@ -181,7 +190,7 @@ fn execute(arguments: Arguments) -> ExitCode {
 
     // Генерация единого RON-индекса — самостоятельная операция.
     if arguments.index {
-        let report = ron_index::apply(&arguments.root);
+        let report = ron_index::apply(&arguments.root, arguments.intermediate);
         changed.extend(report.changed.into_iter().map(|line| format!("index: {line}")));
         problems.extend(report.problems);
     }
@@ -241,6 +250,16 @@ mod tests {
         let arguments = Arguments::try_parse_from(["index_cli", "--readme"])
             .expect("--readme should be accepted");
         assert!(arguments.readme);
+    }
+
+    #[test]
+    fn intermediate_flag_is_accepted_with_readme_and_index() {
+        let readme = Arguments::try_parse_from(["index_cli", "--readme", "--intermediate"])
+            .expect("--readme --intermediate should be accepted");
+        assert!(readme.intermediate);
+        let index = Arguments::try_parse_from(["index_cli", "--index", "--intermediate"])
+            .expect("--index --intermediate should be accepted");
+        assert!(index.intermediate);
     }
 
     #[test]

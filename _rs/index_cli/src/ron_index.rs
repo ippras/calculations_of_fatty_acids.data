@@ -1,7 +1,8 @@
-//! Единственный сводный index.ron для CSV-файлов во всём дереве каталога.
+//! Единый корневой index.ron для CSV-файлов во всём дереве каталога и, по запросу,
+//! локальные промежуточные индексы в каталогах, содержащих CSV.
 //!
-//! Индекс содержит путь относительно root, хеш исходных байтов CSV и метаданные
-//! из колонок CSV. Скрытые файлы и каталоги (начинающиеся с `.`) пропускаются.
+//! Индекс содержит относительный путь, хеш исходных байтов CSV и метаданные из
+//! колонок CSV. Скрытые файлы и каталоги (начинающиеся с `.`) пропускаются.
 
 use crate::{
     catalog::FileEntry,
@@ -11,10 +12,10 @@ use crate::{
 };
 use serde::Serialize;
 use std::{
-    collections::{hash_map::DefaultHasher, BTreeSet},
+    collections::{hash_map::DefaultHasher, BTreeMap, BTreeSet},
     fs,
     hash::{Hash, Hasher},
-    path::Path,
+    path::{Path, PathBuf},
 };
 use walkdir::{DirEntry, WalkDir};
 
@@ -39,9 +40,9 @@ pub struct IndexReport {
     pub problems: Vec<Problem>,
 }
 
-/// Рекурсивно индексирует CSV-файлы в одном `<root>/index.ron`.
-/// Скрытые файлы и папки пропускаются; промежуточные индексы не создаются.
-pub fn apply(root: &Path) -> IndexReport {
+/// Рекурсивно индексирует CSV-файлы в одном `<root>/index.ron`. При `write_intermediate`
+/// дополнительно создаёт локальный `index.ron` в каждой папке, содержащей CSV напрямую.
+pub fn apply(root: &Path, write_intermediate: bool) -> IndexReport {
     let mut report = IndexReport::default();
     let files = find_csv_files(root, &mut report.problems);
 
@@ -53,7 +54,9 @@ pub fn apply(root: &Path) -> IndexReport {
         return report;
     }
 
-    let mut entries = Vec::with_capacity(files.len());
+    let mut root_entries = Vec::with_capacity(files.len());
+    let mut intermediate_entries: BTreeMap<PathBuf, Vec<IndexEntry>> = BTreeMap::new();
+
     for file in files {
         let bytes = match fs::read(&file.path) {
             Ok(bytes) => bytes,
@@ -80,17 +83,34 @@ pub fn apply(root: &Path) -> IndexReport {
                 .into_iter()
                 .filter(|(key, _)| !existing_keys.contains(key)),
         );
+        let hash = hash_bytes(&bytes);
+        let meta: Vec<(String, String)> = metadata.into_iter().collect();
 
-        entries.push(IndexEntry {
-            path: file.relative,
-            hash: hash_bytes(&bytes),
-            meta: metadata.into_iter().collect(),
+        root_entries.push(IndexEntry {
+            path: file.relative.clone(),
+            hash,
+            meta: meta.clone(),
         });
+
+        if write_intermediate {
+            if let Some(parent) = file.path.parent().filter(|parent| *parent != root) {
+                let local_path = relative_path(parent, &file.path)
+                    .unwrap_or_else(|| file.file_name.clone());
+                intermediate_entries
+                    .entry(parent.to_path_buf())
+                    .or_default()
+                    .push(IndexEntry {
+                        path: local_path,
+                        hash,
+                        meta,
+                    });
+            }
+        }
     }
 
     // Не затираем существующий индекс пустым результатом (например, если все
     // найденные CSV недоступны для чтения).
-    if entries.is_empty() {
+    if root_entries.is_empty() {
         report.problems.push(Problem::error(
             OUTPUT_FILE,
             "no readable CSV files; existing index.ron was left unchanged",
@@ -98,23 +118,49 @@ pub fn apply(root: &Path) -> IndexReport {
         return report;
     }
 
+    // Промежуточные индексы содержат CSV, лежащие непосредственно в своей папке.
+    // Их пути относительны папке, в которой находится соответствующий index.ron.
+    for (directory, entries) in intermediate_entries {
+        let label = relative_path(root, &directory.join(OUTPUT_FILE))
+            .unwrap_or_else(|| OUTPUT_FILE.to_owned());
+        match serialize_index(entries) {
+            Ok(expected) => write_index(
+                &directory.join(OUTPUT_FILE),
+                &label,
+                &expected,
+                &mut report,
+            ),
+            Err(error) => report.problems.push(Problem::error(
+                label,
+                format!("cannot serialize RON index: {error}"),
+            )),
+        }
+    }
+
+    match serialize_index(root_entries) {
+        Ok(expected) => write_index(
+            &root.join(OUTPUT_FILE),
+            OUTPUT_FILE,
+            &expected,
+            &mut report,
+        ),
+        Err(error) => report.problems.push(Problem::error(
+            OUTPUT_FILE,
+            format!("cannot serialize RON index: {error}"),
+        )),
+    }
+    report
+}
+
+fn serialize_index(mut entries: Vec<IndexEntry>) -> Result<String, String> {
     entries.sort_by(|left, right| left.path.cmp(&right.path));
     let index = CatalogIndex {
         version: 1,
         entries,
     };
-    let expected = match ron::ser::to_string_pretty(&index, ron::ser::PrettyConfig::default()) {
-        Ok(text) => format!("{text}\n"),
-        Err(error) => {
-            report.problems.push(Problem::error(
-                OUTPUT_FILE,
-                format!("cannot serialize RON index: {error}"),
-            ));
-            return report;
-        }
-    };
-    write_index(&root.join(OUTPUT_FILE), &expected, &mut report);
-    report
+    ron::ser::to_string_pretty(&index, ron::ser::PrettyConfig::default())
+        .map(|text| format!("{text}\n"))
+        .map_err(|error| error.to_string())
 }
 
 /// Сканирует все CSV, не заходя в скрытые файлы и каталоги.
@@ -431,14 +477,14 @@ fn hash_bytes(bytes: &[u8]) -> u64 {
     hasher.finish()
 }
 
-fn write_index(path: &Path, expected: &str, report: &mut IndexReport) {
+fn write_index(path: &Path, label: &str, expected: &str, report: &mut IndexReport) {
     match fs::read_to_string(path) {
         Ok(existing) if normalize(&existing) == normalize(expected) => return,
         Ok(_) => {}
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
         Err(error) => {
             report.problems.push(Problem::error(
-                OUTPUT_FILE,
+                label,
                 format!("cannot read existing index: {error}"),
             ));
             return;
@@ -446,9 +492,9 @@ fn write_index(path: &Path, expected: &str, report: &mut IndexReport) {
     }
 
     match fs::write(path, expected) {
-        Ok(()) => report.changed.push(format!("{OUTPUT_FILE}: written")),
+        Ok(()) => report.changed.push(format!("{label}: written")),
         Err(error) => report.problems.push(Problem::error(
-            OUTPUT_FILE,
+            label,
             format!("cannot write index: {error}"),
         )),
     }
@@ -543,7 +589,7 @@ mod tests {
         fs::write(hidden.join("hidden.csv"), "Index\n2\n").unwrap();
         fs::write(root.join(".hidden.csv"), "Index\n3\n").unwrap();
 
-        let report = apply(&root);
+        let report = apply(&root, false);
         assert!(report.problems.is_empty(), "{:?}", report.problems);
         let generated = fs::read_to_string(root.join(OUTPUT_FILE)).unwrap();
         assert!(generated.contains("category/deep/records/sample.csv"));
@@ -552,7 +598,32 @@ mod tests {
         assert!(!hidden.join(OUTPUT_FILE).exists());
         assert_eq!(generated.matches("index.ron").count(), 0);
 
-        let second = apply(&root);
+        let second = apply(&root, false);
+        assert!(second.changed.is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn intermediate_indexes_are_written_in_csv_directories_with_local_paths() {
+        let root = temp_dir();
+        let data_dir = root.join("category").join("deep").join("records");
+        fs::create_dir_all(&data_dir).unwrap();
+        fs::write(
+            data_dir.join("sample.csv"),
+            "Index,Year,Genus,Species,Name,Lipid\n1,2025,Acer,Acer ginnala,A. ginnala,Neutral\n",
+        )
+        .unwrap();
+
+        let report = apply(&root, true);
+        assert!(report.problems.is_empty(), "{:?}", report.problems);
+        let root_index = fs::read_to_string(root.join(OUTPUT_FILE)).unwrap();
+        let local_index = fs::read_to_string(data_dir.join(OUTPUT_FILE)).unwrap();
+        assert!(root_index.contains("category/deep/records/sample.csv"));
+        assert!(local_index.contains("sample.csv"));
+        assert!(!local_index.contains("category/deep/records/sample.csv"));
+        assert!(!root.join("category").join(OUTPUT_FILE).exists());
+
+        let second = apply(&root, true);
         assert!(second.changed.is_empty());
         fs::remove_dir_all(root).unwrap();
     }
@@ -561,7 +632,7 @@ mod tests {
     fn no_csv_files_does_not_create_empty_index() {
         let root = temp_dir();
         fs::create_dir_all(&root).unwrap();
-        let report = apply(&root);
+        let report = apply(&root, false);
         assert!(!root.join(OUTPUT_FILE).exists());
         assert!(report.problems.iter().any(|problem| {
             problem.message.contains("no CSV files found")
