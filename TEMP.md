@@ -7,6 +7,8 @@
    - [Dourtoglou2003](https://doi.org/10.1007/s11746-003-0677-1)
    - [Laakso1990](https://doi.org/10.1007/BF02544346)
 
+`ron fmt --width=1024 .\ThirdParty\index.ron`
+
 `cargo run -- --root=../../ThirdParty/ --labels=common --overwrite`
 `cargo run -- --root=../../ThirdParty/ --sort-columns`
 `cargo run -- --root=../../ThirdParty/ --readme`
@@ -24,6 +26,3 @@ cargo run -- --root=../../Self/Microalgae --fix
 
 cargo run -- --root=../../ThirdParty --readme
 cargo run -- --root=../../ThirdParty --index
-
-
-ron fmt --width=1024 .\ThirdParty\index.ron
