@@ -24,3 +24,6 @@ cargo run -- --root=../../Self/Microalgae --fix
 
 cargo run -- --root=../../ThirdParty --readme
 cargo run -- --root=../../ThirdParty --index
+
+
+ron fmt --width=1024 .\ThirdParty\index.ron
