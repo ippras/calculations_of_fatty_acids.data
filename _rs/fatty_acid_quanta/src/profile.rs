@@ -18,13 +18,20 @@ pub struct ProfileEntry {
     pub value: Option<f64>,
 }
 
-/// Содержимое новой колонки: группа, в которую попала кислота, и число
-/// квантов этой группы. Весь профиль восстанавливается по различным группам.
+/// Кванты одной группы.
 #[derive(Debug, Clone, PartialEq, Serialize)]
-pub struct QuantaGroup {
+pub struct GroupQuanta {
     pub group: Group,
     pub quanta: u32,
+}
+
+/// Состояние профиля целиком: группы с ненулевым числом квантов в
+/// естественном порядке. Сумма квантов равна `quanta_count`.
+/// Одинаково для всех строк профиля.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct QuantaState {
     pub quanta_count: u32,
+    pub groups: Vec<GroupQuanta>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -37,60 +44,47 @@ pub struct ConvolutionConfiguration {
     pub minimum_unsaturated_share: f64,
 }
 
-/// Результат по строкам профиля, в том же порядке. `None` — у строки нет
-/// группы: значение не указано, кислота не участвует в оси или у профиля
-/// нет состояния на этой оси.
+/// Состояние профиля. `None` — состояния нет: сумма значений равна нулю или
+/// (оси позиций) ненасыщенных слишком мало.
+/// Строки без значения и кислоты, не участвующие в оси (насыщенные на осях
+/// позиций), в расчёте не учитываются, но принадлежат профилю.
 pub fn convolve_profile(
     entries: &[ProfileEntry],
     configuration: &ConvolutionConfiguration,
-) -> Result<Vec<Option<QuantaGroup>>> {
-    let no_state = vec![None; entries.len()];
-
-    let mut groups: Vec<Option<Group>> = Vec::with_capacity(entries.len());
+) -> Result<Option<QuantaState>> {
+    // значения по категориям (нормировка на сумму по оси — при квантовании)
+    let mut values: BTreeMap<Group, f64> = BTreeMap::new();
     let mut total = 0.0;
     let mut axis_total = 0.0;
     for entry in entries {
-        let group = match entry.value {
-            Some(_) => configuration.axis_configuration.group_of(&entry.fatty_acid)?,
-            None => None,
+        let Some(value) = entry.value else {
+            continue;
         };
-        if let Some(value) = entry.value {
-            total += value;
-            if group.is_some() {
-                axis_total += value;
-            }
+        total += value;
+        if let Some(group) = configuration.axis_configuration.group_of(&entry.fatty_acid)? {
+            axis_total += value;
+            *values.entry(group).or_insert(0.0) += value;
         }
-        groups.push(group);
     }
 
-    if total <= 0.0 {
-        return Ok(no_state);
+    if total <= 0.0 || axis_total <= 0.0 {
+        return Ok(None);
     }
     if configuration.axis_configuration.axis.is_position()
         && axis_total / total * 100.0 < configuration.minimum_unsaturated_share
     {
-        return Ok(no_state);
+        return Ok(None);
     }
 
-    // доли категорий (нормировка на сумму по оси делается при квантовании)
-    let mut values: BTreeMap<Group, f64> = BTreeMap::new();
-    for (entry, group) in entries.iter().zip(groups.iter().copied()) {
-        if let (Some(value), Some(group)) = (entry.value, group) {
-            *values.entry(group).or_insert(0.0) += value;
-        }
-    }
-    let quanta = quantize(&values, configuration.quanta_count);
-
-    Ok(groups
+    let groups = quantize(&values, configuration.quanta_count)
         .into_iter()
-        .map(|group| {
-            group.map(|group| QuantaGroup {
-                group,
-                quanta: quanta[&group],
-                quanta_count: configuration.quanta_count,
-            })
-        })
-        .collect())
+        .filter(|&(_, quanta)| quanta > 0)
+        .map(|(group, quanta)| GroupQuanta { group, quanta })
+        .collect();
+    Ok(Some(QuantaState {
+        quanta_count: configuration.quanta_count,
+        groups,
+    }))
 }
 
 #[cfg(test)]
@@ -136,63 +130,63 @@ mod tests {
         ])
     }
 
-    fn quanta_group(group: Group, quanta: u32) -> Option<QuantaGroup> {
-        Some(QuantaGroup { group, quanta, quanta_count: 4 })
+    fn state(groups: Vec<(Group, u32)>) -> Option<QuantaState> {
+        Some(QuantaState {
+            quanta_count: 4,
+            groups: groups
+                .into_iter()
+                .map(|(group, quanta)| GroupQuanta { group, quanta })
+                .collect(),
+        })
     }
 
     #[test]
     fn lupin_unsaturation_classes() {
-        let result = convolve_profile(&lupin(), &configuration(Axis::UnsaturatedBonds, WindowScheme::Classes)).unwrap();
-        let saturated = Group::UnsaturationClass(UnsaturationClass::Saturated);
-        let mono = Group::UnsaturationClass(UnsaturationClass::Monounsaturated);
-        let poly = Group::UnsaturationClass(UnsaturationClass::Polyunsaturated);
         // SFA 19,3 %, MUFA 44,2 %, PUFA 36,6 % → 1 / 2 / 1
-        assert_eq!(result[0], quanta_group(saturated, 1));
-        assert_eq!(result[1], quanta_group(mono, 2));
-        assert_eq!(result[3], quanta_group(mono, 2));
-        assert_eq!(result[4], quanta_group(poly, 1));
-        assert_eq!(result[8], quanta_group(saturated, 1));
+        let result = convolve_profile(&lupin(), &configuration(Axis::UnsaturatedBonds, WindowScheme::Classes)).unwrap();
+        assert_eq!(
+            result,
+            state(vec![
+                (Group::UnsaturationClass(UnsaturationClass::Saturated), 1),
+                (Group::UnsaturationClass(UnsaturationClass::Monounsaturated), 2),
+                (Group::UnsaturationClass(UnsaturationClass::Polyunsaturated), 1),
+            ])
+        );
     }
 
     #[test]
     fn lupin_chain_length_classes() {
+        // группа без квантов (VLCFA 0,9 %) в состояние не попадает
         let result = convolve_profile(&lupin(), &configuration(Axis::ChainLength, WindowScheme::Classes)).unwrap();
-        let long = Group::ChainLengthClass(ChainLengthClass::Long);
-        let very_long = Group::ChainLengthClass(ChainLengthClass::VeryLong);
-        assert_eq!(result[0], quanta_group(long, 4));
-        assert_eq!(result[7], quanta_group(very_long, 0));
+        assert_eq!(result, state(vec![(Group::ChainLengthClass(ChainLengthClass::Long), 4)]));
     }
 
     #[test]
     fn lupin_omega_positions() {
-        let result = convolve_profile(&lupin(), &configuration(Axis::OmegaPosition, WindowScheme::Identity)).unwrap();
         // ω-3 3,5 %, ω-6 41,8 %, ω-7 0,5 %, ω-9 54,2 % → 0 / 2 / 0 / 2
-        assert_eq!(result[0], None); // насыщенная кислота не участвует
-        assert_eq!(result[1], quanta_group(Group::OmegaPosition(7), 0));
-        assert_eq!(result[3], quanta_group(Group::OmegaPosition(9), 2));
-        assert_eq!(result[4], quanta_group(Group::OmegaPosition(6), 2));
-        assert_eq!(result[5], quanta_group(Group::OmegaPosition(3), 0));
+        let result = convolve_profile(&lupin(), &configuration(Axis::OmegaPosition, WindowScheme::Identity)).unwrap();
+        assert_eq!(
+            result,
+            state(vec![(Group::OmegaPosition(6), 2), (Group::OmegaPosition(9), 2)])
+        );
     }
 
     #[test]
     fn quanta_sum_to_quanta_count() {
         for axis in [Axis::ChainLength, Axis::UnsaturatedBonds, Axis::OmegaPosition, Axis::DeltaPosition] {
             let result = convolve_profile(&lupin(), &configuration(axis, WindowScheme::Identity)).unwrap();
-            let mut groups: BTreeMap<Group, u32> = BTreeMap::new();
-            for quanta_group in result.into_iter().flatten() {
-                groups.insert(quanta_group.group, quanta_group.quanta);
-            }
-            assert_eq!(groups.values().sum::<u32>(), 4);
+            let sum: u32 = result.unwrap().groups.iter().map(|group| group.quanta).sum();
+            assert_eq!(sum, 4);
         }
     }
 
     #[test]
-    fn missing_value_gets_no_group() {
+    fn missing_value_is_skipped() {
         let mut profile = lupin();
         profile[6].value = None;
         let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
-        assert_eq!(result[6], None);
-        assert!(result[0].is_some());
+        let sum: u32 = result.unwrap().groups.iter().map(|group| group.quanta).sum();
+        assert_eq!(sum, 4);
     }
 
     #[test]
@@ -203,13 +197,13 @@ mod tests {
             (18, vec![9], Some(5.0)),
         ]);
         let result = convolve_profile(&profile, &configuration(Axis::OmegaPosition, WindowScheme::Identity)).unwrap();
-        assert!(result.iter().all(Option::is_none));
+        assert_eq!(result, None);
     }
 
     #[test]
     fn empty_profile_has_no_state() {
         let profile = entries(vec![(16, vec![], Some(0.0))]);
         let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
-        assert_eq!(result, vec![None]);
+        assert_eq!(result, None);
     }
 }

@@ -23,8 +23,9 @@ use crate::profile::{convolve_profile, ConvolutionConfiguration, ProfileEntry};
     version,
     about = "Добавляет в CSV колонку с квантами: свёртка профилей жирных кислот",
     long_about = "Профиль — строки CSV с одинаковыми значениями всех колонок, кроме колонок \
-жирной кислоты, значения и игнорируемых (по умолчанию Label). Для каждой строки в новую колонку \
-пишется RON: группа, в которую попала кислота, число квантов этой группы и общее число квантов."
+жирной кислоты, значения и игнорируемых (по умолчанию Label). Кванты считаются отдельно для каждого \
+профиля, а их состояние целиком (группы с ненулевым числом квантов) пишется в новую колонку RON \
+одинаково для всех строк профиля."
 )]
 struct Arguments {
     /// Входной CSV (`-` — стандартный ввод)
@@ -150,19 +151,21 @@ fn run(arguments: &Arguments) -> Result<()> {
     let mut profile_rows: Vec<&Vec<usize>> = profiles.values().collect();
     profile_rows.sort_by_key(|rows| rows[0]);
 
+    // Состояние считается один раз на профиль и записывается во все его строки
     let mut cells: Vec<String> = vec![String::new(); records.len()];
     for rows in profile_rows {
         let mut entries = Vec::with_capacity(rows.len());
         for &row in rows {
             entries.push(read_entry(&records[row], row, fatty_acid_index, value_index)?);
         }
-        let results = convolve_profile(&entries, &configuration).with_context(|| {
+        let state = convolve_profile(&entries, &configuration).with_context(|| {
             format!("профиль, начинающийся с записи {}", rows[0] + 1)
         })?;
-        for (&row, result) in rows.iter().zip(results) {
-            if let Some(quanta_group) = result {
-                cells[row] = ron::to_string(&quanta_group)
-                    .context("не удалось сериализовать группу квантов в RON")?;
+        if let Some(state) = state {
+            let cell = ron::to_string(&state)
+                .context("не удалось сериализовать состояние в RON")?;
+            for &row in rows {
+                cells[row] = cell.clone();
             }
         }
     }

@@ -31,3 +31,5 @@ cargo run -- --root=../../ThirdParty --index
 
 `^(.+)` => `"[""IPPRAS"",""Microalgae""]",$1`
 `"[""IPPRAS"",""Microalgae""]",ID` => `Tags,ID`
+
+`cargo run -- "../../ThirdParty/Banares2026/{Lipid=Triacylglycerol}{Index=1}{Name=Andean lupin}.csv" --axis=unsaturated_bonds --window-scheme=classes --quanta-count=1 --column-name=Quanta1 -o out.csv`
