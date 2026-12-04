@@ -12,11 +12,21 @@ use std::io::{self, BufWriter, Read, Write};
 use std::path::PathBuf;
 
 use anyhow::{bail, Context, Result};
-use clap::Parser;
+use clap::{Parser, ValueEnum};
 
 use crate::axis::{Axis, AxisConfiguration, ChainLengthBoundaries, WindowScheme};
 use crate::fatty_acid::parse_fatty_acid;
 use crate::profile::{convolve_profile, ConvolutionConfiguration, ProfileEntry};
+
+/// Вид значения в новой колонке.
+#[derive(Debug, Clone, Copy, ValueEnum)]
+#[value(rename_all = "snake_case")]
+enum ColumnFormat {
+    /// RON: `(quanta_count:4,groups:[(group:UnsaturationClass(Saturated),quanta:1),...])`
+    Ron,
+    /// Кратко: `SFA:1/4 MUFA:2/4 PUFA:1/4`
+    Compact,
+}
 
 #[derive(Debug, Parser)]
 #[command(
@@ -46,6 +56,10 @@ struct Arguments {
     /// Число квантов N (сумма квантов профиля всегда равна N)
     #[arg(long, default_value_t = 4, value_parser = clap::value_parser!(u32).range(1..))]
     quanta_count: u32,
+
+    /// Вид значения в новой колонке
+    #[arg(long, value_enum, default_value_t = ColumnFormat::Ron)]
+    column_format: ColumnFormat,
 
     /// Имя новой колонки
     #[arg(long, default_value = "Quanta")]
@@ -162,8 +176,11 @@ fn run(arguments: &Arguments) -> Result<()> {
             format!("профиль, начинающийся с записи {}", rows[0] + 1)
         })?;
         if let Some(state) = state {
-            let cell = ron::to_string(&state)
-                .context("не удалось сериализовать состояние в RON")?;
+            let cell = match arguments.column_format {
+                ColumnFormat::Ron => ron::to_string(&state)
+                    .context("не удалось сериализовать состояние в RON")?,
+                ColumnFormat::Compact => state.to_string(),
+            };
             for &row in rows {
                 cells[row] = cell.clone();
             }

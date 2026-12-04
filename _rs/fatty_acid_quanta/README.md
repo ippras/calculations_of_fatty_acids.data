@@ -17,6 +17,7 @@ cargo test
 | `--axis`                        | `chain_length` (nCFA), `unsaturated_bonds` (nUFA), `omega_position` (UFA-n), `delta_position` (UFA+n) | обязательно  |
 | `--window-scheme`               | `identity`, `classes` (SCFA/MCFA/LCFA/VLCFA для `chain_length`, SFA/MUFA/PUFA для `unsaturated_bonds`) | `identity`   |
 | `--quanta-count`                | целое N ≥ 1 (2, 4, 8, …)                                                 | 4            |
+| `--column-format`               | `ron` или `compact` (вид значения в новой колонке)                       | `ron`        |
 | `--column-name`                 | имя новой колонки                                                        | `Quanta`     |
 | `--fatty-acid-column`           | колонка с кислотой (RON)                                                 | `FattyAcid`  |
 | `--value-column`                | колонка со значением                                                     | `Value`      |
@@ -39,6 +40,16 @@ cargo test
 ```
 (quanta_count:4,groups:[(group:UnsaturationClass(Saturated),quanta:1),(group:UnsaturationClass(Monounsaturated),quanta:2),(group:UnsaturationClass(Polyunsaturated),quanta:1)])
 ```
+
+С `--column-format compact` значение записывается кратко, в нотации
+спецификации `{группа}:{кванты}/{N}`, группы через пробел:
+
+```
+SFA:1/4 MUFA:2/4 PUFA:1/4
+```
+
+Имена групп: `{n}CFA`, `SCFA`, `MCFA`, `LCFA`, `VLCFA`, `{n}UFA`, `SFA`,
+`MUFA`, `PUFA`, `UFA-{n}`, `UFA+{n}`.
 
 Сумма квантов по группам равна `quanta_count`. Строки без значения и
 насыщенные кислоты на осях позиций в расчёте не участвуют, но получают то же

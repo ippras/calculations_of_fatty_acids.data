@@ -2,6 +2,7 @@
 //! (спецификация свёртки, разделы 2–4).
 
 use std::collections::BTreeMap;
+use std::fmt;
 
 use anyhow::Result;
 use serde::Serialize;
@@ -32,6 +33,23 @@ pub struct GroupQuanta {
 pub struct QuantaState {
     pub quanta_count: u32,
     pub groups: Vec<GroupQuanta>,
+}
+
+/// Краткая запись: `SFA:1/4 MUFA:2/4 PUFA:1/4` (`{группа}:{кванты}/{N}`).
+impl fmt::Display for QuantaState {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        for (index, group_quanta) in self.groups.iter().enumerate() {
+            if index > 0 {
+                formatter.write_str(" ")?;
+            }
+            write!(
+                formatter,
+                "{}:{}/{}",
+                group_quanta.group, group_quanta.quanta, self.quanta_count
+            )?;
+        }
+        Ok(())
+    }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -152,6 +170,14 @@ mod tests {
                 (Group::UnsaturationClass(UnsaturationClass::Polyunsaturated), 1),
             ])
         );
+    }
+
+    #[test]
+    fn compact_notation() {
+        let classes = convolve_profile(&lupin(), &configuration(Axis::UnsaturatedBonds, WindowScheme::Classes)).unwrap().unwrap();
+        assert_eq!(classes.to_string(), "SFA:1/4 MUFA:2/4 PUFA:1/4");
+        let omega = convolve_profile(&lupin(), &configuration(Axis::OmegaPosition, WindowScheme::Identity)).unwrap().unwrap();
+        assert_eq!(omega.to_string(), "UFA-6:2/4 UFA-9:2/4");
     }
 
     #[test]

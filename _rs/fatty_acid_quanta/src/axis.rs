@@ -1,5 +1,6 @@
 //! Оси свёртки и схемы окон (спецификация свёртки, разделы 4 и 5).
 
+use std::fmt;
 use std::str::FromStr;
 
 use anyhow::{bail, Context, Result};
@@ -79,6 +80,29 @@ pub enum Group {
     OmegaPosition(u8),
     /// `UFA+{n}`
     DeltaPosition(u8),
+}
+
+/// Краткая запись категории: `18CFA`, `MCFA`, `2UFA`, `MUFA`, `UFA-9`, `UFA+9`.
+impl fmt::Display for Group {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Group::ChainLength(chain_length) => write!(formatter, "{chain_length}CFA"),
+            Group::ChainLengthClass(class) => formatter.write_str(match class {
+                ChainLengthClass::Short => "SCFA",
+                ChainLengthClass::Medium => "MCFA",
+                ChainLengthClass::Long => "LCFA",
+                ChainLengthClass::VeryLong => "VLCFA",
+            }),
+            Group::UnsaturatedBonds(count) => write!(formatter, "{count}UFA"),
+            Group::UnsaturationClass(class) => formatter.write_str(match class {
+                UnsaturationClass::Saturated => "SFA",
+                UnsaturationClass::Monounsaturated => "MUFA",
+                UnsaturationClass::Polyunsaturated => "PUFA",
+            }),
+            Group::OmegaPosition(position) => write!(formatter, "UFA-{position}"),
+            Group::DeltaPosition(position) => write!(formatter, "UFA+{position}"),
+        }
+    }
 }
 
 /// Верхние границы классов по длине цепи (включительно): SCFA, MCFA, LCFA.
@@ -282,6 +306,16 @@ mod tests {
     fn classes_are_not_defined_for_positions() {
         assert!(configuration(Axis::OmegaPosition, WindowScheme::Classes).validate().is_err());
         assert!(configuration(Axis::ChainLength, WindowScheme::Classes).validate().is_ok());
+    }
+
+    #[test]
+    fn group_display() {
+        assert_eq!(Group::ChainLength(18).to_string(), "18CFA");
+        assert_eq!(Group::ChainLengthClass(ChainLengthClass::VeryLong).to_string(), "VLCFA");
+        assert_eq!(Group::UnsaturatedBonds(2).to_string(), "2UFA");
+        assert_eq!(Group::UnsaturationClass(UnsaturationClass::Monounsaturated).to_string(), "MUFA");
+        assert_eq!(Group::OmegaPosition(9).to_string(), "UFA-9");
+        assert_eq!(Group::DeltaPosition(9).to_string(), "UFA+9");
     }
 
     #[test]
