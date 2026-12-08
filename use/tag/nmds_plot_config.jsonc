@@ -1,0 +1,232 @@
+// Конфиг графика. Комментарии // допустимы. Используйте:  --config этот_файл.jsonc
+// Параметры командной строки важнее значений из файла. Любую строку можно удалить —
+// тогда возьмётся значение по умолчанию.
+{
+  // ===== вход / выход =====
+  // --out — файл (расширение = формат)
+  "out": "nmds_plot.png",
+  // --formats — сохранить сразу в нескольких форматах: png jpg svg pdf  [список [..]]
+  "formats": [],
+  // --dpi — разрешение растра, точек на дюйм (png/jpg); для svg/pdf влияет только на расстановку подписей
+  "dpi": 300,
+  // --jpg-quality — качество JPEG, 1–100
+  "jpg_quality": 95,
+  // --svg-text — svg: текст контурами (надёжно) или текстом (редактируется, нужны шрифты)  [допустимо: path | text]
+  "svg_text": "path",
+  // --background — цвет фона рисунка (имя или #hex)
+  "background": "white",
+  // --transparent — прозрачный фон (png/svg/pdf)
+  "transparent": false,
+  // --tight/--no-tight — обрезать поля по содержимому  [true / false]
+  "tight": true,
+  // --stats — JSON со статистикой (по умолчанию <coords>_stats.json рядом)
+  "stats": null,
+
+  // ===== вид графика: группы =====
+  // --group-by — по чему группировать (контуры, подписи)
+  "group_by": "group",
+  // --split-by — доп. столбец: делит группы из --split-for на подгруппы
+  "split_by": null,
+  // --split-for — какие группы делить (шаблоны *); пусто = все  [список [..]]
+  "split_for": [],
+  // --split-sep — разделитель в имени подгруппы
+  "split_sep": " | ",
+  // --order — порядок групп (цвета, легенда)  [допустимо: sorted | appearance]
+  "order": "sorted",
+
+  // ===== зум =====
+  // --zoom-groups — приблизить к этим группам (точное имя или шаблон Juniperus*)  [список [..]]
+  "zoom_groups": [],
+  // --zoom-pad — поля при зуме (доля размаха)
+  "zoom_pad": 0.25,
+  // --hide-others — при зуме не рисовать остальные
+  "hide_others": false,
+  // --pad — поля без зума (доля размаха)
+  "pad": 0.1,
+  // --xlim — границы оси X: два числа [мин, макс]; пусто — автоматически  [список [..]]
+  "xlim": null,
+  // --ylim — границы оси Y: два числа [мин, макс]; пусто — автоматически  [список [..]]
+  "ylim": null,
+  // --aspect — equal: одинаковый масштаб осей (для NMDS)  [допустимо: equal | auto]
+  "aspect": "equal",
+
+  // ===== цвет и маркеры =====
+  // --color-by — по чему красить: current (текущая группировка), столбец или none
+  "color_by": "current",
+  // --marker-by — по чему выбирать маркер: current, столбец или none
+  "marker_by": "current",
+  // --palette — цвета (hex) по порядку либо имя colormap, напр. tab20  [список [..]]
+  "palette": ["#2a6fdb", "#e8663a", "#2e9e6b", "#8a5bc2", "#d4a017", "#00a3b4", "#c25b7a", "#5bc2a8", "#b53c4b", "#98b536", "#3b4990", "#f28e79", "#9c5e42", "#5ca8e6", "#8a9442", "#b885d6", "#1f7a68", "#9e3d7a", "#cfa77e", "#6b8299"],
+  // --markers — формы маркеров по порядку  [список [..]]
+  "markers": ["o", "s", "^", "D", "v", "P", "X", "*", "p", "h"],
+  // --color-map — явные цвета, напр. "Sabina=#e8663a" "Juniperus*=#2a6fdb"  [в JSON можно словарём: {"ключ": "значение"}]
+  "color_map": [],
+  // --marker-map — явные формы маркеров для значений (шаблоны *), напр. Sabina=^  [в JSON можно словарём: {"ключ": "значение"}]
+  "marker_map": [],
+  // --color-only — красить палитрой только эти значения, остальные — --default-color  [список [..]]
+  "color_only": null,
+  // --default-color — цвет точек, не получивших цвет из палитры (см. --color-only), имя или #hex
+  "default_color": "#555555",
+  // --other-label — подпись легенды для «остальных»
+  "other_label": "Прочие",
+  // --marker-size — площадь маркера, pt²
+  "marker_size": 50.0,
+  // --equalize-markers/--no-equalize-markers — выравнивать визуальный размер разных форм  [true / false]
+  "equalize_markers": true,
+  // --marker-alpha — прозрачность маркеров, 0 (невидимы) … 1 (непрозрачные)
+  "marker_alpha": 1.0,
+  // --marker-edge-color — цвет обводки маркеров
+  "marker_edge_color": "white",
+  // --marker-edge-width — толщина обводки маркеров, pt
+  "marker_edge_width": 0.5,
+
+  // ===== контуры групп =====
+  // --outline — вид контура группы: hull — выпуклая оболочка со скруглением, ellipse — доверительный эллипс, none — без контуров  [допустимо: hull | ellipse | none]
+  "outline": "hull",
+  // --outline-pad — отступ контура от точек, pt (не зависит от dpi)
+  "outline_pad": 8.0,
+  // --outline-width — толщина линии контура, pt
+  "outline_width": 1.5,
+  // --outline-alpha — прозрачность линии контура, 0 … 1
+  "outline_alpha": 0.7,
+  // --outline-style — - -- : -.
+  "outline_style": "-",
+  // --outline-fill-alpha — заливка внутри контура
+  "outline_fill_alpha": 0.0,
+  // --outline-color — auto = цвет группы (если все точки одного цвета), либо hex
+  "outline_color": "auto",
+  // --outline-default-color — цвет контура, если точки группы разных цветов
+  "outline_default_color": "#444444",
+  // --ellipse-conf — уровень доверия эллипса (при --outline ellipse), 0 … 1
+  "ellipse_conf": 0.95,
+  // --outline-exclude — не рисовать контуры этих групп (шаблоны)  [список [..]]
+  "outline_exclude": [],
+
+  // ===== подписи групп =====
+  // --group-labels/--no-group-labels — подписывать группы  [true / false]
+  "group_labels": true,
+  // --label-size — размер шрифта подписей групп, pt
+  "label_size": 10.0,
+  // --label-weight — normal / bold
+  "label_weight": "normal",
+  // --label-color — hex, либо auto = цвет контура
+  "label_color": "#222222",
+  // --italic — латинские названия курсивом
+  "italic": false,
+  // --abbreviate — сокращать роды: Juniperus -> J.
+  "abbreviate": false,
+  // --abbrev — напр. Thuja=T.  [в JSON можно словарём: {"ключ": "значение"}]
+  "abbrev": [],
+  // --label-map — свой текст подписи (\n — перенос строки)  [в JSON можно словарём: {"ключ": "значение"}]
+  "label_map": [],
+  // --label-only — подписывать только эти группы (шаблоны)  [список [..]]
+  "label_only": null,
+  // --label-exclude — не подписывать эти группы (шаблоны *)  [список [..]]
+  "label_exclude": [],
+  // --ids-in-label — дописать id образцов к подписи этих групп: (28043)  [список [..]]
+  "ids_in_label": [],
+  // --ids-in-label-all — дописывать id образцов к подписям всех групп
+  "ids_in_label_all": false,
+  // --label-placement — auto: без наложений, с выносками; top: над контуром  [допустимо: auto | top]
+  "label_placement": "auto",
+  // --label-side — сторона контура для подписи (при auto)  [допустимо: auto | right | left | top | bottom]
+  "label_side": "auto",
+  // --label-distance — отступ от контура, pt
+  "label_distance": 3.0,
+  // --label-shift — сдвинуть подпись, pt (вправо,вверх)  [в JSON можно словарём: {"ключ": "значение"}]
+  "label_shift": [],
+  // --leader-lines/--no-leader-lines — выноски к дальним подписям  [true / false]
+  "leader_lines": true,
+  // --leader-min — с какого расстояния рисовать выноску, pt
+  "leader_min": 10.0,
+
+  // ===== подписи точек =====
+  // --point-labels — подписи отдельных точек: none — нет, id, name — название, both — оба  [допустимо: none | id | name | both]
+  "point_labels": "none",
+  // --point-label-size — размер шрифта подписей точек, pt
+  "point_label_size": 7.5,
+  // --point-label-color — цвет подписей точек
+  "point_label_color": "#333333",
+  // --exclude-labels — id или name без подписи  [список [..]]
+  "exclude_labels": [],
+
+  // ===== заголовок, оси, текст =====
+  // --title — по умолчанию «NMDS Plot»; пусто ('') — без заголовка
+  "title": null,
+  // --title-size — размер шрифта заголовка, pt
+  "title_size": 14.0,
+  // --title-loc — положение заголовка над осями  [допустимо: left | center | right]
+  "title_loc": "left",
+  // --xlabel — по умолчанию NMDS1
+  "xlabel": null,
+  // --ylabel — подпись оси Y; пусто — по умолчанию
+  "ylabel": null,
+  // --axis-label-size — размер шрифта подписей осей, pt
+  "axis_label_size": 12.0,
+  // --tick-size — размер шрифта делений осей, pt
+  "tick_size": 10.0,
+  // --max-ticks — примерное максимальное число делений на оси
+  "max_ticks": 7,
+  // --tick-decimals — знаков после запятой (авто)
+  "tick_decimals": null,
+  // --decimal — десятичный знак на осях  [допустимо: . | ,]
+  "decimal": ".",
+  // --grid — показывать сетку
+  "grid": false,
+  // --zero-lines/--no-zero-lines — пунктир по x=0 и y=0  [true / false]
+  "zero_lines": false,
+  // --frame — рамка со всех сторон
+  "frame": false,
+  // --axes/--no-axes — показывать оси (--no-axes — скрыть)  [true / false]
+  "axes": true,
+  // --font — шрифт (запасные: Liberation Sans, DejaVu Sans)
+  "font": "Arial",
+  // --text-color — цвет текста (подписи, заголовок, легенда)
+  "text_color": "#222222",
+  // --axis-color — цвет осей и делений
+  "axis_color": "#555555",
+  // --info-size — размер шрифта строки в правом верхнем углу, pt
+  "info_size": 11.0,
+  // --info-color — цвет строки в правом верхнем углу и примечания
+  "info_color": "#555555",
+  // --note — свободный текст под графиком
+  "note": "",
+  // --auto-note — под графиком: метод, преобразование, число образцов
+  "auto_note": false,
+  // --note-size — размер шрифта примечания под графиком, pt
+  "note_size": 9.0,
+
+  // ===== легенда =====
+  // --legend/--no-legend — показывать легенду  [true / false]
+  "legend": true,
+  // --legend-title — заголовок легенды; пусто ('') — без заголовка
+  "legend_title": "Группы",
+  // --legend-loc — outside (справа) или любое loc matplotlib: best, upper left ...
+  "legend_loc": "outside",
+  // --legend-size — размер шрифта легенды, pt
+  "legend_size": 10.0,
+  // --legend-ncol — число столбцов в легенде
+  "legend_ncol": 1,
+  // --legend-frame — рамка вокруг легенды
+  "legend_frame": false,
+  // --legend-marker-size — размер маркеров в легенде, pt
+  "legend_marker_size": 8.0,
+  // --legend-max — максимум строк легенды
+  "legend_max": 40,
+
+  // ===== размеры =====
+  // --figsize — дюймы  [список [..]]
+  "figsize": [10.0, 7.0],
+  // --margins — поля вокруг осей, дюймы  [список [..]]
+  "margins": [1.0, 0.4, 0.9, 0.8],
+
+  // ===== NMDS: стресс и ANOSIM =====
+  // --show-stress/--no-show-stress — стресс на графике (по умолчанию — если найден файл статистики)  [true / false]
+  "show_stress": null,
+  // --stress-text — шаблон текста стресса; {stress} — значение
+  "stress_text": "Stress = {stress}",
+  // --anosim — CSV из шага 2 (--anosim-by): показать R и p на графике
+  "anosim": null,
+  // --anosim-text — шаблон текста ANOSIM; {R} и {p} — значения
+  "anosim_text": "ANOSIM R = {R}, p = {p}"
+}

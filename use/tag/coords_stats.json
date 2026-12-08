@@ -1,0 +1,10 @@
+{
+  "stress": 0.114337383229382,
+  "n_samples": 119,
+  "n_features": 24,
+  "metric": "euclidean",
+  "transform": "none",
+  "normalize": "none",
+  "n_init": 1000,
+  "seed": 42
+}

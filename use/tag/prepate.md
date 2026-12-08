@@ -1,219 +1,3 @@
-```
-python 'd:\git\kgv\utils\C-108_C-1210_H-626\py\prepare_data.py'`
-'{Lipids=Triacylglycerol}{Name=C-108}{Date=2025-04-25}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=C-1210}{Date=2025-04-26}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=H-626}{Date=2025-04-26}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Hazelnut}{Date=2004-05-20}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Olive}{Date=2004-05-20}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Rice}{Date=2004-05-20}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Soybean}{Date=2004-05-20}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Sunflower (CAS-3)}{Date=2004-05-20}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Sunflower (RHA-274)}{Date=2004-05-20}.csv.txt'`
-'{Lipids=Triacylglycerol}{Name=Walnut}{Date=2004-05-20}.csv.txt'
-```
-
-
-```
-python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=10}{Name=Palm}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=11}{Name=Pili nut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=12}{Name=Cocoa butter}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=13}{Name=Shea butter}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=14}{Name=Mango seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=15}{Name=Olive}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=16}{Name=Hazelnut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=17}{Name=Macadamia nut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=18}{Name=Avocado}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=19}{Name=Apricot kernel}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=1}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=20}{Name=Chufa}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=21}{Name=Adjouaba}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=22}{Name=Crambe}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=23}{Name=Rapeseed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=24}{Name=Belize}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=25}{Name=White mustard seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=26}{Name=Peanut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=27}{Name=Rice bran}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=28}{Name=Oats}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=29}{Name=Buckwheat}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=2}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=30}{Name=Pistachio}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=31}{Name=Maple tree (silver)}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=32}{Name=Ratanjyot}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=33}{Name=Argan}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=34}{Name=Gokhru}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=35}{Name=Maple tree (sugar)}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=36}{Name=Sea buckthorn berry}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=37}{Name=Grape seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=38}{Name=Evening primrose}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=39}{Name=Melon seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=3}{Name=Coconut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=40}{Name=Tobacco}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=41}{Name=Paprika seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=42}{Name=Safflower}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=43}{Name=Salicorn}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=44}{Name=Thumba}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=45}{Name=Blackcurrant seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=46}{Name=Cotton seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=47}{Name=Black cumin}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=48}{Name=Watermelon seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=49}{Name=Cactus pear}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=4}{Name=Palm kernel}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=50}{Name=Amaranth}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=51}{Name=Niger seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=52}{Name=Walnut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=53}{Name=Lupin}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=54}{Name=Sunflower}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=55}{Name=Corn}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=56}{Name=Wheat germ}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=57}{Name=Artichoke}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=58}{Name=Sesame}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=59}{Name=Pumpkin seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=5}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=60}{Name=Onion}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=61}{Name=Cumin}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=62}{Name=Borage}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=63}{Name=Quinoa}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=64}{Name=Amaranth}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=65}{Name=Amaranth}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=66}{Name=African bean}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=67}{Name=Kenaf}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=68}{Name=Soybean}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=69}{Name=Hemp}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=6}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=70}{Name=Fenugreek}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=71}{Name=Cranberry seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=72}{Name=Camelina}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=73}{Name=Linseed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=74}{Name=Perilla}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=75}{Name=Stock}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=76}{Name=Purslane}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=77}{Name=Chia}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=78}{Name=Raspberry seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=79}{Name=Sea buckthorn seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=7}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=80}{Name=Salicorn}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=8}{Name=Cambodia nut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Dubois2007\{Lipid=Total}{Index=9}{Name=Babassu}.csv'`
-`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=1}{Name=RHA-274}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=2}{Name=CAS-3}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=3}{Name=CAS-5}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=4}{Name=CAS-12}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=5}{Name=CAS-18}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=6}{Name=CAS-25}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Serrano‐Vega2005\{Lipid=Total}{Index=7}{Name=CAS-31}.csv'`
-`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Wolff1998\{Lipid=Total}{Index=1}{Name=English yew}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Wolff1998\{Lipid=Total}{Index=2}{Name=Japanese yew}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Wolff1998\{Lipid=Total}{Index=3}{Name=Chinese yew}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty\Wolff1998\{Lipid=Total}{Index=4}{Name=Chinese nutmeg yew}.csv'`
-`
---config='prepare_config.jsonc'
-```
-
-```
-python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=10}{Name=Palm}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=11}{Name=Pili nut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=12}{Name=Cocoa butter}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=13}{Name=Shea butter}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=14}{Name=Mango seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=15}{Name=Olive}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=16}{Name=Hazelnut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=17}{Name=Macadamia nut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=18}{Name=Avocado}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=19}{Name=Apricot kernel}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=1}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=20}{Name=Chufa}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=21}{Name=Adjouaba}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=22}{Name=Crambe}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=23}{Name=Rapeseed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=24}{Name=Belize}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=25}{Name=White mustard seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=26}{Name=Peanut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=27}{Name=Rice bran}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=28}{Name=Oats}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=29}{Name=Buckwheat}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=2}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=30}{Name=Pistachio}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=31}{Name=Maple tree (silver)}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=32}{Name=Ratanjyot}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=33}{Name=Argan}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=34}{Name=Gokhru}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=35}{Name=Maple tree (sugar)}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=36}{Name=Sea buckthorn berry}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=37}{Name=Grape seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=38}{Name=Evening primrose}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=39}{Name=Melon seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=3}{Name=Coconut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=40}{Name=Tobacco}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=41}{Name=Paprika seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=42}{Name=Safflower}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=43}{Name=Salicorn}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=44}{Name=Thumba}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=45}{Name=Blackcurrant seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=46}{Name=Cotton seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=47}{Name=Black cumin}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=48}{Name=Watermelon seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=49}{Name=Cactus pear}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=4}{Name=Palm kernel}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=50}{Name=Amaranth}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=51}{Name=Niger seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=52}{Name=Walnut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=53}{Name=Lupin}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=54}{Name=Sunflower}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=55}{Name=Corn}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=56}{Name=Wheat germ}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=57}{Name=Artichoke}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=58}{Name=Sesame}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=59}{Name=Pumpkin seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=5}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=60}{Name=Onion}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=61}{Name=Cumin}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=62}{Name=Borage}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=63}{Name=Quinoa}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=64}{Name=Amaranth}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=65}{Name=Amaranth}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=66}{Name=African bean}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=67}{Name=Kenaf}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=68}{Name=Soybean}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=69}{Name=Hemp}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=6}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=70}{Name=Fenugreek}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=71}{Name=Cranberry seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=72}{Name=Camelina}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=73}{Name=Linseed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=74}{Name=Perilla}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=75}{Name=Stock}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=76}{Name=Purslane}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=77}{Name=Chia}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=78}{Name=Raspberry seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=79}{Name=Sea buckthorn seed}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=7}{Name=Cuphea}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=80}{Name=Salicorn}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=8}{Name=Cambodia nut}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Dubois2007\{Lipid=Total}{Index=9}{Name=Babassu}.csv'`
-`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=1}{Name=RHA-274}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=2}{Name=CAS-3}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=3}{Name=CAS-5}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=4}{Name=CAS-12}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=5}{Name=CAS-18}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=6}{Name=CAS-25}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005\{Lipid=Total}{Index=7}{Name=CAS-31}.csv'`
-`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Wolff1998\{Lipid=Total}{Index=1}{Name=English yew}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Wolff1998\{Lipid=Total}{Index=2}{Name=Japanese yew}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Wolff1998\{Lipid=Total}{Index=3}{Name=Chinese yew}.csv'`
-'D:\git\ippras\calculations_of_fatty_acids.data\results\Wolff1998\{Lipid=Total}{Index=4}{Name=Chinese nutmeg yew}.csv'`
-`
---config='prepare_config.jsonc'
-```
-
-`python -m fa_nmds nmds prepared_data.csv --transform=none --metric=euclidean --seed=42 --n-init 1000; & python -m fa_nmds plot-nmds coords.csv`
-
-
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\ThirdParty' --column-format=compact --axis=chain_length --window-scheme=classes --quanta-count=4 --column-name=C4 -o 'D:\git\ippras\calculations_of_fatty_acids.data\results'`
 
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=chain_length --window-scheme=classes --quanta-count=4 --column-name=C4 --overwrite`
@@ -225,3 +9,157 @@ python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
 
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=omega_position --quanta-count=6 --column-name=O6 --overwrite`
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=omega_position --quanta-count=8 --column-name=O8 --overwrite`
+
+
+```
+python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Caro2004/{Lipid=Triacylglycerol}{Index=1}{Name=Copra oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Caro2004/{Lipid=Triacylglycerol}{Index=2}{Name=Copra oil}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=1}{Name=Olive oil (A)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=2}{Name=Olive oil (B)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=3}{Name=Corn oil (A)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=4}{Name=Corn oil (B)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=5}{Name=Soybean oil (A)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=6}{Name=Soybean oil (B)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=7}{Name=Sunflower oil (A)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=8}{Name=Sunflower oil (B)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=9}{Name=Cottonseed oil (A)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=10}{Name=Cottonseed oil (B)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=11}{Name=Olive oil 95 and soybean oil 5}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=12}{Name=Olive oil 95 and cottonseed oil 5}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=13}{Name=Olive oil 50 and cottonseed oil 50}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=14}{Name=Olive oil 25 and cottonseed oil 75}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=15}{Name=Olive oil 95 and corn oil A 5}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=16}{Name=Olive oil 95 and corn oil B 5}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=17}{Name=Olive oil 50 and corn oil 50}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=18}{Name=Olive oil 95 and sunflower oil 5}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=19}{Name=Olive oil 50 and sunflower oil 50}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Dourtoglou2003/{Lipid=Triacylglycerol}{Index=20}{Name=Olive oil 25 and sunflower oil 75}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Gao2015/{Lipid=Triacylglycerol}{Index=1}{Name=Flax}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Gao2015/{Lipid=Triacylglycerol}{Index=2}{Name=Hemp}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Gao2015/{Lipid=Triacylglycerol}{Index=3}{Name=Canola}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Gao2015/{Lipid=Triacylglycerol}{Index=4}{Name=Carrot}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Górska2023/{Lipid=Neutral}{Index=1}{Name=Cranberry seed oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Górska2023/{Lipid=Neutral}{Index=2}{Name=Black currant seed oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Górska2023/{Lipid=Neutral}{Index=3}{Name=Strawberry seed oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Górska2023/{Lipid=Triacylglycerol}{Index=1}{Name=Cranberry seed oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Górska2023/{Lipid=Triacylglycerol}{Index=2}{Name=Black currant seed oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Górska2023/{Lipid=Triacylglycerol}{Index=3}{Name=Strawberry seed oil}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=1}{Name=Sivri}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=2}{Name=Mincane}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=6}{Name=Kuş}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=7}{Name=Uzunmusa}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=8}{Name=Acı}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=9}{Name=Kan}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=11}{Name=İncekara}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=12}{Name=Palaz}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=14}{Name=Kalınkara}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Kralan2014/{Lipid=Triacylglycerol}{Index=16}{Name=Çakıldak}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Laakso1990/{Lipid=Triacylglycerol}{Index=1}{Name=Maize oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Laakso1990/{Lipid=Triacylglycerol}{Index=2}{Name=Evening primrose oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Laakso1990/{Lipid=Triacylglycerol}{Index=3}{Name=Egg yolk}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Martinez-Force2004/{Lipid=Triacylglycerol}{Index=1}{Name=Rice}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Martinez-Force2004/{Lipid=Triacylglycerol}{Index=3}{Name=Walnut}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Martinez-Force2004/{Lipid=Triacylglycerol}{Index=5}{Name=Olive}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Martinez-Force2004/{Lipid=Triacylglycerol}{Index=6}{Name=Sunflower (RHA-274)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Martinez-Force2004/{Lipid=Triacylglycerol}{Index=7}{Name=Sunflower (CAS-3)}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=1}{Name=Mustard seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=2}{Name=Cabbage seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=3}{Name=Rapeseed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=4}{Name=Rapeseed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=5}{Name=Turnip seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=6}{Name=Abyssinian kale seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=7}{Name=(seed)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=8}{Name=(seed)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=9}{Name=Radish seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=10}{Name=Peanut}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=11}{Name=Nasturtium seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=12}{Name=Aceituno kernel oil}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=13}{Name=Buckeye nut}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=14}{Name=Cocoa butter (kernel)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=15}{Name=Borneo tallow (kernel)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=16}{Name=Morning glory seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=17}{Name=Morro seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=18}{Name=Coffee seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1961/{Lipid=Triacylglycerol}{Index=19}{Name=Marigold seed}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=20}{Name=Rice bran}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=21}{Name=Wheat flour}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=22}{Name=Wheat germ}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=23}{Name=Corn germ}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=24}{Name=Palm fruit}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=25}{Name=Onion seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=26}{Name=Pecan kernel}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=27}{Name=Walnut seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=28}{Name=Filbert nut}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=29}{Name=Acorn kernel}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=30}{Name=Spinach seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=31}{Name=Avocado fruit}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=32}{Name=Poppy seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=33}{Name=Almond kernel}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=34}{Name=Soybean seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=35}{Name=Linseed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=36}{Name=Stillingia tallow (fruit coat)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=37}{Name=Cashew nut}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=38}{Name=Cottonseed (gland-free)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=39}{Name=Cottonseed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=40}{Name=Dunkwa allanblackia}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=41}{Name=Kokum butter (seed)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=42}{Name=Brazil nut}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=43}{Name=Olive (fruit)}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=44}{Name=Tomato seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=45}{Name=Sesame seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=46}{Name=Cucumber seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=47}{Name=Squash seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=48}{Name=Safflower seed}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Mattson1963/{Lipid=Triacylglycerol}{Index=49}{Name=Sunflower seed}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Montesano2018/{Lipid=Triacylglycerol}{Index=1}{Name=Berrettina}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=1}{Name=Commodity}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=2}{Name=High oleic}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=4}{Name=High stearic high oleic}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=5}{Name=High palmitic high oleic}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=6}{Name=High palmitic high linoleic}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=7}{Name=Commodity}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=10}{Name=High palmitic}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=12}{Name=High saturate}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=13}{Name=Low saturate high linoleic}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Reske1997/{Lipid=Triacylglycerol}{Index=14}{Name=High palmitic high linoleic}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005/{Lipid=Triacylglycerol}{Index=5}{Name=CAS-18}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005/{Lipid=Triacylglycerol}{Index=6}{Name=CAS-25}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Serrano‐Vega2005/{Lipid=Triacylglycerol}{Index=7}{Name=CAS-31}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Sharma2009/{Lipid=Triacylglycerol}{Index=1}{Name=M. elengi}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Sharma2009/{Lipid=Triacylglycerol}{Index=2}{Name=P. aculeata}.csv'`
+`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=1}{Name=ITA1}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=2}{Name=ITA2}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=3}{Name=ITA3}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=4}{Name=ITA4}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=5}{Name=EEU1}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=6}{Name=EEU2}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=7}{Name=EEU3}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=8}{Name=EEU4}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=9}{Name=ITA}.csv'`
+'D:\git\ippras\calculations_of_fatty_acids.data\results\Tringaniello2021/{Lipid=Triacylglycerol}{Index=10}{Name=EEU}.csv'`
+`
+--config='prepare_config.jsonc'
+```
+
+`python -m fa_nmds nmds prepared_data.csv --transform=none --metric=euclidean --seed=42 --n-init 1000; & python -m fa_nmds plot-nmds coords.csv`
+`python -m fa_nmds nmds prepared_data_sn123.csv --transform=none --metric=euclidean --seed=42 --n-init 1000; & python -m fa_nmds plot-nmds coords.csv`
+`python -m fa_nmds nmds prepared_data_sn2.csv --transform=none --metric=euclidean --seed=42 --n-init 1000; & python -m fa_nmds plot-nmds coords.csv`
+
+python -m fa_nmds nmds prepared_data_sn123.csv --transform=none --metric=euclidean --seed=42 --n-init 1000; & python -m fa_nmds plot-nmds coords.csv --config=nmds_plot_config.jsonc
+
+python -m fa_nmds plot-nmds coords.csv --config=nmds_plot_config.jsonc
