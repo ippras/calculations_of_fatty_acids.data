@@ -16,7 +16,7 @@ use anyhow::{bail, Context, Result};
 use clap::{Parser, ValueEnum};
 
 use crate::axis::{Axis, AxisConfiguration, ChainLengthBoundaries, WindowScheme};
-use crate::fatty_acid::parse_fatty_acid;
+use crate::fatty_acid::parse_fatty_acids;
 use crate::profile::{convolve_profile, ConvolutionConfiguration, ProfileEntry};
 
 /// Вид значения в новой колонке.
@@ -395,8 +395,12 @@ fn read_entry(
     fatty_acid_index: usize,
     value_index: usize,
 ) -> Result<ProfileEntry> {
-    let fatty_acid = parse_fatty_acid(&record[fatty_acid_index]).with_context(|| {
-        format!("запись {}: не удалось разобрать колонку с жирной кислотой", row + 1)
+    let fatty_acid_text = &record[fatty_acid_index];
+    let fatty_acids = parse_fatty_acids(fatty_acid_text).with_context(|| {
+        format!(
+            "запись {}: не удалось разобрать колонку с жирной кислотой {fatty_acid_text:?}",
+            row + 1
+        )
     })?;
     let value_text = record[value_index].trim();
     let value = if value_text.is_empty() {
@@ -410,5 +414,5 @@ fn read_entry(
         }
         Some(value)
     };
-    Ok(ProfileEntry { fatty_acid, value })
+    Ok(ProfileEntry { fatty_acids, value })
 }

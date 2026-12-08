@@ -42,21 +42,19 @@ impl FattyAcid {
     }
 }
 
-/// Разбирает ячейку колонки с кислотой. Ожидается список из одной кислоты,
-/// как в `[(chain_length:16,unsaturated_bonds:[])]`; одиночная структура
-/// без списка тоже принимается.
-pub fn parse_fatty_acid(text: &str) -> Result<FattyAcid> {
+/// Разбирает ячейку колонки с кислотами: список кислот, как в
+/// `[(chain_length:16,unsaturated_bonds:[])]`. Кислот может быть несколько.
+/// Пустая ячейка даёт пустой список; одиночная структура без списка тоже
+/// принимается.
+pub fn parse_fatty_acids(text: &str) -> Result<Vec<FattyAcid>> {
+    if text.trim().is_empty() {
+        return Ok(Vec::new());
+    }
     match ron::from_str::<Vec<FattyAcid>>(text) {
-        Ok(mut list) => {
-            if list.len() == 1 {
-                Ok(list.remove(0))
-            } else {
-                anyhow::bail!("ожидается ровно одна кислота, найдено {}", list.len())
-            }
-        }
-        Err(list_error) => {
-            ron::from_str::<FattyAcid>(text).map_err(|_| anyhow::Error::from(list_error))
-        }
+        Ok(list) => Ok(list),
+        Err(list_error) => ron::from_str::<FattyAcid>(text)
+            .map(|single| vec![single])
+            .map_err(|_| anyhow::Error::from(list_error)),
     }
 }
 
@@ -66,22 +64,43 @@ mod tests {
 
     #[test]
     fn parses_saturated_acid() {
-        let acid = parse_fatty_acid("[(chain_length:16,unsaturated_bonds:[])]").unwrap();
-        assert_eq!(acid.chain_length, 16);
-        assert!(acid.unsaturated_bonds.is_empty());
+        let acids = parse_fatty_acids("[(chain_length:16,unsaturated_bonds:[])]").unwrap();
+        assert_eq!(acids.len(), 1);
+        assert_eq!(acids[0].chain_length, 16);
+        assert!(acids[0].unsaturated_bonds.is_empty());
     }
 
     #[test]
     fn parses_polyunsaturated_acid() {
         let text = "[(chain_length:18,unsaturated_bonds:[(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]";
-        let acid = parse_fatty_acid(text).unwrap();
-        assert_eq!(acid.chain_length, 18);
-        let positions: Vec<u8> = acid.unsaturated_bonds.iter().map(|bond| bond.position).collect();
+        let acids = parse_fatty_acids(text).unwrap();
+        assert_eq!(acids.len(), 1);
+        assert_eq!(acids[0].chain_length, 18);
+        let positions: Vec<u8> = acids[0]
+            .unsaturated_bonds
+            .iter()
+            .map(|bond| bond.position)
+            .collect();
         assert_eq!(positions, vec![9, 12]);
     }
 
     #[test]
+    fn parses_several_acids() {
+        let text = "[(chain_length:16,unsaturated_bonds:[]),(chain_length:18,unsaturated_bonds:[])]";
+        let acids = parse_fatty_acids(text).unwrap();
+        let chain_lengths: Vec<u8> = acids.iter().map(|acid| acid.chain_length).collect();
+        assert_eq!(chain_lengths, vec![16, 18]);
+    }
+
+    #[test]
+    fn empty_cell_gives_no_acids() {
+        assert!(parse_fatty_acids("").unwrap().is_empty());
+        assert!(parse_fatty_acids("  ").unwrap().is_empty());
+        assert!(parse_fatty_acids("[]").unwrap().is_empty());
+    }
+
+    #[test]
     fn rejects_garbage() {
-        assert!(parse_fatty_acid("не RON").is_err());
+        assert!(parse_fatty_acids("не RON").is_err());
     }
 }

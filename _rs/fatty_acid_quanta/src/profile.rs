@@ -11,11 +11,13 @@ use crate::axis::{AxisConfiguration, Group};
 use crate::fatty_acid::FattyAcid;
 use crate::quantization::quantize;
 
-/// Строка профиля: кислота и её значение. `None` — значение не указано,
-/// кислота в расчёте не участвует.
+/// Строка профиля: кислоты и их общее значение. `None` — значение не указано,
+/// строка в расчёте не участвует. Если у строки со значением кислот нет
+/// (пустая ячейка) или их несколько и группы на оси различаются, значение
+/// некуда отнести и состояния профиля нет.
 #[derive(Debug)]
 pub struct ProfileEntry {
-    pub fatty_acid: FattyAcid,
+    pub fatty_acids: Vec<FattyAcid>,
     pub value: Option<f64>,
 }
 
@@ -62,8 +64,9 @@ pub struct ConvolutionConfiguration {
     pub minimum_unsaturated_share: f64,
 }
 
-/// Состояние профиля. `None` — состояния нет: сумма значений равна нулю или
-/// (оси позиций) ненасыщенных слишком мало.
+/// Состояние профиля. `None` — состояния нет: сумма значений равна нулю,
+/// (оси позиций) ненасыщенных слишком мало, или у строки со значением нет
+/// кислоты либо кислоты из разных групп.
 /// Строки без значения и кислоты, не участвующие в оси (насыщенные на осях
 /// позиций), в расчёте не учитываются, но принадлежат профилю.
 pub fn convolve_profile(
@@ -78,8 +81,20 @@ pub fn convolve_profile(
         let Some(value) = entry.value else {
             continue;
         };
+        if entry.fatty_acids.is_empty() {
+            return Ok(None);
+        }
+        // Группа строки: общая для всех её кислот, иначе отнести значение некуда
+        let mut entry_groups = Vec::with_capacity(entry.fatty_acids.len());
+        for fatty_acid in &entry.fatty_acids {
+            entry_groups.push(configuration.axis_configuration.group_of(fatty_acid)?);
+        }
+        let entry_group = entry_groups[0];
+        if entry_groups.iter().any(|group| *group != entry_group) {
+            return Ok(None);
+        }
         total += value;
-        if let Some(group) = configuration.axis_configuration.group_of(&entry.fatty_acid)? {
+        if let Some(group) = entry_group {
             axis_total += value;
             *values.entry(group).or_insert(0.0) += value;
         }
@@ -127,7 +142,7 @@ mod tests {
     fn entries(rows: Vec<(u8, Vec<u8>, Option<f64>)>) -> Vec<ProfileEntry> {
         rows.into_iter()
             .map(|(chain_length, positions, value)| ProfileEntry {
-                fatty_acid: FattyAcid::new(chain_length, &positions),
+                fatty_acids: vec![FattyAcid::new(chain_length, &positions)],
                 value,
             })
             .collect()
@@ -231,5 +246,56 @@ mod tests {
         let profile = entries(vec![(16, vec![], Some(0.0))]);
         let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
         assert_eq!(result, None);
+    }
+
+    #[test]
+    fn several_acids_of_one_group_are_accepted() {
+        let profile = vec![
+            ProfileEntry {
+                fatty_acids: vec![FattyAcid::new(16, &[9]), FattyAcid::new(18, &[9])],
+                value: Some(1.0),
+            },
+            ProfileEntry {
+                fatty_acids: vec![FattyAcid::new(18, &[]), FattyAcid::new(16, &[])],
+                value: Some(1.0),
+            },
+        ];
+        let result = convolve_profile(&profile, &configuration(Axis::UnsaturatedBonds, WindowScheme::Identity)).unwrap();
+        let sum: u32 = result.unwrap().groups.iter().map(|group| group.quanta).sum();
+        assert_eq!(sum, 4);
+    }
+
+    #[test]
+    fn several_acids_of_different_groups_give_no_state() {
+        let mut profile = lupin();
+        profile.push(ProfileEntry {
+            fatty_acids: vec![FattyAcid::new(16, &[]), FattyAcid::new(16, &[9])],
+            value: Some(0.5),
+        });
+        let result = convolve_profile(&profile, &configuration(Axis::UnsaturatedBonds, WindowScheme::Identity)).unwrap();
+        assert_eq!(result, None);
+    }
+
+    #[test]
+    fn entry_without_acids_gives_no_state() {
+        let mut profile = lupin();
+        profile.push(ProfileEntry {
+            fatty_acids: Vec::new(),
+            value: Some(5.0),
+        });
+        let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
+        assert_eq!(result, None);
+    }
+
+    #[test]
+    fn entry_without_acids_and_value_is_skipped() {
+        let mut profile = lupin();
+        profile.push(ProfileEntry {
+            fatty_acids: Vec::new(),
+            value: None,
+        });
+        let expected = convolve_profile(&lupin(), &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
+        let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
+        assert_eq!(result, expected);
     }
 }
