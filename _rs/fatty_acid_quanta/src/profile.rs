@@ -12,9 +12,10 @@ use crate::fatty_acid::FattyAcid;
 use crate::quantization::quantize;
 
 /// Строка профиля: кислоты и их общее значение. `None` — значение не указано,
-/// строка в расчёте не участвует. Если у строки со значением кислот нет
-/// (пустая ячейка) или их несколько и группы на оси различаются, значение
-/// некуда отнести и состояния профиля нет.
+/// строка в расчёте не участвует. Пустой список кислот (пустая ячейка) —
+/// «неопределённые» кислоты: их значение входит в общую сумму профиля, но в
+/// метке не участвует (как насыщенные на осях позиций). Если кислот несколько
+/// и их группы на оси различаются, состояния профиля нет.
 #[derive(Debug)]
 pub struct ProfileEntry {
     pub fatty_acids: Vec<FattyAcid>,
@@ -65,10 +66,11 @@ pub struct ConvolutionConfiguration {
 }
 
 /// Состояние профиля. `None` — состояния нет: сумма значений равна нулю,
-/// (оси позиций) ненасыщенных слишком мало, или у строки со значением нет
-/// кислоты либо кислоты из разных групп.
-/// Строки без значения и кислоты, не участвующие в оси (насыщенные на осях
-/// позиций), в расчёте не учитываются, но принадлежат профилю.
+/// (оси позиций) ненасыщенных слишком мало, или в какой-то строке несколько
+/// кислот из разных групп.
+/// Строки без значения в расчёте не учитываются, но принадлежат профилю.
+/// Кислоты, не участвующие в оси (насыщенные на осях позиций), и
+/// неопределённые кислоты (пустая ячейка) входят только в общую сумму.
 pub fn convolve_profile(
     entries: &[ProfileEntry],
     configuration: &ConvolutionConfiguration,
@@ -81,18 +83,20 @@ pub fn convolve_profile(
         let Some(value) = entry.value else {
             continue;
         };
-        if entry.fatty_acids.is_empty() {
-            return Ok(None);
-        }
-        // Группа строки: общая для всех её кислот, иначе отнести значение некуда
-        let mut entry_groups = Vec::with_capacity(entry.fatty_acids.len());
-        for fatty_acid in &entry.fatty_acids {
-            entry_groups.push(configuration.axis_configuration.group_of(fatty_acid)?);
-        }
-        let entry_group = entry_groups[0];
-        if entry_groups.iter().any(|group| *group != entry_group) {
-            return Ok(None);
-        }
+        // Группа строки: общая для всех её кислот, иначе отнести значение некуда.
+        // У неопределённых кислот (пустая ячейка) группы нет
+        let entry_group = match entry.fatty_acids.split_first() {
+            None => None,
+            Some((first_fatty_acid, other_fatty_acids)) => {
+                let first_group = configuration.axis_configuration.group_of(first_fatty_acid)?;
+                for fatty_acid in other_fatty_acids {
+                    if configuration.axis_configuration.group_of(fatty_acid)? != first_group {
+                        return Ok(None);
+                    }
+                }
+                first_group
+            }
+        };
         total += value;
         if let Some(group) = entry_group {
             axis_total += value;
@@ -277,12 +281,23 @@ mod tests {
     }
 
     #[test]
-    fn entry_without_acids_gives_no_state() {
+    fn undefined_acids_do_not_change_the_label_on_chain_length_axis() {
         let mut profile = lupin();
         profile.push(ProfileEntry {
             fatty_acids: Vec::new(),
             value: Some(5.0),
         });
+        let expected = convolve_profile(&lupin(), &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
+        let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
+        assert_eq!(result, expected);
+    }
+
+    #[test]
+    fn only_undefined_acids_give_no_state() {
+        let profile = vec![ProfileEntry {
+            fatty_acids: Vec::new(),
+            value: Some(5.0),
+        }];
         let result = convolve_profile(&profile, &configuration(Axis::ChainLength, WindowScheme::Identity)).unwrap();
         assert_eq!(result, None);
     }
