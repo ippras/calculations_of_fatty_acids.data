@@ -221,6 +221,7 @@ python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=unsaturated_bonds --window-scheme=classes --quanta-count=3 --column-name=U3 --overwrite`
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=unsaturated_bonds --window-scheme=classes --quanta-count=4 --column-name=U4 --overwrite`
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=unsaturated_bonds --window-scheme=classes --quanta-count=6 --column-name=U6 --overwrite`
+`cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=unsaturated_bonds --window-scheme=classes --quanta-count=8 --column-name=U8 --overwrite`
 
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=omega_position --quanta-count=6 --column-name=O6 --overwrite`
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=omega_position --quanta-count=8 --column-name=O8 --overwrite`
