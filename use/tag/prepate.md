@@ -11,6 +11,7 @@
 `cargo run -- 'D:\git\ippras\calculations_of_fatty_acids.data\results' --column-format=compact --axis=omega_position --quanta-count=8 --column-name=O8 --overwrite`
 
 
+<!-- --drop 'Lipid=Triacylglycerol([1,2,3])' -->
 ```
 python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
 `
@@ -163,3 +164,5 @@ python 'd:\git\kgv\utils\_py\fa_nmds\fa_nmds\prepare_data.py'`
 python -m fa_nmds nmds prepared_data_sn123.csv --transform=none --metric=euclidean --seed=42 --n-init 1000; & python -m fa_nmds plot-nmds coords.csv --config=nmds_plot_config.jsonc
 
 python -m fa_nmds plot-nmds coords.csv --config=nmds_plot_config.jsonc
+
+nmds_plot_u6_sn2
