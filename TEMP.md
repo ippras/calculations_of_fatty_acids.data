@@ -32,7 +32,7 @@ cargo run -- --root=../../ThirdParty --index
 `^(.+)` => `"[""IPPRAS"",""Microalgae""]",$1`
 `"[""IPPRAS"",""Microalgae""]",ID` => `Tags,ID`
 
-`cargo run -- out.csv --column-format=compact --axis=chain_length --window-scheme=classes --quanta-count=1 --column-name=C1 -o out.csv`
+`cargo run -- out.csv --column-format=compact --axis=chain_length --window-scheme=classes --quanta-count=4 --column-name=C4 -o out.csv`
 `cargo run -- out.csv --column-format=compact --axis=unsaturated_bonds --window-scheme=classes --quanta-count=1 --column-name=U1 -o out.csv`
 `cargo run -- out.csv --column-format=compact --axis=delta_position --quanta-count=1 --column-name=A1 -o out.csv`
 `cargo run -- out.csv --column-format=compact --axis=omega_position --quanta-count=1 --column-name=O1 -o out.csv`
