@@ -85,6 +85,11 @@ struct Arguments {
     #[arg(long, default_value = "Value")]
     value_column: String,
 
+    /// Значение, которым заменяется текст `EPSILON` в колонке значений
+    /// (очень малое количество). По умолчанию `f64::EPSILON`
+    #[arg(long, default_value_t = f64::EPSILON)]
+    epsilon: f64,
+
     /// Колонки, определяющие профиль. По умолчанию все, кроме колонок
     /// кислоты, значения и игнорируемых
     #[arg(long, value_delimiter = ',')]
@@ -115,6 +120,9 @@ fn run(arguments: &Arguments) -> Result<()> {
         chain_length_boundaries: arguments.chain_length_class_maximums,
     };
     axis_configuration.validate()?;
+    if !arguments.epsilon.is_finite() || arguments.epsilon < 0.0 {
+        bail!("--epsilon должно быть неотрицательным числом");
+    }
     let configuration = ConvolutionConfiguration {
         axis_configuration,
         quanta_count: arguments.quanta_count,
@@ -351,7 +359,13 @@ fn convolve_csv(
     for rows in profile_rows {
         let mut entries = Vec::with_capacity(rows.len());
         for &row in rows {
-            entries.push(read_entry(&records[row], row, fatty_acid_index, value_index)?);
+            entries.push(read_entry(
+                &records[row],
+                row,
+                fatty_acid_index,
+                value_index,
+                arguments.epsilon,
+            )?);
         }
         let state = convolve_profile(&entries, configuration).with_context(|| {
             format!("профиль, начинающийся с записи {}", rows[0] + 1)
@@ -394,6 +408,7 @@ fn read_entry(
     row: usize,
     fatty_acid_index: usize,
     value_index: usize,
+    epsilon: f64,
 ) -> Result<ProfileEntry> {
     let fatty_acid_text = &record[fatty_acid_index];
     let fatty_acids = parse_fatty_acids(fatty_acid_text).with_context(|| {
@@ -405,6 +420,8 @@ fn read_entry(
     let value_text = record[value_index].trim();
     let value = if value_text.is_empty() {
         None
+    } else if value_text.eq_ignore_ascii_case("EPSILON") {
+        Some(epsilon)
     } else {
         let value = value_text
             .parse::<f64>()
