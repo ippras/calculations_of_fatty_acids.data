@@ -25,3 +25,18 @@ py файлы - старые, с прошлыми расчетами, прост
 
 неверно считает Górska2023
 
+| Доля от 1     |                     | Английское название                         | Сокращение |
+| ------------- | ------------------- | ------------------------------------------- | ---------- |
+| \\(10^{0}\\)  | PartsPerOne         | parts per one                               | —          |
+| \\(10^{1}\\)  | PartsPerTen         | parts per ten                               | —          |
+| \\(10^{2}\\)  | PartsPerHundred     | parts per hundred / percent                 | %          |
+| \\(10^{3}\\)  | PartsPerThousand    | parts per thousand / per mille              | ‰          |
+| \\(10^{4}\\)  | PartsPerTenThousand | parts per ten thousand / permyriad          | ‱          |
+| \\(10^{5}\\)  | PartsPerTenThousand | parts per hundred thousand / per cent mille | pcm        |
+| \\(10^{6}\\)  | PartsPerMillion     | parts per million                           | ppm        |
+| \\(10^{9}\\)  | PartsPerBillion     | parts per billion                           | ppb        |
+| \\(10^{12}\\) | PartsPerTrillion    | parts per trillion                          | ppt        |
+| \\(10^{15}\\) | PartsPerQuadrillion | parts per quadrillion                       | ppq        |
+| \\(10^{18}\\) | PartsPerQuintillion | parts per quintillion                       | —          |
+| \\(10^{21}\\) | PartsPerSextillion  | parts per sextillion                        | —          |
+| \\(10^{24}\\) | PartsPerSeptillion  | parts per septillion                        | —          |
