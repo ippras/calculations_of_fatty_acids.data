@@ -3,7 +3,7 @@
     entries: [
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=1639}{Index=1}{Name=C-108}.csv",
-            hash: 17691116469066523339,
+            hash: 13679974655523286411,
             meta: [
                 ("Date", "2026-2-16"),
                 ("Genus", "Chromochloris"),
@@ -15,7 +15,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=163}{Index=1}{Name=C-108}.csv",
-            hash: 9146861886640052760,
+            hash: 14792519009978259839,
             meta: [
                 ("Date", "2024-8-13"),
                 ("Genus", "Chromochloris"),
@@ -27,7 +27,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=164}{Index=2}{Name=C-108}.csv",
-            hash: 13286253888742505816,
+            hash: 6386114457809641006,
             meta: [
                 ("Date", "2024-8-13"),
                 ("Genus", "Chromochloris"),
@@ -39,7 +39,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=1658}{Index=2}{Name=C-108}.csv",
-            hash: 15112162547505091345,
+            hash: 2589315892184585465,
             meta: [
                 ("Date", "2026-2-17"),
                 ("Genus", "Chromochloris"),
@@ -51,7 +51,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=1659}{Index=3}{Name=C-108}.csv",
-            hash: 12687188580076083549,
+            hash: 4892594454071878104,
             meta: [
                 ("Date", "2026-2-17"),
                 ("Genus", "Chromochloris"),
@@ -63,7 +63,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=2404}{Index=1}{Name=C-108}.csv",
-            hash: 11443013636076233690,
+            hash: 6321168479584194504,
             meta: [
                 ("Date", "2026-10-28"),
                 ("Genus", "Chromochloris"),
@@ -75,7 +75,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=2405}{Index=1}{Name=C-108}.csv",
-            hash: 8831971099797643234,
+            hash: 16572340620927276559,
             meta: [
                 ("Date", "2026-10-28"),
                 ("Genus", "Chromochloris"),
@@ -87,7 +87,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=2414}{Index=2}{Name=C-108}.csv",
-            hash: 7864315726777170028,
+            hash: 16767776238515363177,
             meta: [
                 ("Date", "2026-10-29"),
                 ("Genus", "Chromochloris"),
@@ -99,7 +99,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=2415}{Index=3}{Name=C-108}.csv",
-            hash: 18349993840388826104,
+            hash: 5431064018678608103,
             meta: [
                 ("Date", "2026-10-29"),
                 ("Genus", "Chromochloris"),
@@ -111,7 +111,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=2416}{Index=2}{Name=C-108}.csv",
-            hash: 4256588029300934504,
+            hash: 1651250153201755383,
             meta: [
                 ("Date", "2026-10-29"),
                 ("Genus", "Chromochloris"),
@@ -123,7 +123,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Total}{Id=2417}{Index=3}{Name=C-108}.csv",
-            hash: 6411340516832173547,
+            hash: 2738308099101471832,
             meta: [
                 ("Date", "2026-10-29"),
                 ("Genus", "Chromochloris"),
@@ -135,7 +135,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Triacylglycerol}{Id=2555}{Id=2569}{Index=1}{Name=C-108}.csv",
-            hash: 17484714830311794175,
+            hash: 6488466946860303691,
             meta: [
                 ("Date", "2025-4-23"),
                 ("Date", "2025-4-25"),
@@ -150,7 +150,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Triacylglycerol}{Id=2556}{Id=2570}{Index=2}{Name=C-108}.csv",
-            hash: 8706833914310600928,
+            hash: 9941536111748209665,
             meta: [
                 ("Date", "2025-4-23"),
                 ("Date", "2025-4-25"),
@@ -165,7 +165,7 @@
         ),
         (
             path: "ChromochlorisZofingiensis/{Lipid=Triacylglycerol}{Id=2557}{Id=2572}{Index=3}{Name=C-108}.csv",
-            hash: 2945707663849850444,
+            hash: 8317994193402168246,
             meta: [
                 ("Date", "2025-4-23"),
                 ("Date", "2025-4-25"),
@@ -179,8 +179,107 @@
             ],
         ),
         (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4224}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 5508543469165452357,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4225}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 12607266109041015780,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4226}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 12982040648019652832,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4227}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 17834980346235270263,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4228}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 6016026219521679979,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4229}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 11646814555999447066,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4230}{CultivationDay=1}{Name=H-626}.csv",
+            hash: 6508033673215527948,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4231}{CultivationDay=1}{Name=H-626}.csv",
+            hash: 16076142921752108612,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=4233}{CultivationDay=1}{Name=H-626}.csv",
+            hash: 12539223979887113864,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
             path: "CoelastrellaAffinis/{Lipid=Total}{Id=816}{Index=1}{Name=H-626}.csv",
-            hash: 9348569906890118360,
+            hash: 7106129142910793622,
             meta: [
                 ("Date", "2023-10-27"),
                 ("Genus", "Coelastrella"),
@@ -192,7 +291,7 @@
         ),
         (
             path: "CoelastrellaAffinis/{Lipid=Total}{Id=817}{Index=2}{Name=H-626}.csv",
-            hash: 18257349866913272046,
+            hash: 6046024574160472242,
             meta: [
                 ("Date", "2023-10-27"),
                 ("Genus", "Coelastrella"),
@@ -203,8 +302,19 @@
             ],
         ),
         (
+            path: "CoelastrellaAffinis/{Lipid=Total}{Id=_}{CultivationDay=0}{Name=H-626}.csv",
+            hash: 4892534773441754485,
+            meta: [
+                ("Date", "2026-12-14"),
+                ("Genus", "Coelastrella"),
+                ("Lipids", "Total"),
+                ("Name", "H-626"),
+                ("Species", "Coelastrella affinis"),
+            ],
+        ),
+        (
             path: "CoelastrellaAffinis/{Lipid=Triacylglycerol}{Id=2564}{Id=2577}{Index=1}{Name=H-626}.csv",
-            hash: 5048072345076979919,
+            hash: 1674338059361019071,
             meta: [
                 ("Date", "2025-4-24"),
                 ("Date", "2025-4-26"),
@@ -219,7 +329,7 @@
         ),
         (
             path: "Gedaniella/{Lipid=Total}{Id=2153}{Index=1}{Name=H-1564}.csv",
-            hash: 12045101606634730039,
+            hash: 12612178324796360556,
             meta: [
                 ("Date", "2026-6-29"),
                 ("Genus", "Gedaniella"),
@@ -231,7 +341,7 @@
         ),
         (
             path: "Gedaniella/{Lipid=Total}{Id=2154}{Index=2}{Name=H-1564}.csv",
-            hash: 6736590191402887880,
+            hash: 14663173577006899641,
             meta: [
                 ("Date", "2026-6-29"),
                 ("Genus", "Gedaniella"),
@@ -243,7 +353,7 @@
         ),
         (
             path: "Gedaniella/{Lipid=Total}{Id=2155}{Index=3}{Name=H-1564}.csv",
-            hash: 14946365718171388598,
+            hash: 11790998177322043004,
             meta: [
                 ("Date", "2026-6-30"),
                 ("Genus", "Gedaniella"),
@@ -255,7 +365,7 @@
         ),
         (
             path: "NeochlorellaSemenenkoi/{Lipid=Total}{Id=2224}{Index=1}{Name=C-1210}.csv",
-            hash: 3861628629091607122,
+            hash: 3775223002628998382,
             meta: [
                 ("Date", "2026-7-31"),
                 ("Genus", "Neochlorella"),
@@ -267,7 +377,7 @@
         ),
         (
             path: "NeochlorellaSemenenkoi/{Lipid=Total}{Id=2229}{Index=2}{Name=C-1210}.csv",
-            hash: 12380219115330385971,
+            hash: 2739120627108699827,
             meta: [
                 ("Date", "2026-8-3"),
                 ("Genus", "Neochlorella"),
@@ -279,7 +389,7 @@
         ),
         (
             path: "NeochlorellaSemenenkoi/{Lipid=Total}{Id=2230}{Index=3}{Name=C-1210}.csv",
-            hash: 10962271264962415488,
+            hash: 8259641985415939182,
             meta: [
                 ("Date", "2026-8-3"),
                 ("Genus", "Neochlorella"),
@@ -291,7 +401,7 @@
         ),
         (
             path: "NeochlorellaSemenenkoi/{Lipid=Triacylglycerol}{Id=2561}{Id=2571}{Index=1}{Name=C-1210}.csv",
-            hash: 16777584554364166663,
+            hash: 16076670781438108100,
             meta: [
                 ("Date", "2025-4-24"),
                 ("Date", "2025-4-25"),
@@ -306,7 +416,7 @@
         ),
         (
             path: "NeochlorellaSemenenkoi/{Lipid=Triacylglycerol}{Id=2562}{Id=2573}{Index=2}{Name=C-1210}.csv",
-            hash: 4621297875985993133,
+            hash: 4673408307734707963,
             meta: [
                 ("Date", "2025-4-24"),
                 ("Date", "2025-4-26"),
@@ -321,7 +431,7 @@
         ),
         (
             path: "NeochlorellaSemenenkoi/{Lipid=Triacylglycerol}{Id=2563}{Id=2574}{Index=3}{Name=C-1210}.csv",
-            hash: 11360456246298476057,
+            hash: 12634268547046506892,
             meta: [
                 ("Date", "2025-4-24"),
                 ("Date", "2025-4-26"),
@@ -336,7 +446,7 @@
         ),
         (
             path: "TribonemaVulgare/{Lipid=Total}{Id=980}{Index=1}{Name=H-150}.csv",
-            hash: 14848006271574337644,
+            hash: 1186367383811515652,
             meta: [
                 ("Date", "2025-8-8"),
                 ("Genus", "Tribonema"),
@@ -348,7 +458,7 @@
         ),
         (
             path: "Vischeria/{Lipid=Total}{Id=2077}{Index=1}{Name=C-70}.csv",
-            hash: 6739748186664551165,
+            hash: 13638838469108055387,
             meta: [
                 ("Date", "2026-5-27"),
                 ("Genus", "Vischeria"),
@@ -360,7 +470,7 @@
         ),
         (
             path: "Vischeria/{Lipid=Total}{Id=2078}{Index=2}{Name=C-70}.csv",
-            hash: 14859618255645353197,
+            hash: 14434393304421733944,
             meta: [
                 ("Date", "2026-5-27"),
                 ("Genus", "Vischeria"),
@@ -372,7 +482,7 @@
         ),
         (
             path: "Vischeria/{Lipid=Total}{Id=2079}{Index=3}{Name=C-70}.csv",
-            hash: 15334033307485044696,
+            hash: 14259583693714327295,
             meta: [
                 ("Date", "2026-5-27"),
                 ("Genus", "Vischeria"),
@@ -384,7 +494,7 @@
         ),
         (
             path: "VischeriaPunctata/{Lipid=Total}{Id=2080}{Index=1}{Name=H-242}.csv",
-            hash: 16233751850012547008,
+            hash: 14832932298928170628,
             meta: [
                 ("Date", "2026-5-27"),
                 ("Genus", "Vischeria"),
@@ -396,7 +506,7 @@
         ),
         (
             path: "VischeriaPunctata/{Lipid=Total}{Id=2081}{Index=2}{Name=H-242}.csv",
-            hash: 17486625663942226187,
+            hash: 7361068840345019846,
             meta: [
                 ("Date", "2026-5-27"),
                 ("Genus", "Vischeria"),
@@ -408,7 +518,7 @@
         ),
         (
             path: "VischeriaPunctata/{Lipid=Total}{Id=2082}{Index=3}{Name=H-242}.csv",
-            hash: 592882432286947895,
+            hash: 18021058529613026969,
             meta: [
                 ("Date", "2026-5-27"),
                 ("Genus", "Vischeria"),
