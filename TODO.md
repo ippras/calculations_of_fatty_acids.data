@@ -40,3 +40,5 @@ py файлы - старые, с прошлыми расчетами, прост
 | $10^{18}$ | PartsPerQuintillion | parts per quintillion                       | —          |
 | $10^{21}$ | PartsPerSextillion  | parts per sextillion                        | —          |
 | $10^{24}$ | PartsPerSeptillion  | parts per septillion                        | —          |
+
+& 'C:\Program Files\Python312\python.exe' 'd:\git\ippras\calculations_of_fatty_acids.data\swap_columns.py' ThirdParty
