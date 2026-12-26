@@ -8,6 +8,7 @@ def process_csv(path: Path) -> bool:
         rows = list(csv.reader(file))
 
     if not rows:
+        print(f"Пропущен: {path} (пустой файл)")
         return False
 
     header = rows[0]
@@ -23,6 +24,7 @@ def process_csv(path: Path) -> bool:
     )
 
     if position is None:
+        print(f"Пропущен: {path} (нет соседних колонок Label,FattyAcid)")
         return False
 
     # Меняем местами найденные колонки во всех строках.
@@ -48,6 +50,7 @@ def main():
         raise SystemExit(f"Каталог не найден: {root}")
 
     files = sorted(root.rglob("*.csv"))
+
     converted = sum(process_csv(path) for path in files)
 
     print()
