@@ -1,4 +1,4 @@
-ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value,Description
+ID,Replication,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value,Description
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[3141]))",1,2025,11,6,"[""Helianthus""]","[""Helianthus annuus""]",Бузулук,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:14,unsaturated_bonds:[])]","[""Myristic""]",,62090.213,0.000314705332767,"Бузулук, Россия"
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[3141]))",1,2025,11,6,"[""Helianthus""]","[""Helianthus annuus""]",Бузулук,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[])]","[""Palmitic""]",,39852287.991,0.201992020122899,"Бузулук, Россия"
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[3141]))",1,2025,11,6,"[""Helianthus""]","[""Helianthus annuus""]",Бузулук,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]","[""Palmitoleic""]",,132519.401,0.000671676906468,"Бузулук, Россия"

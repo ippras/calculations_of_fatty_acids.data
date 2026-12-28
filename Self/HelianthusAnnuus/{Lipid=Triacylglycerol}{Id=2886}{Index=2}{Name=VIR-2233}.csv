@@ -1,4 +1,4 @@
-ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value,Description
+ID,Replication,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value,Description
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[2886]))",2,2025,10,29,"[""Helianthus""]","[""Helianthus annuus""]",VIR-2233,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:14,unsaturated_bonds:[])]","[""Myristic""]",,292079.125,0.001123222734688,"Cat. No. 2233, Прогресс, Россия"
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[2886]))",2,2025,10,29,"[""Helianthus""]","[""Helianthus annuus""]",VIR-2233,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[])]","[""Palmitic""]",,50881609.363,0.195670883408778,"Cat. No. 2233, Прогресс, Россия"
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[2886]))",2,2025,10,29,"[""Helianthus""]","[""Helianthus annuus""]",VIR-2233,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]","[""Palmitoleic""]",,105948.133,0.000407435319738,"Cat. No. 2233, Прогресс, Россия"

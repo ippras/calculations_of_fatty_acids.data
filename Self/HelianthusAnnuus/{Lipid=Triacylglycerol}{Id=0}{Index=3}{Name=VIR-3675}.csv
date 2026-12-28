@@ -1,4 +1,4 @@
-ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value,Description
+ID,Replication,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value,Description
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[0]))",3,2025,10,31,"[""Helianthus""]","[""Helianthus annuus""]",VIR-3675,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:14,unsaturated_bonds:[])]","[""Myristic""]",,2250.091,0.000017503261774,"Cat. No. 3675, ВИР 839, Россия"
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[0]))",3,2025,10,31,"[""Helianthus""]","[""Helianthus annuus""]",VIR-3675,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[])]","[""Palmitic""]",,21794364.461,0.169536461575831,"Cat. No. 3675, ВИР 839, Россия"
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[0]))",3,2025,10,31,"[""Helianthus""]","[""Helianthus annuus""]",VIR-3675,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]","[""Palmitoleic""]",,48782.409,0.000379474107805,"Cat. No. 3675, ВИР 839, Россия"

@@ -1,4 +1,4 @@
-ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value
+ID,Replication,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[2743]))",1,2025,7,8,"[""Acer""]","[""Acer ukurunduense""]",A. ukurunduense,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[])]","[""Palmitic""]",,14047422.446,0.101911700088564
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[2743]))",1,2025,7,8,"[""Acer""]","[""Acer ukurunduense""]",A. ukurunduense,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:18,unsaturated_bonds:[])]","[""Stearic""]",,7023913.743,0.050957319293006
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[2743]))",1,2025,7,8,"[""Acer""]","[""Acer ukurunduense""]",A. ukurunduense,"Triacylglycerol([1,2,3])",Experimental,"[(chain_length:18,unsaturated_bonds:[(position:6,kind:Double(Cis)),(position:9,kind:Double(Cis)),(position:12,kind:Double(Cis))])]","[""γ-Linolenic""]",,39670331.322,0.287801617958235

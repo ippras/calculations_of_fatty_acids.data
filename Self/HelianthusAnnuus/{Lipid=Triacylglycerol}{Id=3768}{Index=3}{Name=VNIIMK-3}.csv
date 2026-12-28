@@ -1,4 +1,4 @@
-ID,Index,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value
+ID,Replication,Year,Month,Day,Genus,Species,Name,Lipid,Method,FattyAcid,Label,RetentionTime,Area,Value
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[3768]))",3,2026,2,23,"[""Helianthus""]","[""Helianthus annuus""]",VNIIMK-3,"Triacylglycerol([1,2,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[])]","[""Palmitic""]",,5596866.503,0.209967513157950
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[3768]))",3,2026,2,23,"[""Helianthus""]","[""Helianthus annuus""]",VNIIMK-3,"Triacylglycerol([1,2,2,3])",Experimental,"[(chain_length:16,unsaturated_bonds:[(position:9,kind:Double(Cis))])]","[""Palmitoleic""]",,28186.876,0.001057436023217
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",numbers:[3768]))",3,2026,2,23,"[""Helianthus""]","[""Helianthus annuus""]",VNIIMK-3,"Triacylglycerol([1,2,2,3])",Experimental,"[(chain_length:18,unsaturated_bonds:[])]","[""Stearic""]",,6522276.888,0.244684460057584

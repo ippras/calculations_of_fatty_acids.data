@@ -1,4 +1,4 @@
-ID,Date,Description,Genus,Lipids,Name,Index,Species,StereospecificNumbers,FattyAcid,Label,RetentionTime,Area
+ID,Date,Description,Genus,Lipids,Name,Replication,Species,StereospecificNumbers,FattyAcid,Label,RetentionTime,Area
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",number:3190+3204))",2025-10-31,"Cat. No. 3714, ВИР 172Б, Россия",Helianthus,Neutral,VIR-3714,2,Helianthus annuus,2,"{""Carbon"": 14, ""Indices"": []}",Myristic,,0.0
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",number:3190+3204))",2025-10-31,"Cat. No. 3714, ВИР 172Б, Россия",Helianthus,Neutral,VIR-3714,2,Helianthus annuus,2,"{""Carbon"": 16, ""Indices"": []}",Palmitic,,135655.71
 "(internal:(equipment:""Хроматэк‑Кристалл 5000 2252360"",number:3190+3204))",2025-10-31,"Cat. No. 3714, ВИР 172Б, Россия",Helianthus,Neutral,VIR-3714,2,Helianthus annuus,2,"{""Carbon"": 16, ""Indices"": [{""Index"": 7, ""Triple"": false, ""Parity"": false}]}",Hypogeic,,0.0
