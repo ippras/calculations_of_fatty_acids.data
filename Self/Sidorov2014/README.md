@@ -1,6 +1,8 @@
-# [Sidorov2014](https://doi.org/10.1007/s11746-014-2553-8)
+# Readme
 
-### Triacylglycerol
+### Sidorov2014
+
+DOI: [10.1007/s11746-014-2553-8](https://doi.org/10.1007/s11746-014-2553-8)
 
 1. **E. bungeanus**: _Euonymus bungeanus_
 2. **E. europaeus**: _Euonymus europaeus_
