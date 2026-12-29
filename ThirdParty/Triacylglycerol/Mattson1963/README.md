@@ -1,6 +1,8 @@
-# [Mattson1963](https://doi.org/10.1016/S0022-2275(20)40280-9)
+# Readme
 
-### Triacylglycerol
+### Mattson1963
+
+DOI: [10.1016/S0022-2275(20)40280-9](https://doi.org/10.1016/S0022-2275(20)40280-9)
 
 20. **Rice bran**: _Oryza sativa_
 21. **Wheat flour**: _Triticum_ sp.

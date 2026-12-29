@@ -1,68 +1,10 @@
-# Catalog
+# Readme
 
-## [Banares2026](Banares2026/README.md)
+## Total
 
-DOI: [10.1016/j.jfca.2026.109023](https://doi.org/10.1016/j.jfca.2026.109023)
-
-### Triacylglycerol
-
-1. **Andean lupin**: _Lupinus mutabilis_
-
-## [Brockerhoff1966](Brockerhoff1966/README.md)
-
-DOI: [10.1016/S0022-2275(20)39585-7](https://doi.org/10.1016/S0022-2275(20)39585-7)
-
-### Triacylglycerol
-
-1. **Peanut**: _Arachis hypogaea_
-2. **Rapeseed**: _Brassica napus_
-3. **Soybean**: _Glycine max_
-4. **Linseed**: _Linum usitatissimum_
-5. **Corn**: _Zea mays_
-6. **Olive**: _Olea europaea_
-7. **Cacao butter**: _Theobroma cacao_
-
-## [Caro2004](Caro2004/README.md)
-
-DOI: [10.1002/ejlt.200400955](https://doi.org/10.1002/ejlt.200400955)
-
-### Triacylglycerol
-
-1. **Copra oil**: _Cocos nucifera_
-2. **Copra oil**: _Cocos nucifera_
-
-## [Dourtoglou2003](Dourtoglou2003/README.md)
-
-DOI: [10.1007/s11746-003-0677-1](https://doi.org/10.1007/s11746-003-0677-1)
-
-### Triacylglycerol
-
-1. **Olive oil (A)**: _Olea europaea_
-2. **Olive oil (B)**: _Olea europaea_
-3. **Corn oil (A)**: _Zea mays_
-4. **Corn oil (B)**: _Zea mays_
-5. **Soybean oil (A)**: _Glycine max_
-6. **Soybean oil (B)**: _Glycine max_
-7. **Sunflower oil (A)**: _Helianthus annuus_
-8. **Sunflower oil (B)**: _Helianthus annuus_
-9. **Cottonseed oil (A)**: _Gossypium_ sp.
-10. **Cottonseed oil (B)**: _Gossypium_ sp.
-11. **Olive oil 95 and soybean oil 5**: _Olea europaea_, _Glycine max_
-12. **Olive oil 95 and cottonseed oil 5**: _Olea europaea_, _Gossypium_ sp.
-13. **Olive oil 50 and cottonseed oil 50**: _Olea europaea_, _Gossypium_ sp.
-14. **Olive oil 25 and cottonseed oil 75**: _Olea europaea_, _Gossypium_ sp.
-15. **Olive oil 95 and corn oil A 5**: _Olea europaea_, _Zea mays_
-16. **Olive oil 95 and corn oil B 5**: _Olea europaea_, _Zea mays_
-17. **Olive oil 50 and corn oil 50**: _Olea europaea_, _Zea mays_
-18. **Olive oil 95 and sunflower oil 5**: _Olea europaea_, _Helianthus annuus_
-19. **Olive oil 50 and sunflower oil 50**: _Olea europaea_, _Helianthus annuus_
-20. **Olive oil 25 and sunflower oil 75**: _Olea europaea_, _Helianthus annuus_
-
-## [Dubois2007](Dubois2007/README.md)
+### [Dubois2007](Total/Dubois2007/README.md)
 
 DOI: [10.1002/ejlt.200700040](https://doi.org/10.1002/ejlt.200700040)
-
-### Total
 
 1. **Cuphea**: _Cuphea llavea_
 2. **Cuphea**: _Cuphea leptopoda_
@@ -145,38 +87,126 @@ DOI: [10.1002/ejlt.200700040](https://doi.org/10.1002/ejlt.200700040)
 79. **Sea buckthorn seed**: _Hippophae rhamnoides_
 80. **Salicorn**: _Salicornia europaea_
 
-## [Gao2015](Gao2015/README.md)
+### [Meng2020](Total/Meng2020/README.md)
+
+DOI: [10.1016/j.indcrop.2019.111917](https://doi.org/10.1016/j.indcrop.2019.111917)
+
+1. **Mufei**: _Torreya grandis_
+2. **Zhimafei**: _Torreya grandis_
+3. **Xiangyafei**: _Torreya grandis_
+4. **Xifei**: _Torreya grandis_
+
+### [Montesano2018](Total/Montesano2018/README.md)
+
+DOI: [10.3390/foods7030030](https://doi.org/10.3390/foods7030030)
+
+1. **Berrettina**: _Cucurbita maxima_
+
+### [Serrano‐Vega2005](Total/Serrano‐Vega2005/README.md)
+
+DOI: [10.1007/s11745-006-1396-y](https://doi.org/10.1007/s11745-006-1396-y)
+
+1. **RHA-274**: _Helianthus annuus_
+2. **CAS-3**: _Helianthus annuus_
+3. **CAS-5**: _Helianthus annuus_
+4. **CAS-12**: _Helianthus annuus_
+5. **CAS-18**: _Helianthus annuus_
+6. **CAS-25**: _Helianthus annuus_
+7. **CAS-31**: _Helianthus annuus_
+
+### [Wolff1998](Total/Wolff1998/README.md)
+
+DOI: [10.1007/s11746-998-0105-9](https://doi.org/10.1007/s11746-998-0105-9)
+
+1. **English yew**: _Taxus baccata_
+2. **Japanese yew**: _Taxus cuspidata_
+3. **Chinese yew**: _Taxus chinensis_
+4. **Chinese nutmeg yew**: _Torreya grandis_
+
+### [Álvarez‐Ortega1997](Total/Álvarez‐Ortega1997/README.md)
+
+DOI: [10.1007/s11745-997-0106-0](https://doi.org/10.1007/s11745-997-0106-0)
+
+1. **RHA-274**: _Helianthus annuus_
+2. **HA-OL9**: _Helianthus annuus_
+3. **CAS-5**: _Helianthus annuus_
+4. **CAS-12**: _Helianthus annuus_
+5. **CAS-3**: _Helianthus annuus_
+6. **CAS-4**: _Helianthus annuus_
+7. **CAS-8**: _Helianthus annuus_
+
+## Triacylglycerol
+
+### [Banares2026](Triacylglycerol/Banares2026/README.md)
+
+DOI: [10.1016/j.jfca.2026.109023](https://doi.org/10.1016/j.jfca.2026.109023)
+
+1. **Andean lupin**: _Lupinus mutabilis_
+
+### [Brockerhoff1966](Triacylglycerol/Brockerhoff1966/README.md)
+
+DOI: [10.1016/S0022-2275(20)39585-7](https://doi.org/10.1016/S0022-2275(20)39585-7)
+
+1. **Peanut**: _Arachis hypogaea_
+2. **Rapeseed**: _Brassica napus_
+3. **Soybean**: _Glycine max_
+4. **Linseed**: _Linum usitatissimum_
+5. **Corn**: _Zea mays_
+6. **Olive**: _Olea europaea_
+7. **Cacao butter**: _Theobroma cacao_
+
+### [Caro2004](Triacylglycerol/Caro2004/README.md)
+
+DOI: [10.1002/ejlt.200400955](https://doi.org/10.1002/ejlt.200400955)
+
+1. **Copra oil**: _Cocos nucifera_
+2. **Copra oil**: _Cocos nucifera_
+
+### [Dourtoglou2003](Triacylglycerol/Dourtoglou2003/README.md)
+
+DOI: [10.1007/s11746-003-0677-1](https://doi.org/10.1007/s11746-003-0677-1)
+
+1. **Olive oil (A)**: _Olea europaea_
+2. **Olive oil (B)**: _Olea europaea_
+3. **Corn oil (A)**: _Zea mays_
+4. **Corn oil (B)**: _Zea mays_
+5. **Soybean oil (A)**: _Glycine max_
+6. **Soybean oil (B)**: _Glycine max_
+7. **Sunflower oil (A)**: _Helianthus annuus_
+8. **Sunflower oil (B)**: _Helianthus annuus_
+9. **Cottonseed oil (A)**: _Gossypium_ sp.
+10. **Cottonseed oil (B)**: _Gossypium_ sp.
+11. **Olive oil 95 and soybean oil 5**: _Olea europaea_, _Glycine max_
+12. **Olive oil 95 and cottonseed oil 5**: _Olea europaea_, _Gossypium_ sp.
+13. **Olive oil 50 and cottonseed oil 50**: _Olea europaea_, _Gossypium_ sp.
+14. **Olive oil 25 and cottonseed oil 75**: _Olea europaea_, _Gossypium_ sp.
+15. **Olive oil 95 and corn oil A 5**: _Olea europaea_, _Zea mays_
+16. **Olive oil 95 and corn oil B 5**: _Olea europaea_, _Zea mays_
+17. **Olive oil 50 and corn oil 50**: _Olea europaea_, _Zea mays_
+18. **Olive oil 95 and sunflower oil 5**: _Olea europaea_, _Helianthus annuus_
+19. **Olive oil 50 and sunflower oil 50**: _Olea europaea_, _Helianthus annuus_
+20. **Olive oil 25 and sunflower oil 75**: _Olea europaea_, _Helianthus annuus_
+
+### [Gao2015](Triacylglycerol/Gao2015/README.md)
 
 DOI: [10.1002/ejlt.201500208](https://doi.org/10.1002/ejlt.201500208)
-
-### Triacylglycerol
 
 1. **Flax**: _Linum usitatissimum_
 2. **Hemp**: _Cannabis sativa_
 3. **Canola**: _Brassica napus_
 4. **Carrot**: _Daucus carota_
 
-## [Górska2023](Górska2023/README.md)
+### [Górska2023](Triacylglycerol/Górska2023/README.md)
 
 DOI: [10.3390/app13085114](https://doi.org/10.3390/app13085114)
 
-### Neutral
-
 1. **Cranberry seed oil**: _Vaccinium macrocarpon_
 2. **Black currant seed oil**: _Ribes nigrum_
 3. **Strawberry seed oil**: _Fragaria_ sp.
 
-### Triacylglycerol
-
-1. **Cranberry seed oil**: _Vaccinium macrocarpon_
-2. **Black currant seed oil**: _Ribes nigrum_
-3. **Strawberry seed oil**: _Fragaria_ sp.
-
-## [Kralan2014](Kralan2014/README.md)
+### [Kralan2014](Triacylglycerol/Kralan2014/README.md)
 
 DOI: [10.1007/s00217-014-2371-0](https://doi.org/10.1007/s00217-014-2371-0)
-
-### Triacylglycerol
 
 1. **Sivri**: _Corylus avellana_
 2. **Mincane**: _Corylus avellana_
@@ -198,21 +228,17 @@ DOI: [10.1007/s00217-014-2371-0](https://doi.org/10.1007/s00217-014-2371-0)
 18. **Yuvarlakbadem**: _Corylus avellana_
 19. **Bolu**: _Corylus avellana_
 
-## [Laakso1990](Laakso1990/README.md)
+### [Laakso1990](Triacylglycerol/Laakso1990/README.md)
 
 DOI: [10.1007/BF02544346](https://doi.org/10.1007/BF02544346)
-
-### Triacylglycerol
 
 1. **Maize oil**: _Zea mays_
 2. **Evening primrose oil**: _Oenothera biennis_
 3. **Egg yolk**: _Gallus gallus_
 
-## [Martinez-Force2004](Martinez-Force2004/README.md)
+### [Martinez-Force2004](Triacylglycerol/Martinez-Force2004/README.md)
 
 DOI: [10.1016/j.ab.2004.07.019](https://doi.org/10.1016/j.ab.2004.07.019)
-
-### Triacylglycerol
 
 1. **Rice**: _Oryza sativa_
 2. **Soybean**: _Glycine max_
@@ -222,11 +248,9 @@ DOI: [10.1016/j.ab.2004.07.019](https://doi.org/10.1016/j.ab.2004.07.019)
 6. **Sunflower (RHA-274)**: _Helianthus annuus_
 7. **Sunflower (CAS-3)**: _Helianthus annuus_
 
-## [Mattson1961](Mattson1961/README.md)
+### [Mattson1961](Triacylglycerol/Mattson1961/README.md)
 
 DOI: [10.1016/S0021-9258(18)64101-8](https://doi.org/10.1016/S0021-9258(18)64101-8)
-
-### Triacylglycerol
 
 1. **Mustard seed**: _Brassica alba_
 2. **Cabbage seed**: _Brassica oleracea capitata_
@@ -248,11 +272,9 @@ DOI: [10.1016/S0021-9258(18)64101-8](https://doi.org/10.1016/S0021-9258(18)64101
 18. **Coffee seed**: _Coffea arabica_
 19. **Marigold seed**: _Tagetes patula_
 
-## [Mattson1963](Mattson1963/README.md)
+### [Mattson1963](Triacylglycerol/Mattson1963/README.md)
 
 DOI: [10.1016/S0022-2275(20)40280-9](https://doi.org/10.1016/S0022-2275(20)40280-9)
-
-### Triacylglycerol
 
 20. **Rice bran**: _Oryza sativa_
 21. **Wheat flour**: _Triticum_ sp.
@@ -285,41 +307,24 @@ DOI: [10.1016/S0022-2275(20)40280-9](https://doi.org/10.1016/S0022-2275(20)40280
 48. **Safflower seed**: _Carthamus tinctorius_
 49. **Sunflower seed**: _Helianthus annuus_
 
-## [Meng2020](Meng2020/README.md)
+### [Meng2020](Triacylglycerol/Meng2020/README.md)
 
 DOI: [10.1016/j.indcrop.2019.111917](https://doi.org/10.1016/j.indcrop.2019.111917)
 
-### Total
-
 1. **Mufei**: _Torreya grandis_
 2. **Zhimafei**: _Torreya grandis_
 3. **Xiangyafei**: _Torreya grandis_
 4. **Xifei**: _Torreya grandis_
 
-### Triacylglycerol
-
-1. **Mufei**: _Torreya grandis_
-2. **Zhimafei**: _Torreya grandis_
-3. **Xiangyafei**: _Torreya grandis_
-4. **Xifei**: _Torreya grandis_
-
-## [Montesano2018](Montesano2018/README.md)
+### [Montesano2018](Triacylglycerol/Montesano2018/README.md)
 
 DOI: [10.3390/foods7030030](https://doi.org/10.3390/foods7030030)
 
-### Total
-
 1. **Berrettina**: _Cucurbita maxima_
 
-### Triacylglycerol
-
-1. **Berrettina**: _Cucurbita maxima_
-
-## [Reske1997](Reske1997/README.md)
+### [Reske1997](Triacylglycerol/Reske1997/README.md)
 
 DOI: [10.1007/s11746-997-0016-1](https://doi.org/10.1007/s11746-997-0016-1)
-
-### Triacylglycerol
 
 1. **Commodity**: _Helianthus annuus_
 2. **High oleic**: _Helianthus annuus_
@@ -336,40 +341,24 @@ DOI: [10.1007/s11746-997-0016-1](https://doi.org/10.1007/s11746-997-0016-1)
 13. **Low saturate high linoleic**: _Glycine max_
 14. **High palmitic high linoleic**: _Glycine max_
 
-## [Serrano‐Vega2005](Serrano‐Vega2005/README.md)
+### [Serrano‐Vega2005](Triacylglycerol/Serrano‐Vega2005/README.md)
 
 DOI: [10.1007/s11745-006-1396-y](https://doi.org/10.1007/s11745-006-1396-y)
 
-### Total
-
-1. **RHA-274**: _Helianthus annuus_
-2. **CAS-3**: _Helianthus annuus_
-3. **CAS-5**: _Helianthus annuus_
-4. **CAS-12**: _Helianthus annuus_
 5. **CAS-18**: _Helianthus annuus_
 6. **CAS-25**: _Helianthus annuus_
 7. **CAS-31**: _Helianthus annuus_
 
-### Triacylglycerol
-
-5. **CAS-18**: _Helianthus annuus_
-6. **CAS-25**: _Helianthus annuus_
-7. **CAS-31**: _Helianthus annuus_
-
-## [Sharma2009](Sharma2009/README.md)
+### [Sharma2009](Triacylglycerol/Sharma2009/README.md)
 
 DOI: [10.1016/j.indcrop.2009.04.004](https://doi.org/10.1016/j.indcrop.2009.04.004)
-
-### Triacylglycerol
 
 1. **M. elengi**: _Mimusops elengi_
 2. **P. aculeata**: _Parkinsonia aculeata_
 
-## [Tringaniello2021](Tringaniello2021/README.md)
+### [Tringaniello2021](Triacylglycerol/Tringaniello2021/README.md)
 
 DOI: [10.3390/foods10050916](https://doi.org/10.3390/foods10050916)
-
-### Triacylglycerol
 
 1. **ITA1**: _Cannabis sativa_
 2. **ITA2**: _Cannabis sativa_
@@ -379,35 +368,10 @@ DOI: [10.3390/foods10050916](https://doi.org/10.3390/foods10050916)
 6. **EEU2**: _Cannabis sativa_
 7. **EEU3**: _Cannabis sativa_
 8. **EEU4**: _Cannabis sativa_
-9. **ITA**: _Cannabis sativa_
-10. **EEU**: _Cannabis sativa_
 
-## [Wolff1998](Wolff1998/README.md)
-
-DOI: [10.1007/s11746-998-0105-9](https://doi.org/10.1007/s11746-998-0105-9)
-
-### Total
-
-1. **English yew**: _Taxus baccata_
-2. **Japanese yew**: _Taxus cuspidata_
-3. **Chinese yew**: _Taxus chinensis_
-4. **Chinese nutmeg yew**: _Torreya grandis_
-
-## [Álvarez‐Ortega1997](Álvarez‐Ortega1997/README.md)
+### [Álvarez‐Ortega1997](Triacylglycerol/Álvarez‐Ortega1997/README.md)
 
 DOI: [10.1007/s11745-997-0106-0](https://doi.org/10.1007/s11745-997-0106-0)
-
-### Total
-
-1. **RHA-274**: _Helianthus annuus_
-2. **HA-OL9**: _Helianthus annuus_
-3. **CAS-5**: _Helianthus annuus_
-4. **CAS-12**: _Helianthus annuus_
-5. **CAS-3**: _Helianthus annuus_
-6. **CAS-4**: _Helianthus annuus_
-7. **CAS-8**: _Helianthus annuus_
-
-### Triacylglycerol
 
 1. **RHA-274**: _Helianthus annuus_
 2. **HA-OL9**: _Helianthus annuus_

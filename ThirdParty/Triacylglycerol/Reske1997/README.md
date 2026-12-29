@@ -1,6 +1,8 @@
-# [Reske1997](https://doi.org/10.1007/s11746-997-0016-1)
+# Readme
 
-### Triacylglycerol
+### Reske1997
+
+DOI: [10.1007/s11746-997-0016-1](https://doi.org/10.1007/s11746-997-0016-1)
 
 1. **Commodity**: _Helianthus annuus_
 2. **High oleic**: _Helianthus annuus_

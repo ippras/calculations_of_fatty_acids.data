@@ -1,6 +1,8 @@
-# [Martinez-Force2004](https://doi.org/10.1016/j.ab.2004.07.019)
+# Readme
 
-### Triacylglycerol
+### Martinez-Force2004
+
+DOI: [10.1016/j.ab.2004.07.019](https://doi.org/10.1016/j.ab.2004.07.019)
 
 1. **Rice**: _Oryza sativa_
 2. **Soybean**: _Glycine max_

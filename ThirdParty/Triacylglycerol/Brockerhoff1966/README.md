@@ -1,6 +1,8 @@
-# [Brockerhoff1966](https://doi.org/10.1016/S0022-2275(20)39585-7)
+# Readme
 
-### Triacylglycerol
+### Brockerhoff1966
+
+DOI: [10.1016/S0022-2275(20)39585-7](https://doi.org/10.1016/S0022-2275(20)39585-7)
 
 1. **Peanut**: _Arachis hypogaea_
 2. **Rapeseed**: _Brassica napus_

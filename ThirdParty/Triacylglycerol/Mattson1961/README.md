@@ -1,6 +1,8 @@
-# [Mattson1961](https://doi.org/10.1016/S0021-9258(18)64101-8)
+# Readme
 
-### Triacylglycerol
+### Mattson1961
+
+DOI: [10.1016/S0021-9258(18)64101-8](https://doi.org/10.1016/S0021-9258(18)64101-8)
 
 1. **Mustard seed**: _Brassica alba_
 2. **Cabbage seed**: _Brassica oleracea capitata_

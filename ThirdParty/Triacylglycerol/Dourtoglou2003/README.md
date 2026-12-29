@@ -1,6 +1,8 @@
-# [Dourtoglou2003](https://doi.org/10.1007/s11746-003-0677-1)
+# Readme
 
-### Triacylglycerol
+### Dourtoglou2003
+
+DOI: [10.1007/s11746-003-0677-1](https://doi.org/10.1007/s11746-003-0677-1)
 
 1. **Olive oil (A)**: _Olea europaea_
 2. **Olive oil (B)**: _Olea europaea_

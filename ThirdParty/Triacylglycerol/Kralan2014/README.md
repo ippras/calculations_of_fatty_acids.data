@@ -1,6 +1,8 @@
-# [Kralan2014](https://doi.org/10.1007/s00217-014-2371-0)
+# Readme
 
-### Triacylglycerol
+### Kralan2014
+
+DOI: [10.1007/s00217-014-2371-0](https://doi.org/10.1007/s00217-014-2371-0)
 
 1. **Sivri**: _Corylus avellana_
 2. **Mincane**: _Corylus avellana_
